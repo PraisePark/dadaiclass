@@ -68,6 +68,16 @@ window.WORKS = [
     share: true
   },
   {
+    title: "내 야구 기프트는?",
+    cat: "가족 도구",
+    desc: "타격·투구 자세 사진 4장으로 능력치와 등급이 담긴 나만의 야구 카드를 만들어요.",
+    url: "play/baseball-gift/",
+    color: "sky",
+    share: true,
+    images: ["play/baseball-gift/icon-512.png"],
+    guide: { title: "사용법", url: "blog/baseball-gift/" }
+  },
+  {
     title: "온 가족 퀴즈쇼",
     icon: "quiz",
     cat: "가족 도구",
