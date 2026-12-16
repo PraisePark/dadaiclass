@@ -25,7 +25,6 @@
       <p class="book-sub">아빠의 AI 교실은 이 여섯 명이 함께 만들어요. 아이들은 실제 얼굴 대신 캐릭터로만 나와요.</p>
     </header>
     <ol class="cast" id="cast"></ol>
-    <p class="cast-hint" id="cast-hint" hidden>캐릭터에 마우스를 올리거나 눌러 보세요</p>
   </section>
 
   <section class="study" aria-labelledby="study-title">
@@ -61,7 +60,6 @@ document.getElementById('cast').innerHTML = FAMILY.map(function(c){
   t.onload = function(){
     var a = document.createElement('img'); a.className = 'act'; a.src = t.src; a.alt = ''; a.width = 400; a.height = 600;
     li.querySelector('.fig').appendChild(a); li.classList.add('has-act'); li.tabIndex = 0;
-    document.getElementById('cast-hint').hidden = false;
     li.addEventListener('click', function(){ li.classList.toggle('acting'); });
     li.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.classList.toggle('acting'); } });
     li.addEventListener('mouseleave', function(){ li.classList.remove('acting'); });
@@ -79,9 +77,10 @@ var STUDY = [
   { t:'AI는 가끔, 아빠와 함께 써요', d:'AI는 여러 과목 중 하나예요. 필요할 때 아빠가 옆에서 같이 써요.', icon:'pencil', c:'#D6E6F5' }
 ];
 document.getElementById('study').innerHTML = STUDY.map(function(x, i){
-  return '<article class="st" style="--c:' + x.c + '"><div class="st-pic">' + window.DAD.doodle(x.icon) +
-    '<img src="assets/family/study-' + (i + 1) + '.webp" alt="" loading="lazy" onerror="this.remove()"></div>' +
-    '<h3>' + E(x.t) + '</h3><p>' + E(x.d) + '</p></article>';
+  return '<article class="st st-' + (i + 1) + ' no-pic" style="--c:' + x.c + '">' +
+    '<div class="st-pic"><img src="assets/family/study-' + (i + 1) + '.webp" alt="" loading="lazy" ' +
+    'onload="this.closest(\'.st\').classList.remove(\'no-pic\')" onerror="this.parentNode.remove()"></div>' +
+    '<div class="st-txt">' + window.DAD.doodle(x.icon) + '<h3><span>' + E(x.t) + '</span></h3><p>' + E(x.d) + '</p></div></article>';
 }).join('');
 </script>
 </body>
