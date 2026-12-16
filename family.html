@@ -28,11 +28,6 @@
     <ol class="cast" id="cast"></ol>
   </section>
 
-  <section class="sheets" aria-labelledby="sheets-title">
-    <h2 id="sheets-title">캐릭터 시트</h2>
-    <p>앞, 옆, 뒤 모습과 표정, 소품까지 한 장에 담았어요. 누르면 크게 볼 수 있어요.</p>
-    <div class="sheet-grid" id="sheet-grid"></div>
-  </section>
 </div>
 </main>
 <footer id="site-foot"></footer>
@@ -41,23 +36,18 @@
 <script src="assets/site.js"></script>
 <script>
 var FAMILY = [
-  {id:'dad',  name:'아빠', role:'받아 적는 사람', color:'#CBDDF3', desc:'아이들이 말하는 기획을 옆에서 받아 적고, 무엇을 만들어도 되는지 테두리만 정해 줘요.', tags:['남색 가디건','주머니 속 연필']},
-  {id:'mom',  name:'엄마', role:'함께 보는 사람', color:'#DCD3F0', desc:'아이들이 만든 것을 함께 보는 사람이에요. 가끔 등장해요.', tags:['라벤더 니트','낮은 포니테일']},
-  {id:'bit',  name:'빛이', role:'기획 담당', color:'#AEDDC8', desc:'첫째. A4에 게임 제목, 설명, 캐릭터 표를 직접 채워요.', tags:['민트 후드','A4와 연필']},
-  {id:'on',   name:'온이', role:'테스트 담당', color:'#F5C6B2', desc:'둘째. 만든 게임을 먼저 해 보고 고칠 점을 찾아요.', tags:['줄무늬 티','태블릿']},
-  {id:'girl', name:'딸',   role:'그림 담당', color:'#FBE7A4', desc:'셋째. 아직은 글보다 크레파스 그림이 먼저예요.', tags:['노란 원피스','크레파스']},
-  {id:'baby', name:'막내', role:'우리 집 막내', color:'#D6E6F5', desc:'넷째. 하늘색 담요를 덮고 유모차에 타고 있어요.', tags:['하늘색 담요','유모차']}
+  {id:'dad',  name:'아빠', role:'받아 적는 사람', color:'#CBDDF3', desc:'아이들이 말하는 기획을 옆에서 받아 적고, 무엇을 만들어도 되는지 테두리만 정해 줘요.'},
+  {id:'mom',  name:'엄마', role:'함께 보는 사람', color:'#DCD3F0', desc:'아이들이 만든 것을 함께 보는 사람이에요. 가끔 등장해요.'},
+  {id:'bit',  name:'빛이', role:'기획 담당', color:'#AEDDC8', desc:'첫째. A4에 게임 제목, 설명, 캐릭터 표를 직접 채워요.'},
+  {id:'on',   name:'온이', role:'테스트 담당', color:'#F5C6B2', desc:'둘째. 만든 게임을 먼저 해 보고 고칠 점을 찾아요.'},
+  {id:'girl', name:'딸',   role:'그림 담당', color:'#FBE7A4', desc:'셋째. 아직은 글보다 크레파스 그림이 먼저예요.'},
+  {id:'baby', name:'막내', role:'우리 집 막내', color:'#D6E6F5', desc:'넷째. 하늘색 담요를 덮고 유모차에 타고 있어요.'}
 ];
 var E = window.DAD.esc;
 document.getElementById('cast').innerHTML = FAMILY.map(function(c){
   return '<li class="who" style="--c:' + c.color + '">' +
-    '<img src="assets/family/' + c.id + '.webp" alt="' + E(c.name) + ' 캐릭터" width="360" height="520" loading="lazy">' +
-    '<h2><span>' + E(c.name) + '</span></h2><p class="role">' + E(c.role) + '</p><p class="desc">' + E(c.desc) + '</p>' +
-    '<p class="chips-s">' + c.tags.map(function(t){ return '<span>' + E(t) + '</span>'; }).join('') + '</p></li>';
-}).join('');
-document.getElementById('sheet-grid').innerHTML = FAMILY.map(function(c){
-  var src = 'assets/characters/' + c.id + '.webp';
-  return '<a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + E(c.name) + ' 3D 캐릭터 시트" loading="lazy" width="1672" height="941"><span>' + E(c.name) + '</span></a>';
+    '<div class="fig"><img src="assets/family/' + c.id + '.webp" alt="' + E(c.name) + ' 캐릭터" width="360" height="520" loading="lazy"></div>' +
+    '<h2><span>' + E(c.name) + '</span></h2><p class="role">' + E(c.role) + '</p><p class="desc">' + E(c.desc) + '</p>' + '</li>';
 }).join('');
 </script>
 </body>
