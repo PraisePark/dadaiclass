@@ -502,10 +502,10 @@ footer small{grid-column:1/-1;color:var(--ink-3);font-size:13px}
 .study-sub{margin:8px 0 26px;color:var(--ink-2);font-size:16px}
 /* 그림책처럼: 칸 없이 배경을 딴 그림과 글을 페이지 위에 흩어 놓음 */
 .study-list{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);row-gap:clamp(20px,3vw,40px);padding-top:10px;
-  grid-template-areas:"a a a a a a a . d d d d" "e e e e . b b b b b b b" ". c c c c c . f f f f ."}
+  grid-template-areas:"a a a a a a a . d d d d" "e e e e . b b b b b b b" ". c c c c c . f f f f ." ". . . . . . . g g g g ."}
 .st{position:relative;margin:0}
 .st-1{grid-area:a}.st-2{grid-area:b;margin-top:-60px}.st-3{grid-area:c;margin-top:-50px}
-.st-4{grid-area:d;align-self:center}.st-5{grid-area:e;align-self:center}.st-6{grid-area:f;align-self:center}
+.st-4{grid-area:d;align-self:center}.st-5{grid-area:e;align-self:center}.st-6{grid-area:f;align-self:center}.st-7{grid-area:g;align-self:start;margin-top:-40px}
 .st-pic img{display:block;width:100%;height:auto}
 .st-txt{position:relative;max-width:22em}
 .st:not(.no-pic) .st-txt{margin:6px 0 0 8%}
