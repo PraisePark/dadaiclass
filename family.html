@@ -21,11 +21,17 @@
 <div class="wrap">
   <section class="book" aria-labelledby="book-title">
     <header class="book-head">
-      <p class="book-hand">이 책에 나오는 사람들</p>
       <h1 id="book-title">우리 가족을 소개해요</h1>
       <p class="book-sub">아빠의 AI 교실은 이 여섯 명이 함께 만들어요. 아이들은 실제 얼굴 대신 캐릭터로만 나와요.</p>
     </header>
     <ol class="cast" id="cast"></ol>
+    <p class="cast-hint" id="cast-hint" hidden>캐릭터에 마우스를 올리거나 눌러 보세요</p>
+  </section>
+
+  <section class="study" aria-labelledby="study-title">
+    <h2 id="study-title">우리 가족은 이렇게 공부해요</h2>
+    <p class="study-sub">AI는 여러 과목 중 하나예요. 기본은 따로 있어요.</p>
+    <div class="study-list" id="study"></div>
   </section>
 
 </div>
@@ -45,9 +51,37 @@ var FAMILY = [
 ];
 var E = window.DAD.esc;
 document.getElementById('cast').innerHTML = FAMILY.map(function(c){
-  return '<li class="who" style="--c:' + c.color + '">' +
-    '<div class="fig"><img src="assets/family/' + c.id + '.webp" alt="' + E(c.name) + ' 캐릭터" width="360" height="520" loading="lazy"></div>' +
-    '<h2><span>' + E(c.name) + '</span></h2><p class="role">' + E(c.role) + '</p><p class="desc">' + E(c.desc) + '</p>' + '</li>';
+  return '<li class="who" style="--c:' + c.color + '" data-id="' + c.id + '">' +
+    '<div class="fig"><img class="base" src="assets/family/' + c.id + '.webp" alt="' + E(c.name) + ' 캐릭터" width="360" height="520" loading="lazy"></div>' +
+    '<h2><span>' + E(c.name) + '</span></h2><p class="role">' + E(c.role) + '</p><p class="desc">' + E(c.desc) + '</p></li>';
+}).join('');
+// 동작 그림: assets/family/아이디-act.webp 가 있으면 마우스를 올리거나 누를 때 바뀌어요
+[].forEach.call(document.querySelectorAll('.who'), function(li){
+  var t = new Image();
+  t.onload = function(){
+    var a = document.createElement('img'); a.className = 'act'; a.src = t.src; a.alt = ''; a.width = 360; a.height = 520;
+    li.querySelector('.fig').appendChild(a); li.classList.add('has-act'); li.tabIndex = 0;
+    document.getElementById('cast-hint').hidden = false;
+    li.addEventListener('click', function(){ li.classList.toggle('acting'); });
+    li.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.classList.toggle('acting'); } });
+    li.addEventListener('mouseleave', function(){ li.classList.remove('acting'); });
+  };
+  t.src = 'assets/family/' + li.getAttribute('data-id') + '-act.webp';
+});
+
+// 우리 가족은 이렇게 공부해요 (그림: assets/family/study-1.webp ~ study-6.webp)
+var STUDY = [
+  { t:'책을 많이 읽어요', d:'독서가 가장 중요해요. 생각하는 힘은 책에서 길러진다고 믿어요.', icon:'sheet', c:'#CBDDF3' },
+  { t:'운동도 많이 해요', d:'탁구, 축구, 농구, 야구, 수영, 자전거까지. 요즘은 야구에 푹 빠져 있어요.', icon:'people', c:'#AEDDC8' },
+  { t:'개인 기기는 아직 태블릿만 써요', d:'아이들이 쓰는 기기는 아직 태블릿 하나예요.', icon:'game', c:'#F5C6B2' },
+  { t:'영어와 수학도 기본으로 챙겨요', d:'새로운 것보다 기본기를 먼저 챙겨요.', icon:'grid', c:'#FBE7A4' },
+  { t:'친구와 실컷 놀아요', d:'친구와 노는 시간도 공부만큼 중요하다고 생각해요.', icon:'people', c:'#DCD3F0' },
+  { t:'AI는 가끔, 아빠와 함께 써요', d:'AI는 여러 과목 중 하나예요. 필요할 때 아빠가 옆에서 같이 써요.', icon:'pencil', c:'#D6E6F5' }
+];
+document.getElementById('study').innerHTML = STUDY.map(function(x, i){
+  return '<article class="st" style="--c:' + x.c + '"><div class="st-pic">' + window.DAD.doodle(x.icon) +
+    '<img src="assets/family/study-' + (i + 1) + '.webp" alt="" loading="lazy" onerror="this.remove()"></div>' +
+    '<h3>' + E(x.t) + '</h3><p>' + E(x.d) + '</p></article>';
 }).join('');
 </script>
 </body>
