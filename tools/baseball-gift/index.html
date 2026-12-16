@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 야구 기프트는? · 아빠의 AI 교실</title>
+<meta name="description" content="12문항으로 알아보는 우리 아이 야구 성향. 에이스 투수형부터 번개 주자형까지, 아이에게 어울리는 포지션과 집에서 하는 연습을 알려 드려요.">
+<meta property="og:title" content="내 야구 기프트는?">
+<meta property="og:description" content="12문항으로 알아보는 우리 아이 야구 성향과 어울리는 포지션.">
+<meta property="og:image" content="https://dadaiclass.com/tools/baseball-gift/icons/icon-512.png">
+<link rel="canonical" href="https://dadaiclass.com/tools/baseball-gift/">
+<meta name="theme-color" content="#2846C9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="야구 기프트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app" id="app">
+
+  <!-- 시작 -->
+  <section class="screen" id="s-intro" aria-labelledby="t-intro">
+    <p class="hand">아빠의 AI 교실 · 가족 도구</p>
+    <div class="ball" aria-hidden="true">⚾</div>
+    <h1 id="t-intro">내 야구 <mark>기프트</mark>는?</h1>
+    <p class="lead">12개 질문에 답하면 나에게 숨어 있는 야구 재능, <b>기프트</b>를 알려 줘요. 아이가 직접 고르고, 어려운 말은 부모님이 읽어 주세요.</p>
+    <ul class="types" id="type-chips" aria-label="여섯 가지 유형"></ul>
+    <button class="btn" id="start">시작하기</button>
+    <p class="fine">재미로 보는 성향 테스트예요. 실제 운동 능력을 판정하지 않아요. 답한 내용은 어디에도 저장되거나 보내지지 않아요.</p>
+  </section>
+
+  <!-- 문항 -->
+  <section class="screen" id="s-quiz" hidden aria-live="polite">
+    <div class="bar"><span id="bar"></span></div>
+    <p class="count"><b id="qno">1</b> / <span id="qtotal">12</span></p>
+    <h2 id="qtext"></h2>
+    <div class="answers" id="answers"></div>
+    <button class="link" id="back">← 이전 질문</button>
+  </section>
+
+  <!-- 결과 -->
+  <section class="screen" id="s-result" hidden aria-labelledby="r-name">
+    <p class="hand">나의 야구 기프트는</p>
+    <div class="card" id="r-card">
+      <div class="emoji" id="r-emoji"></div>
+      <h2 id="r-name"></h2>
+      <p class="tag" id="r-tag"></p>
+      <p id="r-desc"></p>
+      <div class="meter" id="r-meter"></div>
+    </div>
+    <div class="box">
+      <h3>나의 강점</h3>
+      <ul class="chips" id="r-str"></ul>
+      <h3>어울리는 포지션</h3>
+      <p id="r-pos"></p>
+      <h3>집에서 하는 연습 3가지</h3>
+      <ol id="r-prac"></ol>
+    </div>
+    <div class="box second" id="r-second"></div>
+    <div class="box parent">
+      <h3>부모님께</h3>
+      <p id="r-tip"></p>
+      <p class="partner" id="r-partner"></p>
+    </div>
+    <div class="row">
+      <button class="btn" id="share">결과 공유하기</button>
+      <button class="btn line" id="again">다시 하기</button>
+    </div>
+    <button class="btn line wide" id="install" hidden>홈 화면에 추가하기</button>
+    <details class="all">
+      <summary>다른 기프트 구경하기</summary>
+      <div id="all-types"></div>
+    </details>
+    <p class="fine">재미로 보는 성향 테스트예요. 아이는 자라면서 얼마든지 달라질 수 있어요.<br>
+      <a href="https://dadaiclass.com/blog/baseball-gift/">만든 이야기와 사용법</a> · <a href="https://dadaiclass.com/">아빠의 AI 교실</a></p>
+  </section>
+
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

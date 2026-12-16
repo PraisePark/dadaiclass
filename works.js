@@ -68,6 +68,16 @@ window.WORKS = [
     share: true
   },
   {
+    title: "내 야구 기프트는?",
+    cat: "가족 도구",
+    desc: "12문항으로 알아보는 우리 아이 야구 성향과 어울리는 포지션, 집에서 하는 연습까지.",
+    url: "tools/baseball-gift/",
+    color: "sky",
+    share: true,
+    images: ["tools/baseball-gift/icons/icon-512.png"],
+    guide: { title: "사용법과 만든 이야기", url: "blog/baseball-gift/" }
+  },
+  {
     title: "온 가족 퀴즈쇼",
     icon: "quiz",
     cat: "가족 도구",
