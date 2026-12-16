@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>글 · 아빠의 AI 교실</title>
+<title>이야기 · 아빠의 AI 교실</title>
 <meta name="description" content="AI 시대 아이 교육에 대한 생각, 아이와 함께 만든 과정, 가족 도구 사용법을 직접 겪은 그대로 써요.">
 <meta property="og:title" content="글 · 아빠의 AI 교실">
 <meta property="og:description" content="AI 시대 아이 교육에 대한 생각, 아이와 함께 만든 과정, 가족 도구 사용법을 직접 겪은 그대로 써요.">
@@ -22,12 +22,12 @@
   <section class="panel" aria-labelledby="pg-title">
     <span class="badge" aria-hidden="true" style="background:var(--butter)"></span>
     <div>
-      <h1 id="pg-title">글<sup id="total"></sup></h1>
-      <p>AI 시대 아이 교육에 대한 생각, 아이와 함께 만든 과정, 우리 집 도구 사용법을 직접 겪은 그대로 써요.</p>
+      <h1 id="pg-title">이야기<sup id="total"></sup></h1>
+      <p>아빠가 쓰는 칼럼이에요. AI 시대 아이 교육에 대한 생각, 아이와 함께 만든 과정을 직접 겪은 그대로 써요.</p>
     </div>
     <div class="side">
-      <label for="q">어떤 글을 찾으세요?</label>
-      <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" placeholder="예: 기획, 게임, 만다라트" autocomplete="off"></div>
+      <label for="q">어떤 이야기를 찾으세요?</label>
+      <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" placeholder="예: 기획, 게임, 문제 정의" autocomplete="off"></div>
     </div>
   </section>
   <div class="chips" id="chips" aria-label="카테고리"></div>
@@ -48,13 +48,13 @@
   var tints = ['#CBDDF3', '#AEDDC8', '#F5C6B2', '#FBE7A4'];
   D.filterList({ items: P, chips: 'chips', count: 'count', search: 'q', draw: function(list){
     var el = document.getElementById('list');
-    el.className = list.length ? 'cards' : 'none';
+    el.className = list.length ? 'columns' : 'none';
     el.innerHTML = list.length ? list.map(function(x, n){
       var href = D.esc(x.slug) + '/';
-      return '<article class="card"><a class="thumb" href="' + href + '" style="background:' + tints[n % 4] + '" aria-hidden="true" tabindex="-1">' + D.doodle(x.icon || 'sheet') + '</a>' +
-        '<div class="body"><span class="cat">' + D.esc(x.cat) + '</span><h3><a href="' + href + '">' + D.esc(x.title) + '</a></h3><p>' + D.esc(x.desc) + '</p>' +
-        '<div class="foot"><span class="by">' + D.esc(x.date) + '</span><a class="open" href="' + href + '">읽기</a></div></div></article>';
-    }).join('') : '찾는 글이 없어요. 다른 말로 찾아보세요.';
+      return '<article class="col-row"><a href="' + href + '"><time datetime="' + D.esc(x.date) + '">' + D.esc(x.date.replace(/-/g, '. ')) + '</time>' +
+        '<div><span class="cat">' + D.esc(x.cat) + '</span><h2>' + D.esc(x.title) + '</h2><p>' + D.esc(x.desc) + '</p></div>' +
+        '<span class="read">읽기</span></a></article>';
+    }).join('') : '찾는 이야기가 없어요. 다른 말로 찾아보세요.';
   }});
 })();
 </script>

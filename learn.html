@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배우기 · 아빠의 AI 교실</title>
+<meta name="description" content="전자책, 무료 가이드, 강의, 인쇄용 자료. 아이와 AI로 무언가를 만들어 보고 싶은 부모를 위한 배움터예요.">
+<meta property="og:title" content="배우기 · 아빠의 AI 교실">
+<meta property="og:description" content="전자책, 무료 가이드, 강의, 인쇄용 자료. 아이와 AI로 무언가를 만들어 보고 싶은 부모를 위한 배움터예요.">
+<meta property="og:image" content="https://dadaiclass.com/assets/hero.webp">
+<link rel="canonical" href="https://dadaiclass.com/learn.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="" data-page="learn">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top" id="site-top"></header>
+<main id="main" class="page">
+  <div class="wrap">
+    <section class="panel" aria-labelledby="pg-title">
+      <span class="badge" aria-hidden="true" style="background:var(--butter)"></span>
+      <div>
+        <h1 id="pg-title">배우기</h1>
+        <p>우리 집에서 해 본 과정을 다른 부모님도 따라 할 수 있게 정리했어요. 회원 가입 없이 볼 수 있고, 유료 자료는 판매처 페이지에서 구매해요.</p>
+      </div>
+    </section>
+    <div id="learn"></div>
+  </div>
+</main>
+<footer id="site-foot"></footer>
+<nav class="dock" id="site-dock" aria-label="바로가기"></nav>
+<script src="works.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var D = window.DAD, E = D.esc, L = window.LEARN || [];
+  document.querySelector('.panel .badge').innerHTML = D.doodle('sheet');
+  var groups = [
+    { id: 'ebook', title: '전자책', types: ['ebook'], icon: 'sheet', tint: 'var(--sky)', go: '구매하러 가기' },
+    { id: 'guide', title: '무료 가이드', types: ['guide'], icon: 'pencil', tint: 'var(--butter)', go: '이메일로 받기' },
+    { id: 'class', title: '강의', types: ['video', 'ppt'], icon: 'people', tint: 'var(--peach)', go: '강의 보기' },
+    { id: 'files', title: '자료 나눔', types: ['file'], icon: 'grid', tint: 'var(--mint)', go: '내려받기' }
+  ];
+  var label = { ebook: '전자책', guide: '무료 가이드', video: '영상 강의', ppt: 'PPT 강의', file: '인쇄용 PDF' };
+  document.getElementById('learn').innerHTML = groups.map(function(g){
+    var items = L.filter(function(x){ return g.types.indexOf(x.type) > -1; });
+    if (!items.length) return '';
+    return '<section class="learn-sec" id="' + g.id + '"><h2>' + g.title + '</h2><div class="learn-list">' + items.map(function(x){
+      var u = D.safeUrl(x.url), out = u && /^https?:/.test(u);
+      var btn = u ? '<a class="btn ' + (x.type === 'guide' ? 'btn-hl' : 'btn-ink') + '" href="' + E(u) + '"' + (out ? ' target="_blank" rel="noopener"' : ' download') + '>' + g.go + '</a>' : '<span class="soon">준비 중</span>';
+      return '<article class="learn-item"><div class="li-art" style="background:' + g.tint + '">' + D.doodle(g.icon) + '</div>' +
+        '<div class="li-body"><span class="cat">' + label[x.type] + (x.price ? ' · ' + E(x.price) : '') + (x.where ? ' · ' + E(x.where) : '') + '</span><h3>' + E(x.title) + '</h3><p>' + E(x.desc) + '</p></div>' +
+        '<div class="li-go">' + btn + '</div></article>';
+    }).join('') + '</div></section>';
+  }).join('');
+  // 무료 가이드 신청 폼이 있으면 그 주소로
+  var gf = D.safeUrl(D.S.guideFormUrl);
+  if (gf) document.querySelectorAll('#guide .soon').forEach(function(s){ s.outerHTML = '<a class="btn btn-hl" href="' + E(gf) + '" target="_blank" rel="noopener">이메일로 받기</a>'; });
+})();
+</script>
+</body>
+</html>

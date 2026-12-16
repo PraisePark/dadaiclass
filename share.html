@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>함께 나눠요 · 아빠의 AI 교실</title>
+<meta name="description" content="우리 집에서 써 보고 다른 집에서도 쓸모 있겠다 싶은 것만 골라 나눠요.">
+<meta property="og:title" content="함께 나눠요 · 아빠의 AI 교실">
+<meta property="og:description" content="우리 집에서 써 보고 다른 집에서도 쓸모 있겠다 싶은 것만 골라 나눠요.">
+<meta property="og:image" content="https://dadaiclass.com/assets/hero.webp">
+<link rel="canonical" href="https://dadaiclass.com/share.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="" data-page="share">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top" id="site-top"></header>
+<main id="main" class="page">
+  <div class="wrap">
+    <section class="panel" aria-labelledby="pg-title">
+      <span class="badge" aria-hidden="true" style="background:var(--mint)"></span>
+      <div>
+        <h1 id="pg-title">함께 나눠요</h1>
+        <p>만든 걸 전부 올리지는 않아요. 우리 집에서 써 보고, 다른 집에서도 바로 쓸 수 있겠다 싶은 것만 골라 두었어요.</p>
+      </div>
+    </section>
+    <div class="cards share-cards" id="share"></div>
+  </div>
+</main>
+<footer id="site-foot"></footer>
+<nav class="dock" id="site-dock" aria-label="바로가기"></nav>
+<script src="works.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var D = window.DAD;
+  document.querySelector('.panel .badge').innerHTML = D.doodle('people');
+  var list = D.W.filter(function(w){ return w.share && D.safeUrl(w.url); });
+  var el = document.getElementById('share');
+  if (!list.length) { el.className = 'none'; el.textContent = '나눌 것을 고르고 있어요.'; return; }
+  el.innerHTML = list.map(function(w, n){
+    return D.card({ title: w.title, url: w.url, desc: w.desc, cat: w.cat, by: '아빠의 AI 교실', sns: '', img: (w.images || [])[0] || '', icon: w.icon }, n);
+  }).join('');
+})();
+</script>
+</body>
+</html>

@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dadaiclass.com/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://dadaiclass.com/works.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://dadaiclass.com/dads.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://dadaiclass.com/blog/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://dadaiclass.com/blog/ai-education/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://dadaiclass.com/tools/</loc><lastmod>2026-12-16</lastmod></url>
@@ -11,4 +10,6 @@
   <url><loc>https://dadaiclass.com/contact.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://dadaiclass.com/privacy.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://dadaiclass.com/family.html</loc></url>
+  <url><loc>https://dadaiclass.com/share.html</loc></url>
+  <url><loc>https://dadaiclass.com/learn.html</loc></url>
 </urlset>

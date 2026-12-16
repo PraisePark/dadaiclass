@@ -5,7 +5,7 @@
   var ROOT = document.body.getAttribute('data-root') || '';
   var rel = function(u){ return (!u || /^(https?:|#|mailto:)/.test(u)) ? u : ROOT + u; };
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-  var safeUrl = function(u){ u = String(u || '').trim(); return /^(https?:\/\/|#|[a-z0-9][a-z0-9\-\/]*(\.html)?(#[\w-]*)?$|assets\/[\w\-\/.]+$)/.test(u) ? u : ''; };
+  var safeUrl = function(u){ u = String(u || '').trim(); return /^(https?:\/\/|#|[a-z0-9][a-z0-9\-\/]*(\.html)?(#[\w-]*)?$|(assets|files)\/[\w\-\/.]+$)/.test(u) ? u : ''; };
   var isOut = function(u){ return /^https?:/.test(u); };
   var tgt = function(u){ return isOut(u) ? ' target="_blank" rel="noopener"' : ''; };
   var ext = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
@@ -29,17 +29,18 @@
   var top = document.getElementById('site-top');
   if (top) top.innerHTML = '<div class="wrap"><a class="brand" href="' + rel('index.html') + '"><img src="' + rel('assets/profile.webp') + '" alt="">아빠의 AI 교실</a>' +
     '<nav class="menu" aria-label="주요 메뉴">' +
-    '<a href="' + rel('works.html') + '" data-nav="works">만든 것</a>' +
-    '<a href="' + rel('blog/') + '" data-nav="blog">글</a>' +
-    '<a href="' + rel('dads.html') + '" data-nav="dads">아빠들</a>' +
-    '<a href="' + rel('about.html') + '" data-nav="about">소개</a>' +
-    '<a class="btn btn-ink guide-link" href="' + rel('index.html#guide') + '">무료 가이드</a></nav></div>';
+    '<a href="' + rel('family.html') + '" data-nav="family">우리 가족</a>' +
+    '<a href="' + rel('blog/') + '" data-nav="blog">이야기</a>' +
+    '<a href="' + rel('works.html') + '" data-nav="works">작품</a>' +
+    '<a href="' + rel('share.html') + '" data-nav="share">함께 나눠요</a>' +
+    '<a href="' + rel('learn.html') + '" data-nav="learn">배우기</a>' +
+    '<a class="btn btn-ink guide-link" href="' + rel('learn.html#guide') + '">무료 가이드</a></nav></div>';
   var foot = document.getElementById('site-foot');
   if (foot) foot.innerHTML = '<div class="wrap"><div class="foot-brand"><b>아빠의 AI 교실</b><span>이륙하는 일상이 만드는 AI 시대 아이 교육 이야기</span></div>' +
-    '<nav class="foot-links" aria-label="사이트 정보"><a href="' + rel('about.html') + '">소개</a><a href="' + rel('family.html') + '">등장인물</a><a href="' + rel('contact.html') + '">연락하기</a><a href="' + rel('privacy.html') + '">개인정보처리방침</a><a href="https://instagram.com/dad.ai.class" target="_blank" rel="noopener">인스타그램</a></nav>' +
+    '<nav class="foot-links" aria-label="사이트 정보"><a href="' + rel('about.html') + '">소개</a><a href="' + rel('contact.html') + '">연락하기</a><a href="' + rel('privacy.html') + '">개인정보처리방침</a><a href="https://instagram.com/dad.ai.class" target="_blank" rel="noopener">인스타그램</a></nav>' +
     '<small>© 2026 아빠의 AI 교실. 아이 실명과 얼굴은 올리지 않아요.</small></div>';
   var dock = document.getElementById('site-dock');
-  if (dock) dock.innerHTML = '<a href="' + rel('index.html') + '" data-nav="home">홈</a><a href="' + rel('works.html') + '" data-nav="works">만든 것</a><a href="' + rel('blog/') + '" data-nav="blog">글</a><a href="' + rel('dads.html') + '" data-nav="dads">아빠들</a>';
+  if (dock) dock.innerHTML = '<a href="' + rel('index.html') + '" data-nav="home">홈</a><a href="' + rel('family.html') + '" data-nav="family">가족</a><a href="' + rel('blog/') + '" data-nav="blog">이야기</a><a href="' + rel('works.html') + '" data-nav="works">작품</a><a href="' + rel('learn.html') + '" data-nav="learn">배우기</a>';
 
   // 애드센스: 승인 후 SITE.adsenseClient 에 ca-pub-... 을 넣으면, <body data-ads="on"> 페이지(글, 도구)에만 붙어요
   if (S.adsenseClient && /^ca-pub-\d+$/.test(S.adsenseClient) && document.body.getAttribute('data-ads') === 'on') {
@@ -64,7 +65,7 @@
     var cls = 'cell c-' + esc(w.color || 'paper') + (big && w.size === 'big' ? ' big' : '');
     var imgs = (w.images || []).map(safeUrl).filter(Boolean);
     var visual = imgs.length ? '<div class="shots">' + imgs.slice(0, 2).map(function(s){ return '<img src="' + esc(rel(s)) + '" alt="" loading="lazy">'; }).join('') + '</div>' : doodle(w.icon);
-    var g = w.guide && w.guide.title ? '<span class="tag on">무료 가이드</span>' : '<span class="tag off">가이드 준비 중</span>';
+    var g = w.guide && w.guide.title ? '<span class="tag on">가이드 있음</span>' : '<span class="tag off">제작 기록 준비 중</span>';
     return '<' + tag + ' class="' + cls + '"' + attrs + '>' +
       '<span class="cat">' + esc(w.cat) + '</span>' +
       (isOut(url) ? '<span class="ext">' + ext + '</span>' : '') +
@@ -72,7 +73,7 @@
       '<div><h3>' + esc(w.title) + '</h3><p>' + esc(w.desc) + '</p><div class="tags">' + g + '</div></div>' +
       '</' + tag + '>';
   };
-  var nextBlock = function(used){ var r = (4 - ((used + 1) % 4)) % 4; return '<a class="cell next" style="--span:' + (1 + r) + '" href="' + rel('dads.html') + '"><span class="cat">만드는 중</span>' + doodle('game') + '<div><h3>다음 게임</h3><p>아이들이 지금 A4에 기획하고 있어요</p></div></a>'; };
+  var nextBlock = function(used){ var r = (4 - ((used + 1) % 4)) % 4; return '<a class="cell next" style="--span:' + (1 + r) + '" href="' + rel('works.html#idea') + '"><span class="cat">다음 작품</span>' + doodle('pencil') + '<div><h3>아이디어 모음</h3><p>아이들에게 무엇이 필요할지 고민하는 중이에요</p></div></a>'; };
 
   // 아빠들 결과물: 공개용 시트(CSV)
   var parseCSV = function(t){
@@ -103,9 +104,9 @@
   var tints = ['#CBDDF3', '#AEDDC8', '#F5C6B2', '#FBE7A4'];
   var catIcon = function(c){ return /게임/.test(c) ? 'game' : /도구|앱/.test(c) ? 'check' : /그림|글|책/.test(c) ? 'pencil' : 'sheet'; };
   var card = function(x, n){
-    var img = safeUrl(x.img) && /^(https?:|assets\/)/.test(x.img) ? '<img src="' + esc(rel(x.img)) + '" alt="" loading="lazy">' : doodle(catIcon(x.cat));
+    var img = safeUrl(x.img) && /^(https?:|assets\/)/.test(x.img) ? '<img src="' + esc(rel(x.img)) + '" alt="" loading="lazy">' : doodle(x.icon || catIcon(x.cat));
     var sns = isOut(safeUrl(x.sns)) ? ' · <a href="' + esc(x.sns) + '" target="_blank" rel="noopener">인스타·블로그</a>' : '';
-    return '<article class="card"><div class="thumb" style="background:' + tints[n % 4] + '">' + img + '</div>' +
+    return '<article class="card"><div class="thumb" style="background:' + tints[(n || 0) % 4] + '">' + img + '</div>' +
       '<div class="body"><span class="cat">' + esc(x.cat) + '</span><h3><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a></h3><p>' + esc(x.desc) + '</p>' +
       '<div class="foot"><span class="by">' + esc(x.by || '익명의 아빠') + sns + '</span><a class="open" href="' + esc(x.url) + '" target="_blank" rel="noopener">열기 ' + ext + '</a></div></div></article>';
   };
