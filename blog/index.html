@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글 · 아빠의 AI 교실</title>
+<meta name="description" content="AI 시대 아이 교육에 대한 생각, 아이와 함께 만든 과정, 가족 도구 사용법을 직접 겪은 그대로 써요.">
+<meta property="og:title" content="글 · 아빠의 AI 교실">
+<meta property="og:description" content="AI 시대 아이 교육에 대한 생각, 아이와 함께 만든 과정, 가족 도구 사용법을 직접 겪은 그대로 써요.">
+<meta property="og:image" content="https://dadaiclass.com/assets/hero.webp">
+<link rel="canonical" href="https://dadaiclass.com/blog/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-page="blog">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top" id="site-top"></header>
+<main id="main">
+<div class="wrap page">
+  <section class="panel" aria-labelledby="pg-title">
+    <span class="badge" aria-hidden="true" style="background:var(--butter)"></span>
+    <div>
+      <h1 id="pg-title">글<sup id="total"></sup></h1>
+      <p>AI 시대 아이 교육에 대한 생각, 아이와 함께 만든 과정, 우리 집 도구 사용법을 직접 겪은 그대로 써요.</p>
+    </div>
+    <div class="side">
+      <label for="q">어떤 글을 찾으세요?</label>
+      <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" placeholder="예: 기획, 게임, 만다라트" autocomplete="off"></div>
+    </div>
+  </section>
+  <div class="chips" id="chips" aria-label="카테고리"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+</div>
+</main>
+<footer id="site-foot"></footer>
+<nav class="dock" id="site-dock" aria-label="바로가기"></nav>
+<script src="../works.js"></script>
+<script src="../posts.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var D = window.DAD, P = window.POSTS || [];
+  document.querySelector('.panel .badge').innerHTML = D.doodle('pencil');
+  document.getElementById('total').textContent = P.length;
+  var tints = ['#CBDDF3', '#AEDDC8', '#F5C6B2', '#FBE7A4'];
+  D.filterList({ items: P, chips: 'chips', count: 'count', search: 'q', draw: function(list){
+    var el = document.getElementById('list');
+    el.className = list.length ? 'cards' : 'none';
+    el.innerHTML = list.length ? list.map(function(x, n){
+      var href = D.esc(x.slug) + '/';
+      return '<article class="card"><a class="thumb" href="' + href + '" style="background:' + tints[n % 4] + '" aria-hidden="true" tabindex="-1">' + D.doodle(x.icon || 'sheet') + '</a>' +
+        '<div class="body"><span class="cat">' + D.esc(x.cat) + '</span><h3><a href="' + href + '">' + D.esc(x.title) + '</a></h3><p>' + D.esc(x.desc) + '</p>' +
+        '<div class="foot"><span class="by">' + D.esc(x.date) + '</span><a class="open" href="' + href + '">읽기</a></div></div></article>';
+    }).join('') : '찾는 글이 없어요. 다른 말로 찾아보세요.';
+  }});
+})();
+</script>
+</body>
+</html>

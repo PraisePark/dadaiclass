@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가족 도구 · 아빠의 AI 교실</title>
+<meta name="description" content="아이와 함께 기획하고 AI로 만들어 우리 집에서 실제로 쓰는 가족 도구 모음과 사용법.">
+<meta property="og:title" content="가족 도구 · 아빠의 AI 교실">
+<meta property="og:description" content="아이와 함께 기획하고 AI로 만들어 우리 집에서 실제로 쓰는 가족 도구 모음과 사용법.">
+<meta property="og:image" content="https://dadaiclass.com/assets/hero.webp">
+<link rel="canonical" href="https://dadaiclass.com/tools/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-page="works" data-ads="on">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top" id="site-top"></header>
+<main id="main">
+<div class="wrap page">
+  <section class="panel" aria-labelledby="pg-title">
+    <span class="badge" aria-hidden="true" style="background:var(--mint)"></span>
+    <div>
+      <h1 id="pg-title">가족 도구</h1>
+      <p>우리 집에서 실제로 쓰려고 만든 도구들이에요. 도구마다 왜 만들었는지, 어떻게 쓰는지 설명을 함께 붙여 둘게요.</p>
+    </div>
+    <div class="side"><a class="btn btn-line" href="../works.html">만든 것 전체 보기</a></div>
+  </section>
+  <p class="count" style="margin-top:26px"><b>도구는 하나씩 이 주소 아래로 옮겨 오고 있어요.</b></p>
+  <div class="table" id="table"></div>
+</div>
+</main>
+<footer id="site-foot"></footer>
+<nav class="dock" id="site-dock" aria-label="바로가기"></nav>
+<script src="../works.js"></script>
+<script src="../posts.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(function(){ var D = window.DAD;
+  var list = D.W.filter(function(w){ return w.cat === '가족 도구'; });
+  document.getElementById('table').innerHTML = list.map(function(w){ return D.block(w, false); }).join('');
+})();
+</script>
+</body>
+</html>

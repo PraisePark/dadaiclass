@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아빠들이 만든 것 · 아빠의 AI 교실</title>
+<meta name="description" content="아빠와 아이가 함께 AI로 만든 게임, 도구, 앱을 인스타그램·블로그 링크와 함께 모았어요.">
+<meta property="og:title" content="아빠들이 만든 것 · 아빠의 AI 교실">
+<meta property="og:description" content="아빠와 아이가 함께 AI로 만든 게임, 도구, 앱을 인스타그램·블로그 링크와 함께 모았어요.">
+<meta property="og:image" content="assets/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="dads">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top" id="site-top"></header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <section class="panel" aria-labelledby="pg-title">
+      <span class="badge" aria-hidden="true" style="background:var(--mint)"></span>
+      <div>
+        <h1 id="pg-title">아빠들이 만든 것</h1>
+        <p>아이와 함께 AI로 만든 결과물을 올려 주세요. 확인한 뒤 인스타그램이나 블로그 링크와 함께 여기에 소개해 드려요.</p>
+      </div>
+      <div class="side">
+        <label for="q">어떤 걸 찾으세요?</label>
+        <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" placeholder="예: 게임, 그림책, 아빠 이름" autocomplete="off"></div>
+        <a class="btn btn-ink submit-link" href="#howto">내 결과물 올리기</a>
+      </div>
+    </section>
+    <ol class="howto" id="howto" aria-label="올리는 순서">
+      <li><span class="n">1</span><b>폼으로 올려요</b><span>결과물 링크, 한 줄 소개, 인스타그램이나 블로그 주소를 적어요.</span></li>
+      <li><span class="n">2</span><b>확인해요</b><span>아이 이름, 얼굴, 학교가 드러나지 않는지 보고 올려요.</span></li>
+      <li><span class="n">3</span><b>여기에 소개돼요</b><span>카드에 만든 사람과 SNS 링크가 함께 실려요.</span></li>
+    </ol>
+
+    <div class="chips" id="chips" aria-label="카테고리"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+  </div>
+</main>
+
+<footer id="site-foot"></footer>
+
+<nav class="dock" id="site-dock" aria-label="바로가기"></nav>
+
+<script src="works.js"></script>
+<script src="posts.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var D = window.DAD;
+  document.querySelector('.panel .badge').innerHTML = D.doodle('people');
+  D.loadDads().then(function(items){
+    var el = document.getElementById('list');
+    if (!items.length) {
+      document.getElementById('chips').hidden = true; document.getElementById('count').hidden = true;
+      el.innerHTML = D.emptyDads(); return;
+    }
+    D.filterList({ items: items, chips: 'chips', count: 'count', search: 'q', draw: function(list, all){
+      el.className = list.length ? 'cards' : 'none';
+      el.innerHTML = list.length ? list.map(D.card).join('') + (all ? D.inviteCard() : '') : '찾는 결과물이 없어요. 다른 말로 찾아보세요.';
+    }});
+  });
+})();
+</script>
+</body>
+</html>

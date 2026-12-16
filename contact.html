@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연락하기 · 아빠의 AI 교실</title>
+<meta name="description" content="아빠의 AI 교실에 강의, 협업, 결과물 소개를 문의하는 방법.">
+<meta property="og:title" content="연락하기 · 아빠의 AI 교실">
+<meta property="og:description" content="아빠의 AI 교실에 강의, 협업, 결과물 소개를 문의하는 방법.">
+<meta property="og:image" content="https://dadaiclass.com/assets/hero.webp">
+<link rel="canonical" href="https://dadaiclass.com/contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="" data-page="contact">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top" id="site-top"></header>
+<main id="main">
+<div class="wrap doc">
+  <h1>연락하기</h1>
+  <p class="sub">궁금한 점이나 함께하고 싶은 일이 있다면 편하게 연락 주세요.</p>
+  <section>
+    <h2>연락 방법</h2>
+    <table>
+      <tr><th>인스타그램 DM</th><td><a href="https://instagram.com/dad.ai.class" target="_blank" rel="noopener">@dad.ai.class</a> 로 메시지를 보내 주세요. 가장 빨리 확인해요.</td></tr>
+      <tr id="row-mail" hidden><th>이메일</th><td><a id="mail-link" href="#"></a></td></tr>
+      <tr id="row-form" hidden><th>문의 폼</th><td><a id="form-link" href="#" target="_blank" rel="noopener">문의 남기기</a></td></tr>
+    </table>
+    <p class="muted">보통 2~3일 안에 답장해요. 아이 관련 개인정보는 보내지 말아 주세요.</p>
+  </section>
+  <section>
+    <h2>이런 문의를 받아요</h2>
+    <ul>
+      <li>학부모 대상 AI 교육 특강, 도서관·학교·기관 강의</li>
+      <li>아이와 함께 만든 결과물 소개 (<a href="dads.html">아빠들이 만든 것</a>에 올리기)</li>
+      <li>무료 가이드, 전자책 관련 질문</li>
+      <li>교육·육아 관련 협업 제안</li>
+    </ul>
+  </section>
+</div>
+</main>
+<footer id="site-foot"></footer>
+<nav class="dock" id="site-dock" aria-label="바로가기"></nav>
+<script src="works.js"></script>
+<script src="posts.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){ var S = window.SITE || {};
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.contactEmail || '')) { var a = document.getElementById('mail-link'); a.href = 'mailto:' + S.contactEmail; a.textContent = S.contactEmail; document.getElementById('row-mail').hidden = false; }
+  if (/^https:\/\//.test(S.contactFormUrl || '')) { document.getElementById('form-link').href = S.contactFormUrl; document.getElementById('row-form').hidden = false; }
+})();
+</script>
+</body>
+</html>
