@@ -52,14 +52,14 @@ var FAMILY = [
 var E = window.DAD.esc;
 document.getElementById('cast').innerHTML = FAMILY.map(function(c){
   return '<li class="who" style="--c:' + c.color + '" data-id="' + c.id + '">' +
-    '<div class="fig"><img class="base" src="assets/family/' + c.id + '.webp" alt="' + E(c.name) + ' 캐릭터" width="360" height="520" loading="lazy"></div>' +
+    '<div class="fig"><img class="base" src="assets/family/' + c.id + '.webp" alt="' + E(c.name) + ' 캐릭터" width="400" height="600" loading="lazy"></div>' +
     '<h2><span>' + E(c.name) + '</span></h2><p class="role">' + E(c.role) + '</p><p class="desc">' + E(c.desc) + '</p></li>';
 }).join('');
 // 동작 그림: assets/family/아이디-act.webp 가 있으면 마우스를 올리거나 누를 때 바뀌어요
 [].forEach.call(document.querySelectorAll('.who'), function(li){
   var t = new Image();
   t.onload = function(){
-    var a = document.createElement('img'); a.className = 'act'; a.src = t.src; a.alt = ''; a.width = 360; a.height = 520;
+    var a = document.createElement('img'); a.className = 'act'; a.src = t.src; a.alt = ''; a.width = 400; a.height = 600;
     li.querySelector('.fig').appendChild(a); li.classList.add('has-act'); li.tabIndex = 0;
     document.getElementById('cast-hint').hidden = false;
     li.addEventListener('click', function(){ li.classList.toggle('acting'); });
