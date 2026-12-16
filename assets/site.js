@@ -36,7 +36,7 @@
     '<a class="btn btn-ink guide-link" href="' + rel('index.html#guide') + '">무료 가이드</a></nav></div>';
   var foot = document.getElementById('site-foot');
   if (foot) foot.innerHTML = '<div class="wrap"><div class="foot-brand"><b>아빠의 AI 교실</b><span>이륙하는 일상이 만드는 AI 시대 아이 교육 이야기</span></div>' +
-    '<nav class="foot-links" aria-label="사이트 정보"><a href="' + rel('about.html') + '">소개</a><a href="' + rel('contact.html') + '">연락하기</a><a href="' + rel('privacy.html') + '">개인정보처리방침</a><a href="https://instagram.com/dad.ai.class" target="_blank" rel="noopener">인스타그램</a></nav>' +
+    '<nav class="foot-links" aria-label="사이트 정보"><a href="' + rel('about.html') + '">소개</a><a href="' + rel('family.html') + '">등장인물</a><a href="' + rel('contact.html') + '">연락하기</a><a href="' + rel('privacy.html') + '">개인정보처리방침</a><a href="https://instagram.com/dad.ai.class" target="_blank" rel="noopener">인스타그램</a></nav>' +
     '<small>© 2026 아빠의 AI 교실. 아이 실명과 얼굴은 올리지 않아요.</small></div>';
   var dock = document.getElementById('site-dock');
   if (dock) dock.innerHTML = '<a href="' + rel('index.html') + '" data-nav="home">홈</a><a href="' + rel('works.html') + '" data-nav="works">만든 것</a><a href="' + rel('blog/') + '" data-nav="blog">글</a><a href="' + rel('dads.html') + '" data-nav="dads">아빠들</a>';

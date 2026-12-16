@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>등장인물 · 아빠의 AI 교실</title>
+<meta name="description" content="아빠의 AI 교실에 나오는 가족 캐릭터를 소개해요. 아빠, 엄마, 빛이, 온이, 딸, 막내.">
+<meta property="og:title" content="등장인물 · 아빠의 AI 교실">
+<meta property="og:description" content="아빠의 AI 교실에 나오는 가족 캐릭터를 소개해요.">
+<meta property="og:image" content="https://dadaiclass.com/assets/hero.webp">
+<link rel="canonical" href="https://dadaiclass.com/family.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="" data-page="family">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top" id="site-top"></header>
+<main id="main">
+<div class="wrap">
+  <div class="fam-head">
+    <h1>등장인물</h1>
+    <p>사이트와 인스타그램에 나오는 우리 가족이에요. 아이들은 실제 얼굴 대신 캐릭터로만 나와요.</p>
+  </div>
+  <div class="fam" id="fam"></div>
+</div>
+</main>
+<footer id="site-foot"></footer>
+<nav class="dock" id="site-dock" aria-label="바로가기"></nav>
+<script src="works.js"></script>
+<script src="assets/site.js"></script>
+<script>
+// 시트 이미지를 assets/characters/아이디.webp 로 넣으면 자동으로 보여요.
+var FAMILY = [
+  {id:'dad',   name:'아빠',  role:'받아 적고 테두리를 정해 주는 사람', color:'var(--sky)',
+   desc:'아이들이 말하는 기획을 옆에서 받아 적고, 무엇을 만들어도 되는지 테두리만 정해 줘요. 가슴 주머니에는 늘 연필이 있어요.', tags:['남색 가디건','연필']},
+  {id:'mom',   name:'엄마',  role:'가끔 등장해요', color:'#DCD3F0',
+   desc:'라벤더 니트에 낮은 포니테일. 아이들이 만든 것을 함께 보는 사람이에요.', tags:['라벤더 니트','포니테일']},
+  {id:'bit',   name:'빛이',  role:'기획 담당 · 큰아이', color:'var(--mint)',
+   desc:'민트색 후드를 입고 A4에 게임을 기획해요. 제목, 설명, 캐릭터 표를 직접 채워요.', tags:['민트 후드','A4 기획서']},
+  {id:'on',    name:'온이',  role:'테스트 담당 · 작은아이', color:'var(--peach)',
+   desc:'복숭앗빛 줄무늬 티셔츠. 태블릿으로 게임을 해 보고 고칠 점을 찾아내요.', tags:['줄무늬 티','태블릿']},
+  {id:'girl',  name:'딸',    role:'그림 담당', color:'var(--butter)',
+   desc:'노란 원피스에 똥머리. 아직은 글보다 크레파스 그림이 먼저예요.', tags:['노란 원피스','크레파스']},
+  {id:'baby',  name:'막내',  role:'우리 집 막내', color:'#E4EEF8',
+   desc:'하늘색 담요를 덮고 크림색 유모차에 타고 있어요.', tags:['하늘색 담요','유모차']}
+];
+document.getElementById('fam').innerHTML = FAMILY.map(function(c){
+  var src = 'assets/characters/' + c.id + '.webp';
+  return '<article class="fam-card" style="--c:' + c.color + '">' +
+    '<a class="fam-sheet" href="' + src + '" target="_blank" rel="noopener" aria-label="' + DAD.esc(c.name) + ' 캐릭터 시트 크게 보기">' +
+      '<img src="' + src + '" alt="' + DAD.esc(c.name) + ' 3D 캐릭터 시트" loading="lazy" onerror="this.parentNode.classList.add(\'nosheet\');this.remove()">' +
+      '<span class="fam-wait">캐릭터 시트 준비 중</span></a>' +
+    '<div class="fam-body"><h2>' + DAD.esc(c.name) + '</h2><p class="fam-role">' + DAD.esc(c.role) + '</p>' +
+    '<p>' + DAD.esc(c.desc) + '</p><div class="fam-tags">' + c.tags.map(function(t){return '<span>' + DAD.esc(t) + '</span>';}).join('') + '</div></div></article>';
+}).join('');
+</script>
+</body>
+</html>
