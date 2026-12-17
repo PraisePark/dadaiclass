@@ -522,3 +522,24 @@ footer small{grid-column:1/-1;color:var(--ink-3);font-size:13px}
   .st-2:not(.no-pic) .st-txt{text-align:left;margin-left:8%}
   .st.no-pic{transform:none;width:80%}
 }
+
+/* 홈: 전자책 · 강의 (철학 → 방법 → 작품 → 책 → 강의 흐름) */
+.book-sec{padding:clamp(70px,9vw,120px) 0 0}
+.book-in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
+.book-cover{aspect-ratio:1/1.414;max-width:300px;width:100%;margin:0 auto;background:var(--hl);border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-3deg)}
+.book-cover b{font:800 clamp(24px,2.6vw,32px)/1.25 var(--display);letter-spacing:-.05em}
+.book-cover span{font:400 22px/1 var(--hand);color:var(--pen)}
+.book-in h2{margin:0;font:800 clamp(28px,3.6vw,44px)/1.2 var(--display);letter-spacing:-.055em}
+.book-in p{margin:16px 0 0;font-size:17px;line-height:1.75;color:var(--ink-2);max-width:32em}
+.book-in .gname{margin:22px 0 18px;color:var(--ink)}
+.book-in .note{display:block;margin-top:12px;font-size:14px;color:var(--ink-2)}
+.lecture-sec{padding:0 0 clamp(90px,12vw,140px)}
+.lecture-sec h2{margin:0;font:800 clamp(26px,3.2vw,38px)/1.2 var(--display);letter-spacing:-.055em}
+.lecture-sub{margin:10px 0 24px;color:var(--ink-2);font-size:16px}
+.lecture-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lec{display:flex;flex-direction:column;gap:8px;padding:24px 26px;background:#fff;border:2px solid var(--ink);color:inherit;text-decoration:none}
+.lec b{font:800 21px/1.3 var(--display);letter-spacing:-.045em}
+.lec span{font-size:15px;line-height:1.7;color:var(--ink-2)}
+.lec em{font-style:normal;font:400 22px/1 var(--hand);color:var(--pen);margin-top:4px}
+.lec.lec-soon{border-style:dashed}
+@media(max-width:760px){.book-in{grid-template-columns:1fr}.book-cover{max-width:220px}.lecture-list{grid-template-columns:1fr}}
