@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작품 · 아빠의 AI 교실</title>
+<meta name="description" content="아이디어 모음, 제작 검토, 제작 결과. 아이와 함께 기획하고 AI로 만든 작품을 세 단계로 기록해요.">
+<meta property="og:title" content="작품 · 아빠의 AI 교실">
+<meta property="og:description" content="아이와 함께 기획하고 AI로 만들어 우리 집에서 실제로 쓰는 게임과 가족 도구 모음.">
+<meta property="og:image" content="assets/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="works">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top" id="site-top"></header>
+
+<main id="main" class="page">
+  <div class="wrap" id="work"></div>
+</main>
+<footer id="site-foot"></footer>
+<nav class="dock" id="site-dock" aria-label="바로가기"></nav>
+<script src="works.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var D = window.DAD, E = D.esc, L = window.LEARN || [];
+  var render = function(){
+    var id = location.hash.slice(1), w = D.W.filter(function(x){ return x.id === id; })[0];
+    var box = document.getElementById('work');
+    if (!w) { box.innerHTML = '<p class="wk-miss">작품을 찾지 못했어요. <a href="works.html">작품 목록</a>으로 돌아가 주세요.</p>'; return; }
+    document.title = w.title + ' · 아빠의 AI 교실';
+    var u = D.safeUrl(w.url), out = /^https?:/.test(u);
+    var pic = w.shot ? '<img class="' + (w.phone ? 'is-phone' : 'is-wide') + '" src="' + E(w.shot) + '" alt="' + E(w.title) + ' 첫 화면">'
+      : '<div class="wd-icons">' + (w.images || []).map(function(s){ return '<img src="' + E(s) + '" alt="">'; }).join('') + '</div>';
+    var P = w.process || {};
+    var step = function(n, t, v){ return '<li class="wd-step"><span class="wd-no">' + n + '</span><div><h3>' + t + '</h3>' + (v ? '<p>' + E(v) + '</p>' : '<p class="wd-empty">정리 중이에요.</p>') + '</div></li>'; };
+    var links = (w.learn || []).map(function(k){
+      if (typeof k === 'string') {
+        var x = L.filter(function(l){ return l.type === k; })[0]; if (!x) return '';
+        var lu = k === 'guide' ? (D.safeUrl(D.S.guideFormUrl) || 'learn.html#guide') : (D.safeUrl(x.url) || 'learn.html#ebook');
+        return { kind: k === 'ebook' ? '전자책' : '무료 가이드', title: x.title, desc: x.desc, url: lu, go: k === 'ebook' ? (D.safeUrl(x.url) ? '전자책 보기' : '전자책 소개 보기') : '무료 가이드 받기' };
+      }
+      return { kind: '가이드', title: k.title, desc: k.desc, url: D.safeUrl(k.url), go: k.go || '보기' };
+    }).filter(Boolean);
+    box.innerHTML =
+      '<nav class="crumb"><a href="works.html">작품</a> / ' + E(w.title) + '</nav>' +
+      '<section class="wd-hero t-' + E(w.color || 'paper') + '"><div class="wd-pic">' + pic + '</div><div class="wd-info"><span class="cat">' + E(w.cat) + '</span><h1>' + E(w.title) + '</h1><p>' + E(w.desc) + '</p>' +
+        (u ? '<a class="btn btn-hl wd-try" href="' + E(u) + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '>체험해 보기</a>' : '<span class="soon">준비 중</span>') + '</div></section>' +
+      '<section class="wd-proc" aria-labelledby="proc-t"><h2 id="proc-t">제작 과정</h2><ol class="wd-steps">' +
+        step(1, '아이디어', P.idea) + step(2, '제작 검토', P.review) + step(3, '결과물', P.result) + '</ol></section>' +
+      (links.length ? '<section class="wd-learn" aria-labelledby="learn-t"><h2 id="learn-t">따라 만들어 보고 싶다면</h2><div class="wd-links">' + links.map(function(x){
+        var o = /^https?:/.test(x.url);
+        return '<a class="wd-link" href="' + E(x.url) + '"' + (o ? ' target="_blank" rel="noopener"' : '') + '><span class="cat">' + x.kind + '</span><h3>' + E(x.title) + '</h3><p>' + E(x.desc) + '</p><em>' + x.go + '</em></a>';
+      }).join('') + '</div></section>' : '');
+    window.scrollTo(0, 0);
+  };
+  render(); window.addEventListener('hashchange', render);
+})();
+</script>
+</body>
+</html>

@@ -171,7 +171,7 @@
 <section class="lecture-sec" id="lecture" aria-labelledby="lecture-title">
   <div class="wrap">
     <h2 id="lecture-title">더 자세히 듣고 싶다면</h2>
-    <p class="lecture-sub">책으로 부족한 부분은 강의로 채워요. 부모가 옆에서 따라 하며 보는 강의를 준비하고 있어요.</p>
+    <p class="lecture-sub">책으로 부족한 부분은 강의로 채워요. AI 활용법부터 게임 만드는 과정, 아이에게 알려 주는 과정까지 준비하고 있어요.</p>
     <div class="lecture-list" id="lecture-list"></div>
   </div>
 </section>
@@ -194,7 +194,7 @@
   var L = window.LEARN || [];
   var eb = L.filter(function(x){ return x.type === 'ebook'; })[0];
   if (eb && D.safeUrl(eb.url)) { var bl = document.getElementById('book-link'); bl.href = eb.url; bl.textContent = (eb.where ? eb.where + '에서 ' : '') + '전자책 구매하기'; if (/^https?:/.test(eb.url)) { bl.target = '_blank'; bl.rel = 'noopener'; } document.getElementById('book-note').textContent = eb.price || ''; }
-  document.getElementById('lecture-list').innerHTML = L.filter(function(x){ return x.type === 'video' || x.type === 'ppt'; }).map(function(x){
+  document.getElementById('lecture-list').innerHTML = L.filter(function(x){ return x.type === 'lecture'; }).map(function(x){
     var ok = D.safeUrl(x.url);
     return '<a class="lec' + (ok ? '' : ' lec-soon') + '" href="' + (ok ? x.url : 'learn.html') + '"><b>' + x.title + '</b><span>' + x.desc + '</span><em>' + (ok ? '강의 보기' : '준비 중') + '</em></a>';
   }).join('');

@@ -59,20 +59,20 @@
 
   // 만든 것 블록 하나
   var block = function(w, big){
-    var url = safeUrl(w.url), tag = url ? 'a' : 'div';
+    var url = w.id ? 'work.html#' + w.id : safeUrl(w.url), tag = url ? 'a' : 'div';
     var attrs = url ? ' href="' + esc(rel(url)) + '"' + tgt(url) : '';
     var cls = 'cell c-' + esc(w.color || 'paper') + (big && w.size === 'big' ? ' big' : '');
     var imgs = (w.images || []).map(safeUrl).filter(Boolean);
     var visual = imgs.length ? '<div class="shots">' + imgs.slice(0, 2).map(function(s){ return '<img src="' + esc(rel(s)) + '" alt="" loading="lazy">'; }).join('') + '</div>' : doodle(w.icon);
-    var g = w.guide && w.guide.title ? '<span class="tag on">가이드 있음</span>' : '<span class="tag off">제작 기록 준비 중</span>';
+    var g = w.id ? '<span class="tag on">체험 · 제작 과정</span>' : '<span class="tag off">준비 중</span>';
     return '<' + tag + ' class="' + cls + '"' + attrs + '>' +
       '<span class="cat">' + esc(w.cat) + '</span>' +
-      (isOut(url) ? '<span class="ext">' + ext + '</span>' : '') +
+      
       visual +
       '<div><h3>' + esc(w.title) + '</h3><p>' + esc(w.desc) + '</p><div class="tags">' + g + '</div></div>' +
       '</' + tag + '>';
   };
-  var nextBlock = function(used){ var r = (4 - ((used + 1) % 4)) % 4; return '<a class="cell next" style="--span:' + (1 + r) + '" href="' + rel('works.html#idea') + '"><span class="cat">다음 작품</span>' + doodle('pencil') + '<div><h3>아이디어 모음</h3><p>아이들에게 무엇이 필요할지 고민하는 중이에요</p></div></a>'; };
+  var nextBlock = function(used){ var r = (4 - ((used + 1) % 4)) % 4; return '<div class="cell next" style="--span:' + (1 + r) + '"><span class="cat">다음 작품</span>' + doodle('pencil') + '<div><h3>다음 작품을 고민하는 중</h3><p>아이들에게 무엇이 필요할지 이야기하고 있어요</p></div></div>'; };
 
   // 아빠들 결과물: 공개용 시트(CSV)
   var parseCSV = function(t){

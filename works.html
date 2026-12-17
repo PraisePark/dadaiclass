@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>작품 · 아빠의 AI 교실</title>
-<meta name="description" content="아이디어 모음, 제작 검토, 제작 결과. 아이와 함께 기획하고 AI로 만든 작품을 세 단계로 기록해요.">
+<meta name="description" content="아이와 함께 기획하고 AI로 만든 작품. 직접 체험해 보고, 어떻게 만들었는지 제작 과정까지 볼 수 있어요.">
 <meta property="og:title" content="작품 · 아빠의 AI 교실">
 <meta property="og:description" content="아이와 함께 기획하고 AI로 만들어 우리 집에서 실제로 쓰는 게임과 가족 도구 모음.">
 <meta property="og:image" content="assets/hero.webp">
@@ -24,54 +24,32 @@
       <span class="badge" aria-hidden="true"></span>
       <div>
         <h1 id="pg-title">작품</h1>
-        <p>바로 만들지 않아요. 아이들에게 무엇이 필요한지 모으고, 만드는 게 정말 교육에 도움이 되는지 따져 본 다음에 만들어요. 그 과정을 세 단계로 남겨요.</p>
+        <p>아이와 함께 기획하고 AI로 만들어 우리 집에서 쓰는 것들이에요. 직접 체험해 보고, 어떻게 만들었는지 제작 과정도 볼 수 있어요.</p>
       </div>
-      <nav class="steps-nav" aria-label="작품 단계">
-        <a href="#idea"><b>1</b>아이디어 모음</a>
-        <a href="#review"><b>2</b>제작 검토</a>
-        <a href="#done"><b>3</b>제작 결과</a>
-      </nav>
     </section>
-
-    <section class="wstage" id="idea" aria-labelledby="idea-title">
-      <div class="wstage-head"><span class="wstage-no">1</span><div><h2 id="idea-title">아이디어 모음</h2><p>아이들에게 뭐가 필요할까? 생활하다 떠오른 것을 먼저 적어 둬요.</p></div></div>
-      <div id="ideas"></div>
-    </section>
-
-    <section class="wstage" id="review" aria-labelledby="review-title">
-      <div class="wstage-head"><span class="wstage-no">2</span><div><h2 id="review-title">제작 검토</h2><p>만드는 게 교육에 도움이 될까? 만든다면 어떻게 만들까? 고민한 끝에 만들기로 한 것도, 안 만들기로 한 것도 그대로 남겨요.</p></div></div>
-      <div id="reviews"></div>
-    </section>
-
-    <section class="wstage" id="done" aria-labelledby="done-title">
-      <div class="wstage-head"><span class="wstage-no">3</span><div><h2 id="done-title">제작 결과<sup id="total"></sup></h2><p>완성해서 우리 집에서 쓰고 있는 것들이에요. 만든 과정과 경험은 가이드와 전자책으로 정리해 <a href="learn.html">배우기</a>에 올려요.</p></div></div>
-      <div class="table" id="table"></div>
-    </section>
+    <div class="wk-list" id="wk-list"></div>
+    <h2 class="wk-soon-title">만들고 있어요</h2>
+    <div class="wk-soon" id="wk-soon"></div>
   </div>
 </main>
-
 <footer id="site-foot"></footer>
-
 <nav class="dock" id="site-dock" aria-label="바로가기"></nav>
-
 <script src="works.js"></script>
 <script src="assets/site.js"></script>
 <script>
 (function(){
-  var D = window.DAD, E = D.esc, I = window.IDEAS || [], R = window.REVIEWS || [];
+  var D = window.DAD, E = D.esc;
   document.querySelector('.panel .badge').innerHTML = D.doodle('game');
-  var empty = function(t){ return '<p class="wstage-empty">' + t + '</p>'; };
-  document.getElementById('ideas').innerHTML = I.length ? '<ul class="idea-list">' + I.map(function(x){
-    return '<li><span class="pin" aria-hidden="true"></span><h3>' + E(x.title) + '</h3><p>' + E(x.need || '') + '</p>' + (x.date ? '<time>' + E(x.date) + '</time>' : '') + '</li>';
-  }).join('') + '</ul>' : empty('아직 정리 중이에요. 아이들과 이야기하며 떠오른 것을 곧 여기에 붙여 둘게요.');
-  document.getElementById('reviews').innerHTML = R.length ? '<div class="review-list">' + R.map(function(x){
-    var make = x.decision === 'make';
-    return '<article class="review"><div class="rv-q"><span class="cat">고민</span><h3>' + E(x.title) + '</h3><p>' + E(x.question || '') + '</p></div>' +
-      '<div class="rv-a ' + (make ? 'make' : 'skip') + '"><span class="verdict">' + (make ? '만들기로 했어요' : '안 만들기로 했어요') + '</span><p>' + E(x.result || '') + '</p>' + (x.date ? '<time>' + E(x.date) + '</time>' : '') + '</div></article>';
-  }).join('') + '</div>' : empty('검토 기록을 정리하고 있어요. 만들지 않기로 한 이유도 함께 올릴 예정이에요.');
-  document.getElementById('total').textContent = D.W.length;
-  var used = D.W.reduce(function(n, w){ return n + (w.size === 'big' ? 4 : 1); }, 0);
-  document.getElementById('table').innerHTML = D.W.map(function(w){ return D.block(w, true); }).join('') + D.nextBlock(used);
+  var ready = D.W.filter(function(w){ return w.id; }), soon = D.W.filter(function(w){ return !w.id; });
+  document.getElementById('wk-list').innerHTML = ready.map(function(w, i){
+    var pic = w.shot ? '<img class="' + (w.phone ? 'is-phone' : 'is-wide') + '" src="' + E(w.shot) + '" alt="' + E(w.title) + ' 첫 화면" loading="lazy">'
+      : (w.images || []).slice(0, 2).map(function(s){ return '<img class="is-icon" src="' + E(s) + '" alt="" loading="lazy">'; }).join('');
+    return '<a class="wk t-' + E(w.color || 'paper') + '" href="work.html#' + E(w.id) + '"><div class="wk-pic">' + pic + '</div>' +
+      '<div class="wk-body"><span class="cat">' + E(w.cat) + '</span><h2>' + E(w.title) + '</h2><p>' + E(w.desc) + '</p><span class="wk-go">체험하고 제작 과정 보기</span></div></a>';
+  }).join('');
+  document.getElementById('wk-soon').innerHTML = soon.map(function(w){
+    return '<div class="wk-mini">' + D.doodle(w.icon) + '<div><h3>' + E(w.title) + '</h3><p>' + E(w.desc) + '</p></div></div>';
+  }).join('');
 })();
 </script>
 </body>

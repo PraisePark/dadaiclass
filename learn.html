@@ -23,9 +23,10 @@
       <span class="badge" aria-hidden="true" style="background:var(--butter)"></span>
       <div>
         <h1 id="pg-title">배우기</h1>
-        <p>우리 집에서 해 본 과정을 다른 부모님도 따라 할 수 있게 정리했어요. 회원 가입 없이 볼 수 있고, 유료 자료는 판매처 페이지에서 구매해요.</p>
+        <p>우리 집에서 해 본 과정을 다른 부모님도 따라 할 수 있게 정리했어요. 전자책, 강의, 자료 세 가지로 나눠 두었어요. 유료 자료는 판매처 페이지에서 구매해요.</p>
       </div>
     </section>
+    <nav class="learn-nav" id="learn-nav" aria-label="배우기 분류"></nav>
     <div id="learn"></div>
   </div>
 </main>
@@ -38,19 +39,20 @@
   var D = window.DAD, E = D.esc, L = window.LEARN || [];
   document.querySelector('.panel .badge').innerHTML = D.doodle('sheet');
   var groups = [
-    { id: 'ebook', title: '전자책', types: ['ebook'], icon: 'sheet', tint: 'var(--sky)', go: '구매하러 가기' },
-    { id: 'guide', title: '무료 가이드', types: ['guide'], icon: 'pencil', tint: 'var(--butter)', go: '이메일로 받기' },
-    { id: 'class', title: '강의', types: ['video', 'ppt'], icon: 'people', tint: 'var(--peach)', go: '강의 보기' },
-    { id: 'files', title: '자료 나눔', types: ['file'], icon: 'grid', tint: 'var(--mint)', go: '내려받기' }
+    { id: 'ebook', title: '전자책', sub: '우리 집에서 해 본 과정을 따라 할 수 있게 책으로 묶었어요.', types: ['ebook'], icon: 'sheet', tint: 'var(--sky)', go: '구매하러 가기' },
+    { id: 'class', title: '강의', sub: 'AI 활용법, 게임 만드는 과정, 아이에게 알려 주는 과정을 강의로 준비하고 있어요.', types: ['lecture'], icon: 'people', tint: 'var(--peach)', go: '강의 보기' },
+    { id: 'files', title: '자료', sub: '무료 가이드와 인쇄용 양식이에요.', types: ['guide', 'file'], icon: 'grid', tint: 'var(--mint)', go: '내려받기' }
   ];
-  var label = { ebook: '전자책', guide: '무료 가이드', video: '영상 강의', ppt: 'PPT 강의', file: '인쇄용 PDF' };
+  var label = { ebook: '전자책', lecture: '강의', guide: '무료 가이드', file: '인쇄용 PDF' };
+  document.getElementById('learn-nav').innerHTML = groups.map(function(g){ return '<a href="#' + g.id + '">' + g.title + '</a>'; }).join('');
   document.getElementById('learn').innerHTML = groups.map(function(g){
     var items = L.filter(function(x){ return g.types.indexOf(x.type) > -1; });
     if (!items.length) return '';
-    return '<section class="learn-sec" id="' + g.id + '"><h2>' + g.title + '</h2><div class="learn-list">' + items.map(function(x){
+    return '<section class="learn-sec" id="' + g.id + '"><h2>' + g.title + '</h2><p class="learn-sub">' + g.sub + '</p><div class="learn-list">' + items.map(function(x){
       var u = D.safeUrl(x.url), out = u && /^https?:/.test(u);
-      var btn = u ? '<a class="btn ' + (x.type === 'guide' ? 'btn-hl' : 'btn-ink') + '" href="' + E(u) + '"' + (out ? ' target="_blank" rel="noopener"' : ' download') + '>' + g.go + '</a>' : '<span class="soon">준비 중</span>';
-      return '<article class="learn-item"><div class="li-art" style="background:' + g.tint + '">' + D.doodle(g.icon) + '</div>' +
+      var go = x.type === 'guide' ? '이메일로 받기' : g.go;
+      var btn = u ? '<a class="btn ' + (x.type === 'guide' ? 'btn-hl' : 'btn-ink') + '" href="' + E(u) + '"' + (out ? ' target="_blank" rel="noopener"' : ' download') + '>' + go + '</a>' : '<span class="soon">준비 중</span>';
+      return '<article class="learn-item"' + (x.type === 'guide' ? ' id="guide"' : '') + '><div class="li-art" style="background:' + g.tint + '">' + D.doodle(g.icon) + '</div>' +
         '<div class="li-body"><span class="cat">' + label[x.type] + (x.price ? ' · ' + E(x.price) : '') + (x.where ? ' · ' + E(x.where) : '') + '</span><h3>' + E(x.title) + '</h3><p>' + E(x.desc) + '</p></div>' +
         '<div class="li-go">' + btn + '</div></article>';
     }).join('') + '</div></section>';
