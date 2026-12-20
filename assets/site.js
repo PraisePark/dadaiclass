@@ -41,7 +41,8 @@
   var dock = document.getElementById('site-dock');
   if (dock) dock.innerHTML = '<a href="' + rel('index.html') + '" data-nav="home">홈</a><a href="' + rel('family.html') + '" data-nav="family">가족</a><a href="' + rel('blog/') + '" data-nav="blog">이야기</a><a href="' + rel('works.html') + '" data-nav="works">작품</a><a href="' + rel('learn.html') + '" data-nav="learn">배우기</a>';
 
-  // 애드센스: 승인 후 SITE.adsenseClient 에 ca-pub-... 을 넣으면, <body data-ads="on"> 페이지(글, 도구)에만 붙어요
+  // 애드센스: 광고는 작품(/play/parent-types/, /play/baseball-gift/)에만 싣기로 했어요(2026-12). 작품들은 각자 코드를 갖고 있어요.
+  //   이 사이트 자체 페이지에 싣고 싶어지면 SITE.adsenseClient 에 ca-pub-... 을 넣고 그 페이지 <body> 에 data-ads="on" 을 붙여요.
   if (S.adsenseClient && /^ca-pub-\d+$/.test(S.adsenseClient) && document.body.getAttribute('data-ads') === 'on') {
     var ad = document.createElement('script'); ad.async = true; ad.crossOrigin = 'anonymous';
     ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + S.adsenseClient;

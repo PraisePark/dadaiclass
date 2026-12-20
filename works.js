@@ -34,7 +34,8 @@ window.SITE = {
   contactEmail: "",
   // 문의 구글 폼 주소 (선택)
   contactFormUrl: "",
-  // 애드센스 승인 후 ca-pub-숫자 를 넣으면 글·도구 페이지에만 광고가 붙어요
+  // 광고는 작품(부모 유형 테스트, 내 야구 기프트는?)에만 싣고 이 사이트 자체 페이지에는 싣지 않아요.
+  // 자체 페이지에 싣고 싶어지면 ca-pub-숫자 를 넣고, 그 페이지 <body> 에 data-ads="on" 을 붙여요.
   adsenseClient: ""
 };
 
