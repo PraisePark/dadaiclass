@@ -11,6 +11,7 @@
           sheet(A4), venn(겹친 동그라미), quiz(물음표 말풍선), check(체크 박스),
           grid(3x3 칸), pencil(연필), calendar(달력), game(게임기) 중 하나.
   share : true 면 '함께 나눠요' 페이지에 보여요. 다른 집에서도 바로 써 볼 수 있는 것만 켜요.
+  reads : 작품 상세 페이지 아래 '함께 읽을 글'. [{ title, desc, url }] (AI가 아닌 육아 칼럼처럼 이야기 메뉴에 안 넣는 글)
   id    : 넣으면 작품 상세 페이지(work.html#id)가 생겨요. 첫 화면 → 체험해 보기 → 제작 과정 → 따라 만들기.
   shot  : 작품 첫 화면 캡처 (phone: true 면 휴대폰 화면 모양)
   process : { idea: 아이디어, review: 제작 검토, result: 결과물 } 비워 두면 '정리 중'
@@ -75,7 +76,7 @@ window.WORKS = [
     icon: "venn",
     cat: "가족 도구",
     desc: "15문항, 3분. 나와 배우자는 어떤 부모일까요?",
-    url: "https://parent-type.co.kr",
+    url: "play/parent-types/",
     color: "peach",
     share: true,
     shot: "assets/works/parent-type.webp",
@@ -84,6 +85,13 @@ window.WORKS = [
       review: "",
       result: "실제 육아 상황 15문항에 답하면 27가지 부모 유형 중 하나를 알려 주고, 배우자와의 양육 궁합도 볼 수 있어요."
     },
+    reads: [
+      { title: "나와 똑같은 사람과 결혼했다면", desc: "378쌍을 계산해 찾은 닮은 부부의 육아 사각지대. 우리 부부 이야기도 담았어요.", url: "play/parent-types/column/same-type-couple/" },
+      { title: "바닥에 드러누운 아이 앞에서", desc: "떼쓰기 문항이 재는 건 아이가 아니라 부모예요. 아파트 복도에서 있었던 일.", url: "play/parent-types/column/tantrum-behind/" },
+      { title: "아이가 겪고 있는 걸, 부모는 얼마나 알고 있을까", desc: "지금 답해 보는 7가지 질문.", url: "play/parent-types/column/awareness-check/" },
+      { title: "헬리콥터를 넘어, 이제는 군대와 직장까지", desc: "관여의 적정선은 어디인지 세 가지 기준으로 정리했어요.", url: "play/parent-types/column/involvement-line/" },
+      { title: "나는 잘하고 있는 부모인가", desc: "확신과 유연함 사이에서 기준을 세우는 법.", url: "play/parent-types/column/parenting-confidence/" }
+    ],
     learn: []
   },
   {

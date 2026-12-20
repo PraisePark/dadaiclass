@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
+# 부모 유형 테스트: 문항 화면과 자동 조립 궁합 페이지는 색인하지 않는다 (페이지에도 noindex)
+Disallow: /play/parent-types/couple/
+Disallow: /play/parent-types/test
+
+# 네이버 봇은 자기 이름이 적힌 그룹만 읽어서 같은 제한을 한 번 더 적는다
+User-agent: Yeti
+Allow: /
+Disallow: /play/parent-types/couple/
+Disallow: /play/parent-types/test
 
 Sitemap: https://dadaiclass.com/sitemap.xml
+Sitemap: https://dadaiclass.com/play/parent-types/sitemap-index.xml

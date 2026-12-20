@@ -31,6 +31,15 @@
   var render = function(){
     var id = location.hash.slice(1), w = D.W.filter(function(x){ return x.id === id; })[0];
     var box = document.getElementById('work');
+    if (!w && !id) {
+      // 주소 뒤에 #작품 이 없을 때(검색엔진이 work.html 을 그냥 열 때 포함): 오류 대신 작품 목록을 보여 줘요
+      document.title = '작품 · 아빠의 AI 교실';
+      box.innerHTML = '<nav class="crumb"><a href="works.html">작품</a></nav><section class="wd-learn" aria-labelledby="all-t"><h2 id="all-t">제작 과정을 기록한 작품</h2><div class="wd-links">' +
+        D.W.filter(function(x){ return x.id; }).map(function(x){
+          return '<a class="wd-link" href="#' + E(x.id) + '"><span class="cat">' + E(x.cat) + '</span><h3>' + E(x.title) + '</h3><p>' + E(x.desc) + '</p><em>제작 과정 보기</em></a>';
+        }).join('') + '</div></section>';
+      return;
+    }
     if (!w) { box.innerHTML = '<p class="wk-miss">작품을 찾지 못했어요. <a href="works.html">작품 목록</a>으로 돌아가 주세요.</p>'; return; }
     document.title = w.title + ' · 아빠의 AI 교실';
     var u = D.safeUrl(w.url), out = /^https?:/.test(u);
@@ -46,12 +55,16 @@
       }
       return { kind: '가이드', title: k.title, desc: k.desc, url: D.safeUrl(k.url), go: k.go || '보기' };
     }).filter(Boolean);
+    var reads = (w.reads || []).filter(function(r){ return r && r.title && D.safeUrl(r.url); });
     box.innerHTML =
       '<nav class="crumb"><a href="works.html">작품</a> / ' + E(w.title) + '</nav>' +
       '<section class="wd-hero t-' + E(w.color || 'paper') + '"><div class="wd-pic">' + pic + '</div><div class="wd-info"><span class="cat">' + E(w.cat) + '</span><h1>' + E(w.title) + '</h1><p>' + E(w.desc) + '</p>' +
         (u ? '<a class="btn btn-hl wd-try" href="' + E(u) + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '>체험해 보기</a>' : '<span class="soon">준비 중</span>') + '</div></section>' +
       '<section class="wd-proc" aria-labelledby="proc-t"><h2 id="proc-t">제작 과정</h2><ol class="wd-steps">' +
         step(1, '아이디어', P.idea) + step(2, '제작 검토', P.review) + step(3, '결과물', P.result) + '</ol></section>' +
+      (reads.length ? '<section class="wd-learn wd-reads" aria-labelledby="reads-t"><h2 id="reads-t">함께 읽을 글</h2><div class="wd-links">' + reads.map(function(r){
+        return '<a class="wd-link" href="' + E(D.rel(D.safeUrl(r.url))) + '"><span class="cat">육아 칼럼</span><h3>' + E(r.title) + '</h3><p>' + E(r.desc || '') + '</p><em>읽기</em></a>';
+      }).join('') + '</div></section>' : '') +
       (links.length ? '<section class="wd-learn" aria-labelledby="learn-t"><h2 id="learn-t">따라 만들어 보고 싶다면</h2><div class="wd-links">' + links.map(function(x){
         var o = /^https?:/.test(x.url);
         return '<a class="wd-link" href="' + E(x.url) + '"' + (o ? ' target="_blank" rel="noopener"' : '') + '><span class="cat">' + x.kind + '</span><h3>' + E(x.title) + '</h3><p>' + E(x.desc) + '</p><em>' + x.go + '</em></a>';
