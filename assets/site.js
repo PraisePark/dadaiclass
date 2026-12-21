@@ -7,6 +7,13 @@
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var safeUrl = function(u){ u = String(u || '').trim(); return /^(https?:\/\/|#|[a-z0-9][a-z0-9\-\/]*(\.html)?(#[\w-]*)?$|(assets|files)\/[\w\-\/.]+$)/.test(u) ? u : ''; };
   var isOut = function(u){ return /^https?:/.test(u); };
+  // 준비 중(주소가 빈) 작품·자료는 SITE.showSoon 이 true 일 때만 보여요
+  var L = window.LEARN || [];
+  if (S.showSoon !== true) {
+    W = W.filter(function(w){ return w.id || safeUrl(w.url); });
+    L = L.filter(function(x){ return safeUrl(x.url) || (x.type === 'guide' && safeUrl(S.guideFormUrl)); });
+  }
+  var guideForm = safeUrl(S.guideFormUrl);
   var tgt = function(u){ return isOut(u) ? ' target="_blank" rel="noopener"' : ''; };
   var ext = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 
@@ -33,7 +40,7 @@
     '<a href="' + rel('blog/') + '" data-nav="blog">이야기</a>' +
     '<a href="' + rel('works.html') + '" data-nav="works">작품</a>' +
     '<a href="' + rel('learn.html') + '" data-nav="learn">배우기</a>' +
-    '<a class="btn btn-ink guide-link" href="' + rel('learn.html#guide') + '">무료 가이드</a></nav></div>';
+    (guideForm ? '<a class="btn btn-ink guide-link" href="' + rel('learn.html#guide') + '">무료 가이드</a>' : '<a class="btn btn-ink" href="' + rel('learn.html#files') + '">무료 양식</a>') + '</nav></div>';
   var foot = document.getElementById('site-foot');
   if (foot) foot.innerHTML = '<div class="wrap"><div class="foot-brand"><b>아빠의 AI 교실</b><span>이륙하는 일상이 만드는 AI 시대 아이 교육 이야기</span></div>' +
     '<nav class="foot-links" aria-label="사이트 정보"><a href="' + rel('about.html') + '">소개</a><a href="' + rel('share.html') + '">함께 나눠요</a><a href="' + rel('contact.html') + '">연락하기</a><a href="' + rel('privacy.html') + '">개인정보처리방침</a><a href="https://instagram.com/dad.ai.class" target="_blank" rel="noopener">인스타그램</a></nav>' +
@@ -41,7 +48,7 @@
   var dock = document.getElementById('site-dock');
   if (dock) dock.innerHTML = '<a href="' + rel('index.html') + '" data-nav="home">홈</a><a href="' + rel('family.html') + '" data-nav="family">가족</a><a href="' + rel('blog/') + '" data-nav="blog">이야기</a><a href="' + rel('works.html') + '" data-nav="works">작품</a><a href="' + rel('learn.html') + '" data-nav="learn">배우기</a>';
 
-  // 애드센스: 광고는 작품(/play/parent-types/, /play/baseball-gift/)에만 싣기로 했어요(2026-12). 작품들은 각자 코드를 갖고 있어요.
+  // 애드센스: 광고는 부모 유형 테스트(/play/parent-types/)에만 싣기로 했어요(2026-12). 테스트가 자기 코드를 갖고 있어요.
   //   이 사이트 자체 페이지에 싣고 싶어지면 SITE.adsenseClient 에 ca-pub-... 을 넣고 그 페이지 <body> 에 data-ads="on" 을 붙여요.
   if (S.adsenseClient && /^ca-pub-\d+$/.test(S.adsenseClient) && document.body.getAttribute('data-ads') === 'on') {
     var ad = document.createElement('script'); ad.async = true; ad.crossOrigin = 'anonymous';
@@ -111,11 +118,11 @@
       '<div class="foot"><span class="by">' + esc(x.by || '익명의 아빠') + sns + '</span><a class="open" href="' + esc(x.url) + '" target="_blank" rel="noopener">열기 ' + ext + '</a></div></div></article>';
   };
   var inviteCard = function(){
-    var u = safeUrl(S.submitFormUrl) || rel('dads.html#howto');
+    var u = safeUrl(S.submitFormUrl) || rel('contact.html');
     return '<a class="card invite" href="' + esc(u) + '"' + tgt(u) + '><div class="thumb">' + doodle('sheet') + '</div><div class="body"><span class="cat">내 결과물</span><h3>다음 카드는 우리 집 차례예요</h3><p>아이와 함께 만든 게임이나 도구를 올려 주세요. 인스타그램, 블로그 링크와 함께 소개해 드려요.</p><div class="foot"><span class="by">누구나 올릴 수 있어요</span><span class="open">올리기 ' + ext + '</span></div></div></a>';
   };
   var emptyDads = function(){
-    var u = safeUrl(S.submitFormUrl) || rel('dads.html');
+    var u = safeUrl(S.submitFormUrl) || rel('contact.html');
     return '<div class="empty"><div class="blank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div><h3>첫 번째 결과물을 기다리고 있어요</h3><p>아이와 함께 AI로 만든 게임, 도구, 앱이라면 무엇이든 좋아요. 아이 이름과 얼굴 사진은 받지 않아요.</p><a class="btn btn-ink" href="' + esc(u) + '"' + tgt(u) + '>내 결과물 올리기</a></div></div>';
   };
 
@@ -144,5 +151,5 @@
     draw();
   };
 
-  window.DAD = { S: S, W: W, rel: rel, esc: esc, safeUrl: safeUrl, doodle: doodle, block: block, nextBlock: nextBlock, loadDads: loadDads, card: card, inviteCard: inviteCard, emptyDads: emptyDads, filterList: filterList };
+  window.DAD = { S: S, W: W, L: L, rel: rel, esc: esc, safeUrl: safeUrl, doodle: doodle, block: block, nextBlock: nextBlock, loadDads: loadDads, card: card, inviteCard: inviteCard, emptyDads: emptyDads, filterList: filterList };
 })();

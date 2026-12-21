@@ -47,6 +47,8 @@
     return '<a class="wk t-' + E(w.color || 'paper') + '" href="work.html#' + E(w.id) + '"><div class="wk-pic">' + pic + '</div>' +
       '<div class="wk-body"><span class="cat">' + E(w.cat) + '</span><h2>' + E(w.title) + '</h2><p>' + E(w.desc) + '</p><span class="wk-go">체험하고 제작 과정 보기</span></div></a>';
   }).join('');
+  // 준비 중인 작품은 SITE.showSoon 이 true 일 때만 D.W 에 들어 있어요
+  document.querySelector('.wk-soon-title').hidden = !soon.length;
   document.getElementById('wk-soon').innerHTML = soon.map(function(w){
     return '<div class="wk-mini">' + D.doodle(w.icon) + '<div><h3>' + E(w.title) + '</h3><p>' + E(w.desc) + '</p></div></div>';
   }).join('');

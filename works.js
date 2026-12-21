@@ -14,15 +14,19 @@
   reads : 작품 상세 페이지 아래 '함께 읽을 글'. [{ title, desc, url }] (AI가 아닌 육아 칼럼처럼 이야기 메뉴에 안 넣는 글)
   id    : 넣으면 작품 상세 페이지(work.html#id)가 생겨요. 첫 화면 → 체험해 보기 → 제작 과정 → 따라 만들기.
   shot  : 작품 첫 화면 캡처 (phone: true 면 휴대폰 화면 모양)
-  process : { idea: 아이디어, review: 제작 검토, result: 결과물 } 비워 두면 '정리 중'
+  process : { idea: 아이디어, review: 제작 검토, result: 결과물 } 비워 둔 단계는 보이지 않아요
   learn : 따라 만들기 연결. "ebook", "guide" 또는 { title, desc, url, go }
   guide : 이 결과물을 따라 만드는 가이드.
           { title: "가이드 이름", url: "신청 주소" } 를 넣으면 "무료 가이드" 표시가 붙어요.
-          비워 두면 "가이드 준비 중"으로 보여요.
+
+  주소(url)가 빈 작품·자료는 '준비 중'이에요. SITE.showSoon 이 false 면 사이트 어디에도 보이지 않아요.
+  준비가 끝나면 주소를 넣으면 바로 나타나요.
 */
 
 window.SITE = {
-  // 무료 가이드(게임 만들기) 신청 구글 폼 주소
+  // 준비 중(주소가 빈) 작품·전자책·강의·가이드를 보일지. false: 숨김 (2026-12-21, 애드센스 심사 동안 미완성 표시를 없앰)
+  showSoon: false,
+  // 무료 가이드(게임 만들기) 신청 구글 폼 주소. 비어 있으면 머리 메뉴 버튼이 '무료 양식'(배우기 > 자료)으로 가요
   guideFormUrl: "",
   // 아빠들 결과물 올리기 구글 폼 주소
   submitFormUrl: "",
@@ -30,11 +34,11 @@ window.SITE = {
   // 열 이름: 이름, 링크, 소개, 분류, 만든사람, SNS, 이미지
   galleryCsvUrl: "",
   instagram: "https://instagram.com/dad.ai.class",
-  // 연락하기 페이지에 보일 이메일 (브랜드용 메일을 만들면 넣기, 비우면 안 보여요)
-  contactEmail: "",
+  // 연락하기 페이지에 보일 이메일 (비우면 안 보여요)
+  contactEmail: "beyondcommon.official@gmail.com",
   // 문의 구글 폼 주소 (선택)
   contactFormUrl: "",
-  // 광고는 작품(부모 유형 테스트, 내 야구 기프트는?)에만 싣고 이 사이트 자체 페이지에는 싣지 않아요.
+  // 광고는 부모 유형 테스트에만 싣고(야구 기프트는 2026-12-21 광고 뺌) 이 사이트 자체 페이지에는 싣지 않아요.
   // 자체 페이지에 싣고 싶어지면 ca-pub-숫자 를 넣고, 그 페이지 <body> 에 data-ads="on" 을 붙여요.
   adsenseClient: ""
 };
@@ -69,7 +73,7 @@ window.WORKS = [
       review: "AI 시대에 아이에게 필요한 건 문제를 정의하고 기획하는 힘이라고 봤어요. 아이가 가장 신나게 기획할 수 있는 주제가 게임이라, 부모가 정한 테두리 안에서 만들어 보기로 했어요.",
       result: "빛이는 드래곤 키우기, 온이는 스타 배틀을 A4에 기획하고 AI로 완성했어요. 해 보고 고칠 점을 적어 다시 고쳐 올려요."
     },
-    learn: ["ebook", "guide"]
+    learn: ["ebook", "guide", { title: "A4 게임 기획서 · 수정 기록지 양식", desc: "아이와 함께 채우는 인쇄용 양식이에요. 가입 없이 바로 내려받아요.", url: "learn.html#files", go: "양식 받기" }]
   },
   {
     id: "parent-type",

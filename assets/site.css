@@ -606,3 +606,8 @@ footer small{grid-column:1/-1;color:var(--ink-3);font-size:13px}
 .learn-nav a:hover{background:var(--hl)}
 .learn-sub{margin:-6px 0 16px;color:var(--ink-2);font-size:15.5px}
 .learn-item{scroll-margin-top:90px}
+/* hidden 속성은 언제나 숨김 (섹션의 display 값보다 우선) */
+[hidden]{display:none!important}
+.guide-btns{display:flex;flex-wrap:wrap;gap:10px}
+.guide-box .guide-alt{color:#fff;border-color:#fff;background:transparent}
+@media (min-width:981px){.cell.fill{grid-column:span var(--span,1)}}

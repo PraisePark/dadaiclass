@@ -23,7 +23,7 @@
       <span class="badge" aria-hidden="true" style="background:var(--butter)"></span>
       <div>
         <h1 id="pg-title">배우기</h1>
-        <p>우리 집에서 해 본 과정을 다른 부모님도 따라 할 수 있게 정리했어요. 전자책, 강의, 자료 세 가지로 나눠 두었어요. 유료 자료는 판매처 페이지에서 구매해요.</p>
+        <p>우리 집에서 해 본 과정을 다른 부모님도 따라 할 수 있게 정리해 두는 곳이에요. 인쇄해서 바로 쓰는 양식부터 모았어요. 아이와 게임을 만들 때 실제로 쓰는 그대로예요.</p>
       </div>
     </section>
     <nav class="learn-nav" id="learn-nav" aria-label="배우기 분류"></nav>
@@ -36,15 +36,18 @@
 <script src="assets/site.js"></script>
 <script>
 (function(){
-  var D = window.DAD, E = D.esc, L = window.LEARN || [];
+  var D = window.DAD, E = D.esc, L = D.L; // 준비 중인 자료는 D.L 에서 빠져 있어요
   document.querySelector('.panel .badge').innerHTML = D.doodle('sheet');
   var groups = [
     { id: 'ebook', title: '전자책', sub: '우리 집에서 해 본 과정을 따라 할 수 있게 책으로 묶었어요.', types: ['ebook'], icon: 'sheet', tint: 'var(--sky)', go: '구매하러 가기' },
     { id: 'class', title: '강의', sub: 'AI 활용법, 게임 만드는 과정, 아이에게 알려 주는 과정을 강의로 준비하고 있어요.', types: ['lecture'], icon: 'people', tint: 'var(--peach)', go: '강의 보기' },
-    { id: 'files', title: '자료', sub: '무료 가이드와 인쇄용 양식이에요.', types: ['guide', 'file'], icon: 'grid', tint: 'var(--mint)', go: '내려받기' }
+    { id: 'files', title: '자료', sub: '아이와 함께 채우는 인쇄용 양식이에요. 가입 없이 바로 내려받아요.', types: ['guide', 'file'], icon: 'grid', tint: 'var(--mint)', go: '내려받기' }
   ];
   var label = { ebook: '전자책', lecture: '강의', guide: '무료 가이드', file: '인쇄용 PDF' };
-  document.getElementById('learn-nav').innerHTML = groups.map(function(g){ return '<a href="#' + g.id + '">' + g.title + '</a>'; }).join('');
+  groups = groups.filter(function(g){ return L.some(function(x){ return g.types.indexOf(x.type) > -1; }); });
+  var nav = document.getElementById('learn-nav');
+  nav.innerHTML = groups.map(function(g){ return '<a href="#' + g.id + '">' + g.title + '</a>'; }).join('');
+  nav.hidden = groups.length < 2; // 분류가 하나뿐이면 바로가기는 숨겨요
   document.getElementById('learn').innerHTML = groups.map(function(g){
     var items = L.filter(function(x){ return g.types.indexOf(x.type) > -1; });
     if (!items.length) return '';

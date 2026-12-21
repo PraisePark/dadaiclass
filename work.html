@@ -27,7 +27,7 @@
 <script src="assets/site.js"></script>
 <script>
 (function(){
-  var D = window.DAD, E = D.esc, L = window.LEARN || [];
+  var D = window.DAD, E = D.esc, L = D.L; // 준비 중인 전자책·가이드는 D.L 에서 빠져 있어요
   var render = function(){
     var id = location.hash.slice(1), w = D.W.filter(function(x){ return x.id === id; })[0];
     var box = document.getElementById('work');
@@ -46,7 +46,9 @@
     var pic = w.shot ? '<img class="' + (w.phone ? 'is-phone' : 'is-wide') + '" src="' + E(w.shot) + '" alt="' + E(w.title) + ' 첫 화면">'
       : '<div class="wd-icons">' + (w.images || []).map(function(s){ return '<img src="' + E(s) + '" alt="">'; }).join('') + '</div>';
     var P = w.process || {};
-    var step = function(n, t, v){ return '<li class="wd-step"><span class="wd-no">' + n + '</span><div><h3>' + t + '</h3>' + (v ? '<p>' + E(v) + '</p>' : '<p class="wd-empty">정리 중이에요.</p>') + '</div></li>'; };
+    // 비어 있는 단계는 '정리 중' 대신 아예 빼요 (내용이 채워지면 나타나요)
+    var steps = [['아이디어', P.idea], ['제작 검토', P.review], ['결과물', P.result]].filter(function(x){ return x[1]; });
+    var step = function(n, t, v){ return '<li class="wd-step"><span class="wd-no">' + n + '</span><div><h3>' + t + '</h3><p>' + E(v) + '</p></div></li>'; };
     var links = (w.learn || []).map(function(k){
       if (typeof k === 'string') {
         var x = L.filter(function(l){ return l.type === k; })[0]; if (!x) return '';
@@ -60,8 +62,8 @@
       '<nav class="crumb"><a href="works.html">작품</a> / ' + E(w.title) + '</nav>' +
       '<section class="wd-hero t-' + E(w.color || 'paper') + '"><div class="wd-pic">' + pic + '</div><div class="wd-info"><span class="cat">' + E(w.cat) + '</span><h1>' + E(w.title) + '</h1><p>' + E(w.desc) + '</p>' +
         (u ? '<a class="btn btn-hl wd-try" href="' + E(u) + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '>체험해 보기</a>' : '<span class="soon">준비 중</span>') + '</div></section>' +
-      '<section class="wd-proc" aria-labelledby="proc-t"><h2 id="proc-t">제작 과정</h2><ol class="wd-steps">' +
-        step(1, '아이디어', P.idea) + step(2, '제작 검토', P.review) + step(3, '결과물', P.result) + '</ol></section>' +
+      (steps.length ? '<section class="wd-proc" aria-labelledby="proc-t"><h2 id="proc-t">제작 과정</h2><ol class="wd-steps">' +
+        steps.map(function(x, i){ return step(i + 1, x[0], x[1]); }).join('') + '</ol></section>' : '') +
       (reads.length ? '<section class="wd-learn wd-reads" aria-labelledby="reads-t"><h2 id="reads-t">함께 읽을 글</h2><div class="wd-links">' + reads.map(function(r){
         return '<a class="wd-link" href="' + E(D.rel(D.safeUrl(r.url))) + '"><span class="cat">육아 칼럼</span><h3>' + E(r.title) + '</h3><p>' + E(r.desc || '') + '</p><em>읽기</em></a>';
       }).join('') + '</div></section>' : '') +
