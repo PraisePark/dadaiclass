@@ -1,8 +1,8 @@
-:HL["/play/baseball-gift/_next/static/chunks/2rkhemfssmaua.css","style"]
-:HL["/play/baseball-gift/_next/static/chunks/0fwz8x2luqw5x.css","style"]
-:HL["/play/baseball-gift/_next/static/media/55dadf1e8dad9b1e-s.p.3xd64v8b5lsfi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/play/baseball-gift/_next/static/media/707978d2a38e183d-s.p.1w_qz2ahumqmz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/play/baseball-gift/_next/static/media/9c3a14bf42618ef4-s.p.2q2xrf88wug3q.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/play/baseball-gift/_next/static/chunks/3xci_vhes6g_d.css","style"]
+:HL["/play/baseball-gift/_next/static/chunks/0vm1w88hwho22.css","style"]
+:HL["/play/baseball-gift/_next/static/media/00c34229e81129eb-s.p.3xd64v8b5lsfi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/play/baseball-gift/_next/static/media/64c952a0d12807c6-s.p.2q2xrf88wug3q.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/play/baseball-gift/_next/static/media/ffe569db0831b937-s.p.1w_qz2ahumqmz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"analyze","h":96,"c":"$Q2"}]]
-0:{"b":"Vpinxjf12mQjdXjAC8G74","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"X8KjK1Fc3RoeQMORihMHv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
