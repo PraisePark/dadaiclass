@@ -3,6 +3,7 @@
   var S = window.SITE || {}, W = window.WORKS || [];
   // 하위 폴더 페이지는 <body data-root="../"> 처럼 맨 위까지 거리를 적어 둬요
   var ROOT = document.body.getAttribute('data-root') || '';
+  var HOME = ROOT || './'; // 홈은 index.html 을 붙이지 않고 대표 주소(/)로만 걸어요 (구글이 두 주소로 보지 않게)
   var rel = function(u){ return (!u || /^(https?:|#|mailto:)/.test(u)) ? u : ROOT + u; };
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var safeUrl = function(u){ u = String(u || '').trim(); return /^(https?:\/\/|#|[a-z0-9][a-z0-9\-\/]*(\.html)?(#[\w-]*)?$|(assets|files)\/[\w\-\/.]+$)/.test(u) ? u : ''; };
@@ -34,7 +35,7 @@
 
   // 머리 메뉴, 꼬리말, 휴대폰 아래 메뉴 (모든 페이지 공통, 여기 한 곳만 고치면 돼요)
   var top = document.getElementById('site-top');
-  if (top) top.innerHTML = '<div class="wrap"><a class="brand" href="' + rel('index.html') + '"><img src="' + rel('assets/profile.webp') + '" alt="">아빠의 AI 교실</a>' +
+  if (top) top.innerHTML = '<div class="wrap"><a class="brand" href="' + HOME + '"><img src="' + rel('assets/profile.webp') + '" alt="">아빠의 AI 교실</a>' +
     '<nav class="menu" aria-label="주요 메뉴">' +
     '<a href="' + rel('family.html') + '" data-nav="family">우리 가족</a>' +
     '<a href="' + rel('blog/') + '" data-nav="blog">이야기</a>' +
@@ -46,7 +47,7 @@
     '<nav class="foot-links" aria-label="사이트 정보"><a href="' + rel('about.html') + '">소개</a><a href="' + rel('share.html') + '">함께 나눠요</a><a href="' + rel('contact.html') + '">연락하기</a><a href="' + rel('privacy.html') + '">개인정보처리방침</a><a href="https://instagram.com/dad.ai.class" target="_blank" rel="noopener">인스타그램</a></nav>' +
     '<small>© 2026 아빠의 AI 교실. 아이 실명과 얼굴은 올리지 않아요.</small></div>';
   var dock = document.getElementById('site-dock');
-  if (dock) dock.innerHTML = '<a href="' + rel('index.html') + '" data-nav="home">홈</a><a href="' + rel('family.html') + '" data-nav="family">가족</a><a href="' + rel('blog/') + '" data-nav="blog">이야기</a><a href="' + rel('works.html') + '" data-nav="works">작품</a><a href="' + rel('learn.html') + '" data-nav="learn">배우기</a>';
+  if (dock) dock.innerHTML = '<a href="' + HOME + '" data-nav="home">홈</a><a href="' + rel('family.html') + '" data-nav="family">가족</a><a href="' + rel('blog/') + '" data-nav="blog">이야기</a><a href="' + rel('works.html') + '" data-nav="works">작품</a><a href="' + rel('learn.html') + '" data-nav="learn">배우기</a>';
 
   // 애드센스: 광고는 부모 유형 테스트(/play/parent-types/)에만 싣기로 했어요(2026-12). 테스트가 자기 코드를 갖고 있어요.
   //   이 사이트 자체 페이지에 싣고 싶어지면 SITE.adsenseClient 에 ca-pub-... 을 넣고 그 페이지 <body> 에 data-ads="on" 을 붙여요.
