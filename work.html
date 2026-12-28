@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>작품 · 아빠의 AI 교실</title>
-<meta name="description" content="아이디어 모음, 제작 검토, 제작 결과. 아이와 함께 기획하고 AI로 만든 작품을 세 단계로 기록해요.">
-<meta property="og:title" content="작품 · 아빠의 AI 교실">
+<title>작품 제작 과정 · 아빠의 AI 교실</title>
+<meta name="description" content="아이와 함께 만든 작품이 어떻게 나왔는지, 아이디어부터 제작 검토와 결과물까지 작품별로 기록했어요.">
+<meta property="og:title" content="작품 제작 과정 · 아빠의 AI 교실">
 <meta property="og:description" content="아이와 함께 기획하고 AI로 만들어 우리 집에서 실제로 쓰는 게임과 가족 도구 모음.">
 <meta property="og:image" content="assets/hero.webp">
+<link rel="canonical" href="https://dadaiclass.com/work.html">
+<meta property="og:url" content="https://dadaiclass.com/work.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
@@ -33,7 +35,7 @@
     var box = document.getElementById('work');
     if (!w && !id) {
       // 주소 뒤에 #작품 이 없을 때(검색엔진이 work.html 을 그냥 열 때 포함): 오류 대신 작품 목록을 보여 줘요
-      document.title = '작품 · 아빠의 AI 교실';
+      document.title = '작품 제작 과정 · 아빠의 AI 교실';
       box.innerHTML = '<nav class="crumb"><a href="works.html">작품</a></nav><section class="wd-learn" aria-labelledby="all-t"><h2 id="all-t">제작 과정을 기록한 작품</h2><div class="wd-links">' +
         D.W.filter(function(x){ return x.id; }).map(function(x){
           return '<a class="wd-link" href="#' + E(x.id) + '"><span class="cat">' + E(x.cat) + '</span><h3>' + E(x.title) + '</h3><p>' + E(x.desc) + '</p><em>제작 과정 보기</em></a>';
