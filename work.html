@@ -36,10 +36,15 @@
     if (!w && !id) {
       // 주소 뒤에 #작품 이 없을 때(검색엔진이 work.html 을 그냥 열 때 포함): 오류 대신 작품 목록을 보여 줘요
       document.title = '작품 제작 과정 · 아빠의 AI 교실';
-      box.innerHTML = '<nav class="crumb"><a href="works.html">작품</a></nav><section class="wd-learn" aria-labelledby="all-t"><h2 id="all-t">제작 과정을 기록한 작품</h2><div class="wd-links">' +
+      // 카드만 늘어놓지 않고 작품마다 제작 과정 글을 그대로 보여 줘요
+      box.innerHTML = '<nav class="crumb"><a href="works.html">작품</a></nav><h1 class="wd-all">작품마다 이렇게 만들었어요</h1>' +
         D.W.filter(function(x){ return x.id; }).map(function(x){
-          return '<a class="wd-link" href="#' + E(x.id) + '"><span class="cat">' + E(x.cat) + '</span><h3>' + E(x.title) + '</h3><p>' + E(x.desc) + '</p><em>제작 과정 보기</em></a>';
-        }).join('') + '</div></section>';
+          var p = x.process || {};
+          return '<section class="wd-proc" aria-labelledby="p-' + E(x.id) + '"><h2 id="p-' + E(x.id) + '">' + E(x.title) + '</h2><p>' + E(x.desc) + '</p><ol class="wd-steps">' +
+            [['아이디어', p.idea], ['제작 검토', p.review], ['결과물', p.result]].filter(function(t){ return t[1]; }).map(function(t, i){
+              return '<li class="wd-step"><span class="wd-no">' + (i + 1) + '</span><div><h3>' + t[0] + '</h3><p>' + E(t[1]) + '</p></div></li>';
+            }).join('') + '</ol><p><a class="btn btn-ink" href="#' + E(x.id) + '">작품 보기</a></p></section>';
+        }).join('');
       return;
     }
     if (!w) { box.innerHTML = '<p class="wk-miss">작품을 찾지 못했어요. <a href="works.html">작품 목록</a>으로 돌아가 주세요.</p>'; return; }
