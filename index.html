@@ -32,8 +32,8 @@
     <div class="hero-in">
       <p class="lead">아이가 A4 한 장에 직접 기획하고, AI로 진짜 게임을 만들어요. 우리 집 네 아이와 해 본 방법을 여기 모아 둡니다.</p>
       <div class="btns">
-        <a class="btn btn-ink" href="#guide">무료 양식 받기</a>
-        <a class="btn btn-line" href="#works">작품 보기</a>
+        <a class="btn btn-ink" href="#works">작품 보기</a>
+        <a class="btn btn-line" href="learn.html#make">따라 만들어보기</a>
       </div>
       <span class="note-pen">시작은 종이 한 장이에요</span>
     </div>
@@ -124,10 +124,10 @@
   <div class="wrap">
     <div class="works-head">
       <h2 class="big-title" id="works-title">작품<sup id="works-count"></sup></h2>
-      <p>아이디어를 모으고, 만들 가치가 있는지 따져 본 뒤에 만들어요. 완성해서 우리 집에서 쓰고 있는 것들이에요.</p>
+      <p>아이와 함께 기획하고 AI로 만든 것들이에요. 바로 써 보고 따라 만들어 볼 수 있어요.</p>
     </div>
     <div class="table" id="table"></div>
-    <div class="more"><a class="btn btn-line" href="works.html">작품 3단계 전체 보기</a></div>
+    <div class="more"><a class="btn btn-line" href="works.html">작품 모두 보기</a></div>
   </div>
 </section>
 
@@ -148,30 +148,13 @@
   </div>
 </section>
 
-<section class="guide" id="guide" aria-labelledby="guide-title">
+<section class="gain" id="gain" aria-labelledby="gain-title">
   <div class="wrap">
-    <div class="guide-box">
-      <div>
-        <h2 id="guide-title">첫 번째 스텝으로<br>아이와 게임을 만들어 보세요</h2>
-        <p>아이에게 AI를 알려 주는 방법은 여러 가지예요. 그중 첫 번째 스텝으로 아이와 게임 만들기를 추천해요. 아이가 가장 신나게 기획하는 주제라서, 스스로 문제를 정의하고 끝까지 만들어 보는 경험을 하기 좋거든요.</p>
-        <!-- 이메일 가이드(SITE.guideFormUrl)가 생기기 전까지는 바로 내려받는 무료 양식으로 안내해요 -->
-        <p class="gname">무료 양식 <b>A4 게임 기획서 · 수정 기록지</b></p>
-        <ul>
-          <li>아이가 직접 채우는 게임 기획서: 제목, 설명, 게임 방법, 조작, 순서, 캐릭터 표</li>
-          <li>플레이해 보고 고칠 점을 날짜와 함께 적는 수정 기록지</li>
-          <li>AI에게는 이렇게만 건네요: &ldquo;이 기획서대로 게임을 만들어 줘. 캐릭터는 표를 봐.&rdquo;</li>
-        </ul>
-        <div class="guide-btns">
-          <a class="btn btn-hl" href="files/a4-game-plan.pdf" download>기획서 양식 받기</a>
-          <a class="btn btn-line guide-alt" href="files/game-revision-log.pdf" download>수정 기록지 받기</a>
-        </div>
-        <span class="note">가입 없이 바로 내려받아요. A4로 인쇄해서 아이와 함께 채워 보세요.</span>
-      </div>
-      <div class="stack" aria-hidden="true">
-        <div class="pg"><b>수정 기록지</b><i></i><i></i><i></i></div>
-        <div class="pg"><b>AI에게 건네는 말</b><i></i><i></i><i></i></div>
-        <div class="pg"><b>게임 기획서</b><span>제목:</span><i></i><i></i><i></i><i></i></div>
-      </div>
+    <h2 class="big-title" id="gain-title">여기서 세 가지를 얻어 가세요</h2>
+    <div class="gain-list">
+      <a href="blog/"><h3>아빠의 교육관</h3><p>AI 시대에 아이를 어떻게 키울지, 시스템 기획자 아빠가 고민하고 정한 기준을 칼럼으로 써요.</p><b>이야기 읽기</b></a>
+      <a href="learn.html#make"><h3>AI로 만들어 보는 법</h3><p>아이와 함께 게임과 계획표를 만들어요. 순서대로 넘기며 붙여 넣을 말까지 그대로 따라 해요.</p><b>따라 만들어보기</b></a>
+      <a href="works.html"><h3>직접 만든 작품</h3><p>아이들이 기획한 게임과 우리 집에서 쓰려고 만든 도구를 바로 써 볼 수 있어요.</p><b>작품 구경하기</b></a>
     </div>
   </div>
 </section>
@@ -196,12 +179,8 @@
 (function(){
   var D = window.DAD;
   // 만든 것 미리보기: 앞에서 5개
-  var shown = D.W.slice(0, 5), smalls = shown.filter(function(w){ return w.size !== 'big'; }).length;
-  // 큰 칸 옆이 비면 무료 양식 칸으로 채워요 (넓은 화면에서 빈칸 수만큼 가로로 늘어나요)
-  var gap = smalls < 4 ? 4 - smalls : (4 - (smalls - 4) % 4) % 4;
-  var fill = gap ? '<a class="cell c-butter fill" style="--span:' + gap + '" href="learn.html#files"><span class="cat">따라 해 보기</span>' + D.doodle('sheet') +
-    '<div><h3>A4 게임 기획서 양식</h3><p>빛이·온이가 쓰는 기획서와 수정 기록지 양식을 그대로 내려받아 인쇄해요.</p><div class="tags"><span class="tag on">무료 양식</span></div></div></a>' : '';
-  document.getElementById('table').innerHTML = shown.map(function(w){ return D.block(w, true); }).join('') + fill;
+  var shown = D.W.slice(0, 5);
+  document.getElementById('table').innerHTML = shown.map(function(w){ return D.block(w, true); }).join('');
   document.getElementById('works-count').textContent = D.W.length;
   // 따라 해 보기: 전자책, 강의 (works.js 의 LEARN. 준비 중인 것은 D.L 에서 빠져 있어요)
   var L = D.L;
@@ -273,7 +252,7 @@
   if ('IntersectionObserver' in window) {
     var links = [].slice.call(document.querySelectorAll('.menu a[href="#story"], .dock a[href="#story"]'));
     var no = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) links.forEach(function(a){ a.classList.toggle('on', e.target.id === 'story'); }); }); }, { rootMargin: '-50% 0px -50% 0px' });
-    ['story','works','book','guide','lecture','top'].forEach(function(id){ var el = document.getElementById(id); if (el) no.observe(el); });
+    ['story','works','book','gain','lecture','top'].forEach(function(id){ var el = document.getElementById(id); if (el) no.observe(el); });
   }
 })();
 </script>

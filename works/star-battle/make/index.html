@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몬스터 세 마리가 겨루는 카드 게임 따라 만들어보기 · 아빠의 AI 교실</title>
+<meta name="description" content="스타 배틀처럼 큰 게임도 시작은 표 한 장이었어요. 처음이라면 세 마리만 나오는 작은 게임부터 만들어 보세요.">
+<meta property="og:title" content="몬스터 세 마리가 겨루는 카드 게임 따라 만들어보기 · 아빠의 AI 교실">
+<meta property="og:description" content="스타 배틀처럼 큰 게임도 시작은 표 한 장이었어요. 처음이라면 세 마리만 나오는 작은 게임부터 만들어 보세요.">
+<meta property="og:image" content="https://dadaiclass.com/assets/works/star-battle-1.webp">
+<meta property="og:url" content="https://dadaiclass.com/works/star-battle/make/">
+<link rel="canonical" href="https://dadaiclass.com/works/star-battle/make/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/works.css">
+</head>
+<!-- build/build.js 가 만든 화면이에요. 내용은 build/content.js 에서 고쳐요. -->
+<body data-root="../../../" data-page="works" class="mk">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top" id="site-top"></header>
+<main id="main" class="page">
+<div class="wrap">
+  <nav class="crumb"><a href="../">스타 배틀</a> / 따라 만들어보기</nav>
+  <div class="mk-deck" id="deck">
+    <section class="mk-slide mk-cover" aria-label="표지"><div class="mk-l"><span class="mk-kind">따라 만들어보기</span><h1>몬스터 세 마리가 겨루는 카드 게임</h1><p>스타 배틀처럼 큰 게임도 시작은 표 한 장이었어요. 처음이라면 세 마리만 나오는 작은 게임부터 만들어 보세요.</p></div><div class="mk-r"><figure class="c-mint"><img src="../../../assets/works/star-battle-1.webp" width="1200" height="820" alt="스타 배틀에서 비행이와 주먹이가 겨루는 화면"><figcaption>우리 집 작품, 스타 배틀</figcaption></figure></div></section>
+    <section class="mk-slide" aria-label="준비물"><div class="mk-l"><h2>준비물</h2><ul class="mk-need"><li>A4 한 장과 연필</li><li>컴퓨터 한 대 (휴대폰도 되지만 처음에는 컴퓨터가 편해요)</li><li>Claude 계정 (claude.ai, 부모 계정으로 써요)</li></ul></div><div class="mk-r"><div class="mk-flow"><b>오늘 할 순서</b><ol><li>아이가 몬스터 표를 그려요</li><li>표를 AI에게 건네요</li><li>세 판 해 보고 고칠 점을 적어요</li><li>모습을 아이 말로 바꿔요</li></ol></div></div></section>
+    <section class="mk-slide" aria-label="1단계"><div class="mk-l"><span class="mk-no">1<small>/4</small></span><h2>아이가 몬스터 표를 그려요</h2><p>종이에 칸 다섯 개짜리 표를 그려요. 이름, 속성, 체력, 공격력, 특기예요. 줄은 세 줄이면 충분해요. 숫자가 이상해 보여도 고쳐 주지 않아요.</p>
+      <div class="mk-ok"><b>이렇게 되면 다음으로</b><ul><li>세 마리의 이름과 숫자가 적혀 있어요</li></ul></div><div class="mk-stuck"><b>막히면</b><p>아이가 숫자를 어려워하면 &quot;누가 제일 세?&quot;부터 물어보고 센 순서대로 적게 해요.</p></div></div>
+      <div class="mk-r"><div class="mk-cap" hidden data-cap="아이가 그린 표를 위에서 찍은 사진 (이름은 별명으로)"></div></div></section>
+    <section class="mk-slide" aria-label="2단계"><div class="mk-l"><span class="mk-no">2<small>/4</small></span><h2>표를 AI에게 건네요</h2><p>새 대화를 열고 아래 말을 붙여 넣어요. 가운데 세 줄은 아이 표를 보고 그대로 바꿔 적어요.</p>
+      <div class="mk-ok"><b>이렇게 되면 다음으로</b><ul><li>몬스터를 고르는 화면이 나와요</li><li>아이가 쓴 이름과 숫자가 그대로예요</li></ul></div><div class="mk-stuck"><b>막히면</b><p>화면이 하얗게만 나오면 &quot;화면이 하얗게만 나와&quot;라고 보이는 그대로 말해 주세요.</p></div></div>
+      <div class="mk-r"><div class="mk-cap" hidden data-cap="Claude 대화창에 붙여 넣은 모습과 처음 나온 게임 화면"></div><div class="mk-say"><div><b>붙여 넣을 말</b><button type="button" class="mk-copy">복사하기</button></div><pre>초등학생이 만든 몬스터 카드 게임을 만들어 줘.
+한 화면에서 바로 실행되게 하고, 그림은 화면 안에서 그려 줘. 다른 게임의 캐릭터는 따라 그리지 마.
+
+[몬스터 이름 / 속성 / 체력 / 공격력 / 특기]
+- 불꽃이 / 불 / 50 / 20 / 한 번 세게 때리기
+- 방울이 / 물 / 70 / 15 / 체력 20 회복
+- 새싹이 / 풀 / 60 / 18 / 다음 공격 막기
+
+[규칙]
+- 시작 화면에서 내 몬스터를 하나 고른다
+- 상대는 남은 몬스터 중 하나가 나온다
+- 번갈아 한 번씩 공격한다. 버튼은 기본 공격, 특기 두 개
+- 특기는 한 판에 두 번만 쓴다
+- 불은 풀에, 풀은 물에, 물은 불에 강하다. 강하면 피해가 1.5배
+- 체력이 0이 되면 끝. 다시 하기 버튼을 보여 준다</pre></div></div></section>
+    <section class="mk-slide" aria-label="3단계"><div class="mk-l"><span class="mk-no">3<small>/4</small></span><h2>세 판 해 보고 고칠 점을 적어요</h2><p>아이가 세 마리를 한 번씩 골라서 해 봐요. 한 마리만 계속 이긴다면 좋은 신호예요. 어떤 숫자를 바꾸면 공평해질지 아이가 정할 차례거든요.</p>
+      <div class="mk-ok"><b>이렇게 되면 다음으로</b><ul><li>바꾼 숫자가 게임에 보여요</li></ul></div><div class="mk-stuck"><b>막히면</b><p>한 번에 여러 가지를 말하면 다른 곳까지 바뀌기 쉬워요. 한 번에 하나씩 말해요.</p></div></div>
+      <div class="mk-r"><div class="mk-cap" hidden data-cap="아이가 종이에 적은 고칠 점"></div><div class="mk-say"><div><b>붙여 넣을 말</b><button type="button" class="mk-copy">복사하기</button></div><pre>새싹이가 너무 자주 져. 체력을 60에서 75로 바꿔 줘. 다른 부분은 그대로 두고.</pre></div></div></section>
+    <section class="mk-slide" aria-label="4단계"><div class="mk-l"><span class="mk-no">4<small>/4</small></span><h2>모습을 아이 말로 바꿔요</h2><p>규칙이 마음에 들면 그림 차례예요. &quot;더 멋있게&quot;보다 눈에 보이는 말로 적게 해요. 뿔이 두 개, 몸은 둥글게, 눈은 화난 모양처럼요.</p>
+      <div class="mk-ok"><b>이렇게 되면 다음으로</b><ul><li>아이가 &quot;이거 맞아&quot;라고 해요</li></ul></div><div class="mk-stuck"><b>막히면</b><p>두세 번 고쳐도 다르게 나오면 아이가 그린 그림을 찍어 올리고 &quot;이 그림처럼&quot;이라고 해요.</p></div></div>
+      <div class="mk-r"><div class="mk-cap" hidden data-cap="바꾸기 전과 바꾼 뒤의 몬스터"></div><div class="mk-say"><div><b>붙여 넣을 말</b><button type="button" class="mk-copy">복사하기</button></div><pre>불꽃이 모습을 이렇게 바꿔 줘. 머리에 뿔 두 개, 몸은 둥글고, 눈은 화난 모양. 규칙과 숫자는 그대로 두고.</pre></div></div></section>
+    <section class="mk-slide mk-end" aria-label="마무리"><div class="mk-l"><h2>다 만들었다면</h2><div class="mk-ask"><b>아이에게 물어보세요</b><ul><li>누가 제일 이기기 쉬워? 왜 그런 것 같아?</li><li>네 번째 몬스터가 온다면 무슨 속성이면 좋을까?</li></ul></div></div><div class="mk-r"><div class="mk-flow"><b>더 해 보고 싶다면</b><ul><li>몬스터를 여섯 마리로 늘리기</li><li>이길 때마다 코인을 받고, 코인으로 체력을 올리는 상점 넣기</li><li>만든 게임을 한곳에 모으기 (빛이온이 게임창작소 편)</li></ul></div><div class="mk-go"><a class="btn btn-ink" href="../">스타 배틀 보기</a><a class="btn btn-line" href="../../../learn.html#make">다른 것 만들어보기</a></div></div></section>
+  </div>
+  <div class="mk-bar" id="bar" hidden><button type="button" class="btn btn-line" id="prev">이전</button><div><i><b id="fill"></b></i><span id="where" role="status"></span></div><button type="button" class="btn btn-ink" id="next">다음</button></div>
+  <button type="button" class="mk-all" id="all" hidden>한 번에 펼쳐 보기</button>
+</div>
+</main>
+<footer id="site-foot"></footer>
+<nav class="dock" id="site-dock" aria-label="바로가기"></nav>
+<script src="../../../works.js"></script>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/make.js"></script>
+</body>
+</html>

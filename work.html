@@ -3,85 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>작품 제작 과정 · 아빠의 AI 교실</title>
-<meta name="description" content="아이와 함께 만든 작품이 어떻게 나왔는지, 아이디어부터 제작 검토와 결과물까지 작품별로 기록했어요.">
-<meta property="og:title" content="작품 제작 과정 · 아빠의 AI 교실">
-<meta property="og:description" content="아이와 함께 기획하고 AI로 만들어 우리 집에서 실제로 쓰는 게임과 가족 도구 모음.">
-<meta property="og:image" content="assets/hero.webp">
-<link rel="canonical" href="https://dadaiclass.com/work.html">
-<meta property="og:url" content="https://dadaiclass.com/work.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="assets/site.css">
-</head>
-<body data-page="works">
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-
-<header class="top" id="site-top"></header>
-
-<main id="main" class="page">
-  <div class="wrap" id="work"></div>
-</main>
-<footer id="site-foot"></footer>
-<nav class="dock" id="site-dock" aria-label="바로가기"></nav>
-<script src="works.js"></script>
-<script src="assets/site.js"></script>
+<title>작품 · 아빠의 AI 교실</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://dadaiclass.com/works.html">
 <script>
-(function(){
-  var D = window.DAD, E = D.esc, L = D.L; // 준비 중인 전자책·가이드는 D.L 에서 빠져 있어요
-  var render = function(){
-    var id = location.hash.slice(1), w = D.W.filter(function(x){ return x.id === id; })[0];
-    var box = document.getElementById('work');
-    if (!w && !id) {
-      // 주소 뒤에 #작품 이 없을 때(검색엔진이 work.html 을 그냥 열 때 포함): 오류 대신 작품 목록을 보여 줘요
-      document.title = '작품 제작 과정 · 아빠의 AI 교실';
-      // 카드만 늘어놓지 않고 작품마다 제작 과정 글을 그대로 보여 줘요
-      box.innerHTML = '<nav class="crumb"><a href="works.html">작품</a></nav><h1 class="wd-all">작품마다 이렇게 만들었어요</h1>' +
-        D.W.filter(function(x){ return x.id; }).map(function(x){
-          var p = x.process || {};
-          return '<section class="wd-proc" aria-labelledby="p-' + E(x.id) + '"><h2 id="p-' + E(x.id) + '">' + E(x.title) + '</h2><p>' + E(x.desc) + '</p><ol class="wd-steps">' +
-            [['아이디어', p.idea], ['제작 검토', p.review], ['결과물', p.result]].filter(function(t){ return t[1]; }).map(function(t, i){
-              return '<li class="wd-step"><span class="wd-no">' + (i + 1) + '</span><div><h3>' + t[0] + '</h3><p>' + E(t[1]) + '</p></div></li>';
-            }).join('') + '</ol><p><a class="btn btn-ink" href="#' + E(x.id) + '">작품 보기</a></p></section>';
-        }).join('');
-      return;
-    }
-    if (!w) { box.innerHTML = '<p class="wk-miss">작품을 찾지 못했어요. <a href="works.html">작품 목록</a>으로 돌아가 주세요.</p>'; return; }
-    document.title = w.title + ' · 아빠의 AI 교실';
-    var u = D.safeUrl(w.url), out = /^https?:/.test(u);
-    var pic = w.shot ? '<img class="' + (w.phone ? 'is-phone' : 'is-wide') + '" src="' + E(w.shot) + '" alt="' + E(w.title) + ' 첫 화면">'
-      : '<div class="wd-icons">' + (w.images || []).map(function(s){ return '<img src="' + E(s) + '" alt="">'; }).join('') + '</div>';
-    var P = w.process || {};
-    // 비어 있는 단계는 '정리 중' 대신 아예 빼요 (내용이 채워지면 나타나요)
-    var steps = [['아이디어', P.idea], ['제작 검토', P.review], ['결과물', P.result]].filter(function(x){ return x[1]; });
-    var step = function(n, t, v){ return '<li class="wd-step"><span class="wd-no">' + n + '</span><div><h3>' + t + '</h3><p>' + E(v) + '</p></div></li>'; };
-    var links = (w.learn || []).map(function(k){
-      if (typeof k === 'string') {
-        var x = L.filter(function(l){ return l.type === k; })[0]; if (!x) return '';
-        var lu = k === 'guide' ? (D.safeUrl(D.S.guideFormUrl) || 'learn.html#guide') : (D.safeUrl(x.url) || 'learn.html#ebook');
-        return { kind: k === 'ebook' ? '전자책' : '무료 가이드', title: x.title, desc: x.desc, url: lu, go: k === 'ebook' ? (D.safeUrl(x.url) ? '전자책 보기' : '전자책 소개 보기') : '무료 가이드 받기' };
-      }
-      return { kind: '가이드', title: k.title, desc: k.desc, url: D.safeUrl(k.url), go: k.go || '보기' };
-    }).filter(Boolean);
-    var reads = (w.reads || []).filter(function(r){ return r && r.title && D.safeUrl(r.url); });
-    box.innerHTML =
-      '<nav class="crumb"><a href="works.html">작품</a> / ' + E(w.title) + '</nav>' +
-      '<section class="wd-hero t-' + E(w.color || 'paper') + '"><div class="wd-pic">' + pic + '</div><div class="wd-info"><span class="cat">' + E(w.cat) + '</span><h1>' + E(w.title) + '</h1><p>' + E(w.desc) + '</p>' +
-        (u ? '<a class="btn btn-hl wd-try" href="' + E(u) + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '>체험해 보기</a>' : '<span class="soon">준비 중</span>') + '</div></section>' +
-      (steps.length ? '<section class="wd-proc" aria-labelledby="proc-t"><h2 id="proc-t">제작 과정</h2><ol class="wd-steps">' +
-        steps.map(function(x, i){ return step(i + 1, x[0], x[1]); }).join('') + '</ol></section>' : '') +
-      (reads.length ? '<section class="wd-learn wd-reads" aria-labelledby="reads-t"><h2 id="reads-t">함께 읽을 글</h2><div class="wd-links">' + reads.map(function(r){
-        return '<a class="wd-link" href="' + E(D.rel(D.safeUrl(r.url))) + '"><span class="cat">육아 칼럼</span><h3>' + E(r.title) + '</h3><p>' + E(r.desc || '') + '</p><em>읽기</em></a>';
-      }).join('') + '</div></section>' : '') +
-      (links.length ? '<section class="wd-learn" aria-labelledby="learn-t"><h2 id="learn-t">따라 만들어 보고 싶다면</h2><div class="wd-links">' + links.map(function(x){
-        var o = /^https?:/.test(x.url);
-        return '<a class="wd-link" href="' + E(x.url) + '"' + (o ? ' target="_blank" rel="noopener"' : '') + '><span class="cat">' + x.kind + '</span><h3>' + E(x.title) + '</h3><p>' + E(x.desc) + '</p><em>' + x.go + '</em></a>';
-      }).join('') + '</div></section>' : '');
-    window.scrollTo(0, 0);
-  };
-  render(); window.addEventListener('hashchange', render);
-})();
+// 옛 주소(work.html#작품)로 들어오면 새 작품 주소로 보내요
+var id = location.hash.slice(1); location.replace(/^[a-z-]+$/.test(id) ? 'works/' + id + '/' : 'works.html');
 </script>
-</body>
+<noscript><meta http-equiv="refresh" content="0;url=works.html"></noscript>
+</head>
+<body><a href="works.html">작품 목록으로 가기</a></body>
 </html>

@@ -657,3 +657,12 @@ footer small{grid-column:1/-1;color:var(--ink-3);font-size:13px}
 .article .test-box p{margin:8px 0 12px}
 .article .test-box ul{font-size:16px;margin-bottom:1em}
 .article .test-box small{display:block;margin-top:14px;font-size:14px;line-height:1.7;color:var(--ink-2)}
+
+/* 홈: 얻어 가는 세 가지 */
+.gain{padding:clamp(60px,8vw,100px) 0 clamp(110px,12vw,150px)}
+.gain-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border:2px solid var(--ink)}
+.gain-list a{display:flex;flex-direction:column;padding:clamp(22px,3vw,36px);color:var(--ink);text-decoration:none;background:var(--butter)}
+.gain-list a+a{border-left:2px solid var(--ink);background:var(--mint)}.gain-list a+a+a{background:var(--sky)}
+.gain-list h3{margin:0 0 10px;font:800 26px/1.25 var(--display);letter-spacing:-.045em}.gain-list p{margin:0 0 24px;line-height:1.75}
+.gain-list b{margin-top:auto;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}.gain-list a:hover b{text-decoration-thickness:4px}
+@media (max-width:860px){.gain-list{grid-template-columns:1fr}.gain-list a+a{border-left:0;border-top:2px solid var(--ink)}}

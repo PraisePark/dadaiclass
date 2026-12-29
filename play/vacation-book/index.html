@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>나의 방학 책</title>
+<meta name="claude:search" content="아이가 태블릿에서 매일 쓰는 방학 기록장입니다. 내일 할 일을 적고, 오늘을 되돌아보고, 베스트 사진 한 장을 올리고, 책 100권과 모험을 채우면 인쇄할 수 있는 책이 됩니다. 파란 펜과 모눈 공책 모양의 방학 일기, 독서 기록, 포토북 앱입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2846C9">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="방학 책">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@700;800&family=Nanum+Pen+Script&display=swap">
+<style>
+:root{color-scheme:light;--pen:#2846C9;--hl:#FFE55C;--ink:#22252D;--soft:#5b6170;--line:#cdd6ee;--grid:#e6ebf7;--paper:#fff;
+--d:'Hahmlet',serif;--b:'Gowun Dodum',system-ui,sans-serif;--h:'Nanum Pen Script',cursive}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--pen);color:var(--ink);font:17px/1.6 var(--b);word-break:keep-all;overflow-x:clip;overscroll-behavior-y:none;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.sheet :focus-visible,dialog :focus-visible{outline-color:var(--pen)}
+#app{max-width:1180px;margin:auto;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+header{display:flex;align-items:end;justify-content:space-between;gap:16px;color:#fff;padding:4px 4px 14px}
+header h1{font:800 clamp(24px,3.6vw,38px)/1.15 var(--d);letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}
+header p{margin:0;text-align:right;line-height:1.35}
+header b{font:32px/1 var(--h);color:var(--hl)}
+nav{display:flex;gap:6px;padding-left:18px}
+nav button{border:0;border-radius:14px 14px 0 0;min-height:50px;padding:6px 22px;background:#ffffff38;color:#fff;font:700 17px var(--d)}
+nav button[aria-current=page]{background:var(--paper);color:var(--pen)}
+.sheet{background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/26px 26px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);border-radius:18px;min-height:calc(100dvh - 175px);padding:clamp(16px,2.6vw,32px)}
+h2{font:700 21px/1.3 var(--d);color:var(--pen);margin:0 0 10px;letter-spacing:-.02em}
+h2 small{font:400 15px var(--b);color:var(--soft);letter-spacing:0;margin-left:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,52px);position:relative}
+.two:before{content:"";position:absolute;left:50%;top:-10px;bottom:-10px;border-left:2px dashed var(--line)}
+.col{display:grid;gap:24px;align-content:start}
+.date{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}
+.date strong{font:800 clamp(21px,3vw,30px)/1.2 var(--d);letter-spacing:-.03em;text-align:center}
+.btn{min-height:48px;border:2px solid var(--pen);border-radius:999px;background:#fff;color:var(--pen);padding:6px 20px;font-weight:700;flex:none;white-space:nowrap}
+.btn.go{background:var(--pen);color:#fff}
+.btn.hl{background:var(--hl);border-color:var(--hl);color:var(--ink)}
+.btn:disabled{opacity:.3}
+.round{width:48px;padding:0;display:grid;place-items:center}.round svg{width:22px}
+.in,textarea{width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px;display:block}
+textarea{resize:none;line-height:1.7;min-height:116px;field-sizing:content}
+ul{list-style:none;margin:0;padding:0}
+.todo li{display:flex;align-items:center;gap:8px;border-bottom:2px dashed var(--line);background:#fff}
+.todo label{flex:1;display:flex;align-items:center;gap:12px;min-height:50px;overflow-wrap:anywhere}
+.todo input{appearance:none;flex:none;width:30px;height:30px;border:2.5px solid var(--pen);border-radius:8px;margin:0;background:#fff}
+.todo input:checked{background:var(--pen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l5 5L20 6' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E")}
+.todo input:checked+span{background:linear-gradient(transparent 58%,var(--hl) 58%)}
+.x{border:0;background:none;color:var(--soft);min-width:44px;min-height:44px;font-size:20px}
+.add{display:flex;gap:8px;margin-top:10px}
+.none{color:var(--soft);margin:0;background:#fff;padding:8px 0}
+.photo{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border:3px dashed var(--pen);border-radius:14px;background:#f3f6ff;overflow:hidden;text-align:center;color:var(--pen);cursor:pointer}
+.photo.has{border:10px solid #fff;border-bottom-width:14px;border-radius:4px;box-shadow:0 6px 20px #22252d40;background:#eee}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.photo b{font:30px/1.1 var(--h);display:block}
+.photo svg{width:52px}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mood button{border:3px solid transparent;border-radius:50%;background:none;padding:2px;width:58px;height:58px}
+.mood button[aria-pressed=true]{border-color:var(--pen)}
+.chip{min-height:46px;border:2px solid var(--line);border-radius:999px;background:#fff;padding:4px 16px}
+.chip[aria-pressed=true]{background:var(--hl);border-color:var(--ink);font-weight:700}
+.big{font:800 clamp(40px,7vw,68px)/1 var(--d);color:var(--pen);letter-spacing:-.05em;margin:0}
+.big span{font-size:.45em;color:var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(20,1fr);margin:18px 0 24px}
+.shelf>*{height:78px;border:0;border-bottom:7px solid #b98a5a;background:none;padding:0 2px;display:flex;align-items:end}
+.shelf i{display:block;width:100%;border-radius:4px 4px 0 0;border:1.5px dashed #b9c4e2;border-bottom:0}
+.shelf button i{border:0;background:var(--c) linear-gradient(#fff8 0 0) 50% 9px/100% 4px no-repeat}
+.bform{display:grid;grid-template-columns:2fr 1.2fr auto;gap:8px}
+.list li{display:grid;grid-template-columns:44px 1fr auto 44px;gap:8px;align-items:center;border-bottom:2px dashed var(--line);background:#fff;padding:4px 0}
+.list em{font:36px/1 var(--h);color:var(--pen)}
+.list small{display:block;color:var(--soft)}
+.stars{white-space:nowrap}.stars button{border:0;background:none;padding:6px 2px;min-height:44px}
+.adv{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin:18px 0}
+.adv li{background:#fff;border:2px solid var(--pen);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.adv .pic{aspect-ratio:16/10;background:#eef2ff;display:grid;place-items:center;color:var(--pen);position:relative}
+.adv .pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.adv .stamp{position:absolute;right:10px;bottom:10px;background:#fff;color:#d43d2a;border:3px solid #d43d2a;border-radius:10px;padding:2px 12px;font:26px/1.2 var(--h);transform:rotate(-7deg)}
+.adv div:last-child{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 16px}
+.adv strong{font:700 19px var(--d);overflow-wrap:anywhere}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:20px}
+.page{container-type:inline-size;background:#fff;aspect-ratio:210/297;box-shadow:0 4px 18px #22252d38;overflow:hidden}
+.pg{padding:7cqw;min-height:141.4cqw;display:flex;flex-direction:column;gap:3cqw;font-size:3.2cqw;line-height:1.65;height:141.4cqw}.pg>*{flex:none}
+.pg h3{font:800 5.4cqw/1.25 var(--d);color:var(--pen);margin:0;letter-spacing:-.03em;overflow-wrap:anywhere}
+.pg h4{font:700 2.9cqw/1.3 var(--d);color:var(--pen);margin:0 0 .8cqw}
+.pg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pg .top{display:flex;justify-content:space-between;align-items:end;gap:2cqw;border-bottom:.5cqw solid var(--pen);padding-bottom:1.6cqw}
+.pg .top span{font:4.2cqw/1 var(--h);white-space:nowrap}
+.pg figure{margin:0;text-align:center;flex:0 1 72cqw;min-height:34cqw;display:flex;flex-direction:column}
+.pg figure img{width:100%;flex:1;min-height:0;object-fit:contain;display:block}
+.pg figcaption{font:5cqw/1.2 var(--h);margin-top:1.4cqw}
+.pg .hlx{align-self:start;background:var(--hl);padding:.5cqw 2.4cqw;border-radius:9cqw;font-weight:700}
+.pg .g{display:grid;grid-template-columns:1fr 1fr;gap:3cqw 5cqw}
+.pg .no{margin-top:auto;text-align:center;color:var(--soft);font-size:2.2cqw}
+.pg ol{margin:0;padding:0;list-style:none}.pg ol li{display:flex;gap:2cqw;border-bottom:1px solid var(--line);padding:.55cqw 0;font-size:2.4cqw;line-height:1.5}
+.pg ol b{flex:none;width:5cqw;color:var(--pen)}.pg ol span{flex:1;overflow-wrap:anywhere}
+.cover{background:var(--pen);color:#fff;justify-content:space-between}
+.cover h3{color:#fff;font-size:11cqw;line-height:1.15}
+.cover figure{background:#fff;padding:2.4cqw;transform:rotate(-1.5deg)}
+.cover figure img{object-fit:cover}
+.cover p{font:6cqw/1.2 var(--h);color:var(--hl)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:5cqw}.nums b{display:block;font:800 13cqw/1.1 var(--d);color:var(--pen)}
+dialog{border:0;border-radius:18px;padding:24px;width:min(460px,92vw);color:inherit;background:#fff}
+dialog::backdrop{background:#101a4acc}
+dialog p{margin:0 0 16px}
+dialog .row{justify-content:end;margin-top:18px}
+.setup{max-width:760px;margin:auto}
+.setup h2{font-size:clamp(28px,5vw,42px);line-height:1.2}
+.setup .f{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.setup label{font-weight:700;display:grid;gap:4px}.setup .w{grid-column:1/-1}
+.pens button{width:50px;height:50px;border-radius:50%;border:5px solid #fff;background:var(--c);box-shadow:0 0 0 2px var(--line)}
+.pens button[aria-pressed=true]{box-shadow:0 0 0 4px var(--c)}
+.tip{color:var(--soft);font-size:15px;margin:14px 0 0}
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:999px;padding:10px 24px;z-index:9;max-width:92vw}
+@media(max-width:760px){.two{grid-template-columns:1fr}.two:before{display:none}.shelf{grid-template-columns:repeat(10,1fr)}.shelf>*{height:62px}nav{padding:0;gap:4px}nav button{padding:6px 4px;flex:1;font-size:15px}.bform{grid-template-columns:1fr auto}.bform #ba{grid-row:2}.bform button{grid-row:1/3;grid-column:2}}
+@media(max-width:480px){.setup .f{grid-template-columns:1fr}.book{grid-template-columns:1fr}.list li{grid-template-columns:34px 1fr auto 36px}.mood button{width:50px;height:50px}header p{font-size:14px}}
+@media print{@page{size:A4;margin:0}html,body,.sheet{background:#fff!important;padding:0;margin:0;min-height:0}#app{max-width:none;padding:0}header,nav,.noprint,#toast,dialog{display:none!important}.sheet{border-radius:0}.book{display:block;margin:0}
+.page{width:210mm;aspect-ratio:auto;height:296.9mm;box-shadow:none;break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.page:last-child{break-after:auto}.pg{min-height:0;height:296.9mm}}
+</style>
+</head>
+<body>
+<div id="app">
+<header hidden><h1 id="ttl"></h1><p id="cnt"></p></header>
+<nav hidden aria-label="화면"><button id="t-day">오늘</button><button id="t-read">책 읽기</button><button id="t-adv">모험</button><button id="t-book">내 책</button></nav>
+<main class="sheet" id="main"><p>공책을 펴는 중이에요.</p></main>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+<script src="app.js"></script>
+</body>
+</html>

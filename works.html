@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>작품 · 아빠의 AI 교실</title>
-<meta name="description" content="아이와 함께 기획하고 AI로 만든 작품. 직접 체험해 보고, 어떻게 만들었는지 제작 과정까지 볼 수 있어요.">
+<meta name="description" content="아이와 함께 기획하고 AI로 만든 작품. 게임, 계획표, 가족 검사까지 바로 써 보고 따라 만들어 볼 수 있어요.">
 <meta property="og:title" content="작품 · 아빠의 AI 교실">
 <meta property="og:description" content="아이와 함께 기획하고 AI로 만들어 우리 집에서 실제로 쓰는 게임과 가족 도구 모음.">
 <meta property="og:image" content="assets/hero.webp">
@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/works.css">
 </head>
 <body data-page="works">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -22,16 +23,35 @@
 
 <main id="main" class="page">
   <div class="wrap">
-    <section class="panel" aria-labelledby="pg-title">
-      <span class="badge" aria-hidden="true"></span>
+    <div class="ap-hero"><h1>작품</h1><p>아이와 함께 기획하고 AI로 만든 것들이에요. 바로 써 보고, 어떻게 만들었는지 따라 만들어 볼 수 있어요.</p></div>
+    <div class="ap-home">
+      <aside class="ap-filter" id="filter" aria-label="작품 고르기">
+<!-- 필터 -->
+<div role="group" aria-label="어떤 작품"><h2>어떤 작품</h2><div class="ap-opt"><button type="button" data-k="cat" data-v="" aria-pressed="true">전체<span>13</span></button><button type="button" data-k="cat" data-v="게임" aria-pressed="false">게임<span>7</span></button><button type="button" data-k="cat" data-v="검사·카드" aria-pressed="false">검사·카드<span>3</span></button><button type="button" data-k="cat" data-v="계획·기록" aria-pressed="false">계획·기록<span>3</span></button></div></div>
+<div role="group" aria-label="누가 쓰나"><h2>누가 쓰나</h2><div class="ap-opt"><button type="button" data-k="who" data-v="" aria-pressed="true">전체<span>13</span></button><button type="button" data-k="who" data-v="온 가족" aria-pressed="false">온 가족<span>7</span></button><button type="button" data-k="who" data-v="아이 혼자" aria-pressed="false">아이 혼자<span>5</span></button><button type="button" data-k="who" data-v="부모" aria-pressed="false">부모<span>1</span></button></div></div>
+<!-- /필터 -->
+      </aside>
       <div>
-        <h1 id="pg-title">작품</h1>
-        <p>아이와 함께 기획하고 AI로 만들어 우리 집에서 쓰는 것들이에요. 직접 체험해 보고, 어떻게 만들었는지 제작 과정도 볼 수 있어요.</p>
+        <div class="ap-list" id="list">
+<!-- 작품 -->
+<article class="ap-card" data-cat="게임" data-who="온 가족"><span class="ap-ic c-blue" aria-hidden="true"><img src="assets/works/icon-star-battle.webp" alt=""></span><div class="tt"><h3><a href="works/game-hub/">빛이온이 게임창작소</a></h3><p>빛이, 온이, 아빠</p></div><p class="one">우리 집 아이들이 기획한 게임을 모아 둔 게임 사이트</p><div class="ap-tags"><span>게임</span><span>온 가족</span></div><div class="foot"><a href="works/game-hub/make/">따라 만들어보기</a><a class="go" href="https://praisepark.github.io/dabit-daon-games/" target="_blank" rel="noopener" aria-label="빛이온이 게임창작소 써 보기">써 보기</a></div></article>
+<article class="ap-card" data-cat="게임" data-who="아이 혼자"><span class="ap-ic c-mint" aria-hidden="true"><img src="assets/works/icon-star-battle.webp" alt=""></span><div class="tt"><h3><a href="works/star-battle/">스타 배틀</a></h3><p>온이 (9살)</p></div><p class="one">풀숲에서 만난 몬스터와 겨루고 친구로 모으는 게임</p><div class="ap-tags"><span>게임</span><span>아이 혼자</span></div><div class="foot"><a href="works/star-battle/make/">따라 만들어보기</a><a class="go" href="https://praisepark.github.io/dabit-daon-games/games/star-battle/index.html" target="_blank" rel="noopener" aria-label="스타 배틀 써 보기">써 보기</a></div></article>
+<article class="ap-card" data-cat="게임" data-who="아이 혼자"><span class="ap-ic c-peach" aria-hidden="true"><img src="assets/works/icon-dragon-keeper.webp" alt=""></span><div class="tt"><h3><a href="works/dragon-keeper/">드래곤 키우기</a></h3><p>빛이 (10살)</p></div><p class="one">알에서 깨어난 드래곤을 어른으로 키우는 게임</p><div class="ap-tags"><span>게임</span><span>아이 혼자</span></div><div class="foot"><a href="works/dragon-keeper/make/">따라 만들어보기</a><a class="go" href="https://praisepark.github.io/dabit-daon-games/games/dragon-keeper/index.html" target="_blank" rel="noopener" aria-label="드래곤 키우기 써 보기">써 보기</a></div></article>
+<article class="ap-card" data-cat="검사·카드" data-who="부모"><span class="ap-ic c-butter" aria-hidden="true"><svg class="doodle" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="44" r="20"/><circle cx="54" cy="44" r="20"/><path d="M28 40v2M38 40v2M50 40v2M60 40v2M29 50q4 4 8 0M51 50q4 4 8 0"/></svg></span><div class="tt"><h3><a href="works/parent-type/">부모 유형 검사</a></h3><p>아빠</p></div><p class="one">15문항, 3분. 나와 배우자는 어떤 부모일까요?</p><div class="ap-tags"><span>검사·카드</span><span>부모</span></div><div class="foot"><a href="works/parent-type/make/">따라 만들어보기</a><a class="go" href="play/parent-types/" aria-label="부모 유형 검사 써 보기">써 보기</a></div></article>
+<article class="ap-card" data-cat="계획·기록" data-who="온 가족"><span class="ap-ic c-sky" aria-hidden="true"><svg class="doodle" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="14" width="60" height="60"/><path d="M34 14v60M54 14v60M14 34h60M14 54h60"/><path d="M39 44l5-5 5 5-5 5z"/></svg></span><div class="tt"><h3><a href="works/mandalart/">만다라차트</a></h3><p>아빠</p></div><p class="one">새해 목표 하나를 할 일 64개로 펼쳐 한 장으로 인쇄</p><div class="ap-tags"><span>계획·기록</span><span>온 가족</span></div><div class="foot"><a href="works/mandalart/make/">따라 만들어보기</a><a class="go" href="play/mandalart/" aria-label="만다라차트 써 보기">써 보기</a></div></article>
+<article class="ap-card" data-cat="검사·카드" data-who="온 가족"><span class="ap-ic c-peach" aria-hidden="true"><img src="assets/works/icon-trainer-tag.webp" alt=""></span><div class="tt"><h3><a href="works/trainer-tag/">내 캐릭터 트레이너 태그</a></h3><p>아빠</p></div><p class="one">앞면은 아이 캐릭터, 뒷면은 내 QR. 태그스타용 스티커</p><div class="ap-tags"><span>검사·카드</span><span>온 가족</span></div><div class="foot"><a href="works/trainer-tag/make/">따라 만들어보기</a><a class="go" href="works/trainer-tag/#files" aria-label="내 캐릭터 트레이너 태그 도안 받기">도안 받기</a></div></article>
+<article class="ap-card" data-cat="게임" data-who="아이 혼자"><span class="ap-ic c-butter" aria-hidden="true"><img src="assets/works/icon-baseball-king.webp" alt=""></span><div class="tt"><h3><a href="works/baseball-king/">야구 타격왕</a></h3><p>빛이 (10살)</p></div><p class="one">공이 날아오면 화면을 눌러 치는 8비트 야구 게임</p><div class="ap-tags"><span>게임</span><span>아이 혼자</span></div><div class="foot"><a href="works/baseball-king/make/">따라 만들어보기</a><a class="go" href="https://praisepark.github.io/dabit-daon-games/games/baseball-king/index.html" target="_blank" rel="noopener" aria-label="야구 타격왕 써 보기">써 보기</a></div></article>
+<article class="ap-card" data-cat="게임" data-who="온 가족"><span class="ap-ic c-sky" aria-hidden="true"><img src="assets/works/icon-secret.webp" alt=""></span><div class="tt"><h3><a href="works/secret/">비밀!</a></h3><p>온이 (9살)</p></div><p class="one">마을에 숨은 마피아를 찾는 게임. 혼자서도 할 수 있어요</p><div class="ap-tags"><span>게임</span><span>온 가족</span></div><div class="foot"><a href="works/secret/make/">따라 만들어보기</a><a class="go" href="https://praisepark.github.io/dabit-daon-games/games/secret/index.html" target="_blank" rel="noopener" aria-label="비밀! 써 보기">써 보기</a></div></article>
+<article class="ap-card" data-cat="계획·기록" data-who="아이 혼자"><span class="ap-ic c-blue" aria-hidden="true"><img src="play/vacation-book/icon-192.png" alt=""></span><div class="tt"><h3><a href="works/vacation-book/">나의 방학 책</a></h3><p>아빠</p></div><p class="one">하루하루 적은 방학 기록을 책 한 권으로 인쇄</p><div class="ap-tags"><span>계획·기록</span><span>아이 혼자</span></div><div class="foot"><a href="works/vacation-book/make/">따라 만들어보기</a><a class="go" href="play/vacation-book/" aria-label="나의 방학 책 써 보기">써 보기</a></div></article>
+<article class="ap-card" data-cat="검사·카드" data-who="온 가족"><span class="ap-ic c-mint" aria-hidden="true"><img src="play/baseball-gift/icon-512.png" alt=""></span><div class="tt"><h3><a href="works/baseball-gift/">내 야구 기프트는?</a></h3><p>아빠</p></div><p class="one">자세 사진 4장으로 능력치가 담긴 야구 카드를 만들어요</p><div class="ap-tags"><span>검사·카드</span><span>온 가족</span></div><div class="foot"><a href="works/baseball-gift/make/">따라 만들어보기</a><a class="go" href="play/baseball-gift/" aria-label="내 야구 기프트는? 써 보기">써 보기</a></div></article>
+<article class="ap-card" data-cat="게임" data-who="아이 혼자"><span class="ap-ic c-peach" aria-hidden="true"><svg class="doodle" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 10l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z"/></svg></span><div class="tt"><h3><a href="works/star-catch/">별 받기</a></h3><p>아빠의 연습작</p></div><p class="one">떨어지는 별을 바구니로 받는 30초 연습 게임</p><div class="ap-tags"><span>게임</span><span>아이 혼자</span></div><div class="foot"><a href="works/star-catch/make/">따라 만들어보기</a><a class="go" href="play/star-catch/" aria-label="별 받기 써 보기">써 보기</a></div></article>
+<article class="ap-card" data-cat="계획·기록" data-who="온 가족"><span class="ap-ic c-mint" aria-hidden="true"><svg class="doodle" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="14" width="16" height="16" rx="2"/><rect x="16" y="38" width="16" height="16" rx="2"/><rect x="16" y="62" width="16" height="16" rx="2"/><path d="M19 22l4 4 7-9M19 46l4 4 7-9"/><path d="M40 22h32M40 46h28M40 70h20"/></svg></span><div class="tt"><h3><a href="works/checklist/">우리 가족 체크리스트</a></h3><p>아빠</p></div><p class="one">아빠도 같이 표시하는 우리 집 할 일 표</p><div class="ap-tags"><span>계획·기록</span><span>온 가족</span></div><div class="foot"><a href="works/checklist/make/">따라 만들어보기</a><span>다시 만드는 중</span></div></article>
+<article class="ap-card" data-cat="게임" data-who="온 가족"><span class="ap-ic c-butter" aria-hidden="true"><svg class="doodle" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18h60v40H40l-14 12V58H14z"/><path d="M38 31q0-8 7-8t7 7q0 5-7 7v4"/><path d="M45 48v1"/></svg></span><div class="tt"><h3><a href="works/quiz-show/">다함께 퀴즈왕</a></h3><p>아빠</p></div><p class="one">TV가 사회자, 휴대폰이 답안지가 되는 거실 퀴즈쇼</p><div class="ap-tags"><span>게임</span><span>온 가족</span></div><div class="foot"><a href="works/quiz-show/make/">따라 만들어보기</a><span>공개 준비 중</span></div></article>
+<!-- /작품 -->
+        </div>
+        <div class="ap-none" id="none" role="status" hidden>조건에 맞는 작품이 아직 없어요.</div>
       </div>
-    </section>
-    <div class="wk-list" id="wk-list"></div>
-    <h2 class="wk-soon-title">만들고 있어요</h2>
-    <div class="wk-soon" id="wk-soon"></div>
+    </div>
   </div>
 </main>
 <footer id="site-foot"></footer>
@@ -40,20 +60,13 @@
 <script src="assets/site.js"></script>
 <script>
 (function(){
-  var D = window.DAD, E = D.esc;
-  document.querySelector('.panel .badge').innerHTML = D.doodle('game');
-  var ready = D.W.filter(function(w){ return w.id; }), soon = D.W.filter(function(w){ return !w.id; });
-  document.getElementById('wk-list').innerHTML = ready.map(function(w, i){
-    var pic = w.shot ? '<img class="' + (w.phone ? 'is-phone' : 'is-wide') + '" src="' + E(w.shot) + '" alt="' + E(w.title) + ' 첫 화면" loading="lazy">'
-      : (w.images || []).slice(0, 2).map(function(s){ return '<img class="is-icon" src="' + E(s) + '" alt="" loading="lazy">'; }).join('');
-    return '<a class="wk t-' + E(w.color || 'paper') + '" href="work.html#' + E(w.id) + '"><div class="wk-pic">' + pic + '</div>' +
-      '<div class="wk-body"><span class="cat">' + E(w.cat) + '</span><h2>' + E(w.title) + '</h2><p>' + E(w.desc) + '</p><span class="wk-go">체험하고 제작 과정 보기</span></div></a>';
-  }).join('');
-  // 준비 중인 작품은 SITE.showSoon 이 true 일 때만 D.W 에 들어 있어요
-  document.querySelector('.wk-soon-title').hidden = !soon.length;
-  document.getElementById('wk-soon').innerHTML = soon.map(function(w){
-    return '<div class="wk-mini">' + D.doodle(w.icon) + '<div><h3>' + E(w.title) + '</h3><p>' + E(w.desc) + '</p></div></div>';
-  }).join('');
+  var on = { cat: '', who: '' }, cards = [].slice.call(document.querySelectorAll('.ap-card'));
+  document.getElementById('filter').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return; on[b.dataset.k] = b.dataset.v;
+    document.querySelectorAll('#filter button').forEach(function(x){ x.setAttribute('aria-pressed', on[x.dataset.k] === x.dataset.v); });
+    var n = 0; cards.forEach(function(c){ c.hidden = !!((on.cat && c.dataset.cat !== on.cat) || (on.who && c.dataset.who !== on.who)); if (!c.hidden) n++; });
+    document.getElementById('none').hidden = n > 0;
+  });
 })();
 </script>
 </body>
