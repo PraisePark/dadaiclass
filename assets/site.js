@@ -30,6 +30,7 @@
     game:'<rect x="20" y="10" width="48" height="68" rx="8"/><rect x="27" y="18" width="34" height="26" rx="3"/><path d="M30 60h12M36 54v12"/><circle cx="54" cy="58" r="3"/><circle cx="60" cy="64" r="3"/>',
     people:'<circle cx="32" cy="30" r="10"/><circle cx="58" cy="34" r="8"/><path d="M14 72q0-22 18-22t18 22M46 72q2-18 12-18t16 18"/>',
     star:'<path d="M44 10l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z"/>',
+    tag:'<rect x="26" y="8" width="36" height="72" rx="9"/><circle cx="44" cy="34" r="9"/><path d="M32 58c2-9 22-9 24 0M34 68h20M40 16h8"/>',
     search:'<circle cx="38" cy="38" r="20"/><path d="M53 53l18 18"/>'
   };
   var doodle = function(k){ return D[k] ? '<svg class="doodle" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + D[k] + '</svg>' : ''; };

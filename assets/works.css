@@ -38,6 +38,9 @@
 .ap-side{position:sticky;top:92px;display:grid;gap:12px;padding:22px;border:2px solid var(--ink);background:#fff}.ap-side dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:8px 0 0;font-size:15px}.ap-side dt{color:var(--ink-2)}.ap-side dd{margin:0;text-align:right}.ap-side .btn-hl{border-color:var(--ink)}
 .ap-wait{margin:0;line-height:1.6;background:var(--pen-soft);padding:12px 14px}
 
+.ap-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.ap-files a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:8px 16px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;text-decoration:none}.ap-files a:hover{background:var(--hl)}.ap-files span{font-weight:500;font-size:14.5px;color:var(--pen)}
+#files{scroll-margin-top:90px}
+
 /* 배우기 목록 */
 .mk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 34px;border-top:2px solid var(--ink)}
 .mk-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1.5px solid var(--rule);color:var(--ink);text-decoration:none}.mk-item:hover h3{text-decoration:underline;text-underline-offset:4px}

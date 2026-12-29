@@ -56,6 +56,8 @@ for (const w of W) {
   const shots = w.shots ? `<div class="ap-shots c-${w.color}${w.shots[0][2] ? ' phone' : ''}" tabindex="0" role="group" aria-label="${E(w.title)} 화면">${w.shots.map((s, i) => `<figure>${img(r, 'assets/works/' + s[0], s[1], !i)}</figure>`).join('')}</div>`
     : `<div class="ap-shots icons c-${w.color}">${w.icons ? w.icons.map(i => `<img src="${r}assets/works/icon-${i}.webp" width="256" height="256" alt="${E(W.find(x => x.id === i).title)}">`).join('') : doodle(w.icon)}</div>`;
   const reads = w.reads.map(s => { const p = window.POSTS.find(x => x.slug === s); if (!p) throw Error('글 없음: ' + s); return `<li><a href="${r}blog/${s}/"><span>${E(p.cat)}</span><b>${E(p.title)}</b></a></li>`; }).join('');
+  const files = (w.files || []).filter(f => fs.existsSync(at('files', w.id, f[0])));
+  const down = files.length ? `<section class="ap-sec" id="files"><h2>도안 내려받기</h2><p>PDF예요. 인쇄할 때 배율은 100%, "용지에 맞춤"은 꺼 주세요.</p><div class="ap-files">${files.map(f => `<a href="${r}files/${w.id}/${f[0]}" download>${E(f[1])}<span>PDF 받기</span></a>`).join('')}</div></section>` : '';
   const near = W.filter(x => x.id !== w.id && x.cat === w.cat).slice(0, 3);
   write(`works/${w.id}/index.html`, page({
     r, title: w.title, desc: w.desc + (/[.?!요]$/.test(w.desc) ? ' ' : '. ') + w.intro[0], url: `works/${w.id}/`, ogimg: ogOf(w),
@@ -65,6 +67,7 @@ for (const w of W) {
   <div class="ap-det">
     <div>
       ${shots}
+      ${down}
       <section class="ap-sec" id="intro"><h2>서비스 소개</h2>${w.intro.map(p => `<p>${E(p)}</p>`).join('')}</section>
       <section class="ap-sec" id="how"><h2>이렇게 써요</h2><dl class="ap-how">${w.how.map(h => `<div><dt>${E(h[0])}</dt><dd>${E(h[1])}</dd></div>`).join('')}</dl></section>
       <section class="ap-sec" id="story"><h2>이렇게 만들었어요</h2>${w.story.map(p => `<p>${E(p)}</p>`).join('')}</section>
@@ -73,7 +76,7 @@ for (const w of W) {
       ${near.length ? `<section class="ap-sec"><h2>비슷한 작품</h2><div class="ap-near">${near.map(x => `<a href="../${x.id}/">${icon(x, r)}<b>${E(x.title)}</b></a>`).join('')}</div></section>` : ''}
     </div>
     <aside class="ap-side">
-      ${tryBtn(w, r, 'btn-ink') || `<p class="ap-wait">${w.soon}이에요. 만드는 방법은 먼저 볼 수 있어요.</p>`}
+      ${(files.length ? '<a class="btn btn-ink" href="#files">도안 내려받기</a>' : tryBtn(w, r, 'btn-ink')) || `<p class="ap-wait">${w.soon}이에요. 만드는 방법은 먼저 볼 수 있어요.</p>`}
       <a class="btn btn-hl" href="make/">따라 만들어보기</a>
       <dl><dt>만든 사람</dt><dd>${E(w.by)}</dd><dt>누가 쓰나</dt><dd>${E(w.who)}</dd><dt>기기</dt><dd>${E(w.device)}</dd>${w.cost ? `<dt>비용</dt><dd>${E(w.cost)}</dd>` : ''}</dl>
     </aside>
@@ -110,7 +113,7 @@ for (const w of W) {
 /* 작품 목록 */
 const count = (k, v) => W.filter(w => !v || w[k] === v).length, uniq = k => [...new Set(W.map(w => w[k]))];
 between('works.html', '필터', [['cat', '어떤 작품'], ['who', '누가 쓰나']].map(([k, t]) => `<div role="group" aria-label="${t}"><h2>${t}</h2><div class="ap-opt">${['', ...uniq(k)].map(v => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${!v}">${v || '전체'}<span>${count(k, v)}</span></button>`).join('')}</div></div>`).join('\n'));
-between('works.html', '작품', W.map(w => `<article class="ap-card" data-cat="${w.cat}" data-who="${w.who}">${icon(w, '')}<div class="tt"><h3><a href="works/${w.id}/">${E(w.title)}</a></h3><p>${E(w.by)}</p></div><p class="one">${E(w.desc)}</p><div class="ap-tags"><span>${w.cat}</span><span>${w.who}</span></div><div class="foot"><a href="works/${w.id}/make/">따라 만들어보기</a>${w.url ? `<a class="go" href="${w.url}"${out(w.url) ? ' target="_blank" rel="noopener"' : ''} aria-label="${E(w.title)} 써 보기">써 보기</a>` : `<span>${w.soon}</span>`}</div></article>`).join('\n'));
+between('works.html', '작품', W.map(w => `<article class="ap-card" data-cat="${w.cat}" data-who="${w.who}">${icon(w, '')}<div class="tt"><h3><a href="works/${w.id}/">${E(w.title)}</a></h3><p>${E(w.by)}</p></div><p class="one">${E(w.desc)}</p><div class="ap-tags"><span>${w.cat}</span><span>${w.who}</span></div><div class="foot"><a href="works/${w.id}/make/">따라 만들어보기</a>${w.url ? `<a class="go" href="${w.url}"${out(w.url) ? ' target="_blank" rel="noopener"' : ''} aria-label="${E(w.title)} ${w.files ? '도안 받기' : '써 보기'}">${w.files ? '도안 받기' : '써 보기'}</a>` : `<span>${w.soon}</span>`}</div></article>`).join('\n'));
 /* 배우기의 따라 만들어보기: 처음 할 것을 맨 앞에 */
 const M = [...W].sort((a, b) => (b.make.first || 0) - (a.make.first || 0));
 between('learn.html', '따라 만들어보기', M.map(w => `<a class="mk-item" href="works/${w.id}/make/">${icon(w, '')}<div><h3>${E(w.make.title)}</h3><p>${w.make.first ? '처음이라면 여기부터' : `${E(w.title)}에서 출발해요`}</p></div><span>${w.make.steps.length}단계</span></a>`).join('\n'));

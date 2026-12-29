@@ -10,7 +10,7 @@
     $('next').textContent = cur ? '다음' : '시작하기';
     $('fill').style.width = cur / (S.length - 1) * 100 + '%';
     $('where').textContent = S[cur].getAttribute('aria-label');
-    if (move) { history.replaceState(null, '', cur ? '#' + cur : location.pathname + location.search); var y = deck.getBoundingClientRect().top; if (y < 60) window.scrollBy({ top: y - 84, behavior: 'instant' }); }
+    if (move) { try { history.replaceState(null, '', cur ? '#' + cur : location.pathname + location.search); } catch (e) {} var y = deck.getBoundingClientRect().top; if (y < 60) window.scrollBy({ top: y - 84, behavior: 'instant' }); }
   };
   document.body.classList.add('mk-on'); $('bar').hidden = $('all').hidden = false;
   show(parseInt(location.hash.slice(1), 10) || 0);
