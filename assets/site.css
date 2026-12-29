@@ -611,3 +611,12 @@ footer small{grid-column:1/-1;color:var(--ink-3);font-size:13px}
 .guide-btns{display:flex;flex-wrap:wrap;gap:10px}
 .guide-box .guide-alt{color:#fff;border-color:#fff;background:transparent}
 @media (min-width:981px){.cell.fill{grid-column:span var(--span,1)}}
+
+/* 글 끝: 이어서 읽어 보세요 */
+.article .read-next{margin-top:44px}
+.article .read-next h2{margin:0 0 14px;font:800 clamp(22px,2.6vw,28px)/1.35 var(--display);letter-spacing:-.045em}
+.article .read-next ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.article .read-next a{display:block;padding:16px 4px;border-bottom:1.5px solid var(--ink);color:var(--ink);text-decoration:none}
+.article .read-next a:hover b{text-decoration:underline;text-underline-offset:5px}
+.article .read-next .cat{display:block;font-size:13.5px;color:var(--pen)}
+.article .read-next b{font:800 18px/1.45 var(--display);letter-spacing:-.03em}
