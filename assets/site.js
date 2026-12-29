@@ -29,6 +29,7 @@
     calendar:'<rect x="14" y="20" width="60" height="54" rx="4"/><path d="M14 34h60M30 12v14M58 12v14"/><path d="M34 54l6 6 12-14"/>',
     game:'<rect x="20" y="10" width="48" height="68" rx="8"/><rect x="27" y="18" width="34" height="26" rx="3"/><path d="M30 60h12M36 54v12"/><circle cx="54" cy="58" r="3"/><circle cx="60" cy="64" r="3"/>',
     people:'<circle cx="32" cy="30" r="10"/><circle cx="58" cy="34" r="8"/><path d="M14 72q0-22 18-22t18 22M46 72q2-18 12-18t16 18"/>',
+    star:'<path d="M44 10l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z"/>',
     search:'<circle cx="38" cy="38" r="20"/><path d="M53 53l18 18"/>'
   };
   var doodle = function(k){ return D[k] ? '<svg class="doodle" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + D[k] + '</svg>' : ''; };
@@ -41,7 +42,7 @@
     '<a href="' + rel('blog/') + '" data-nav="blog">이야기</a>' +
     '<a href="' + rel('works.html') + '" data-nav="works">작품</a>' +
     '<a href="' + rel('learn.html') + '" data-nav="learn">배우기</a>' +
-    (guideForm ? '<a class="btn btn-ink guide-link" href="' + rel('learn.html#guide') + '">무료 가이드</a>' : '<a class="btn btn-ink" href="' + rel('learn.html#files') + '">무료 양식</a>') + '</nav></div>';
+    (guideForm ? '<a class="btn btn-ink guide-link" href="' + rel('learn.html#guide') + '">무료 가이드</a>' : '<a class="btn btn-ink" href="' + rel('learn.html#make') + '">따라 만들어보기</a>') + '</nav></div>';
   var foot = document.getElementById('site-foot');
   if (foot) foot.innerHTML = '<div class="wrap"><div class="foot-brand"><b>아빠의 AI 교실</b><span>이륙하는 일상이 만드는 AI 시대 아이 교육 이야기</span></div>' +
     '<nav class="foot-links" aria-label="사이트 정보"><a href="' + rel('about.html') + '">소개</a><a href="' + rel('share.html') + '">함께 나눠요</a><a href="' + rel('contact.html') + '">연락하기</a><a href="' + rel('privacy.html') + '">개인정보처리방침</a><a href="https://instagram.com/dad.ai.class" target="_blank" rel="noopener">인스타그램</a></nav>' +
@@ -68,12 +69,12 @@
 
   // 만든 것 블록 하나
   var block = function(w, big){
-    var url = w.id ? 'work.html#' + w.id : safeUrl(w.url), tag = url ? 'a' : 'div';
+    var url = w.id ? 'works/' + w.id + '/' : safeUrl(w.url), tag = url ? 'a' : 'div';
     var attrs = url ? ' href="' + esc(rel(url)) + '"' + tgt(url) : '';
     var cls = 'cell c-' + esc(w.color || 'paper') + (big && w.size === 'big' ? ' big' : '');
     var imgs = (w.images || []).map(safeUrl).filter(Boolean);
     var visual = imgs.length ? '<div class="shots">' + imgs.slice(0, 2).map(function(s){ return '<img src="' + esc(rel(s)) + '" alt="" loading="lazy">'; }).join('') + '</div>' : doodle(w.icon);
-    var g = w.id ? '<span class="tag on">체험 · 제작 과정</span>' : '<span class="tag off">준비 중</span>';
+    var g = w.soon ? '<span class="tag off">' + esc(w.soon) + '</span>' : '<span class="tag on">' + esc(w.who || '') + '</span>';
     return '<' + tag + ' class="' + cls + '"' + attrs + '>' +
       '<span class="cat">' + esc(w.cat) + '</span>' +
       

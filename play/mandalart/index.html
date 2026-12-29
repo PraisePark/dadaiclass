@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만다라차트 · 아빠의 AI 교실</title>
+<meta name="description" content="가운데에 큰 목표를 쓰고, 그 목표를 이룰 방법 8가지와 할 일 64가지로 펼쳐 A4 한 장으로 인쇄해요. 로그인 없이 바로 써요.">
+<meta name="robots" content="noindex,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.md{max-width:980px;margin:auto}
+.md-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.md-head h1{margin:0;font:800 clamp(30px,4.4vw,46px)/1.15 var(--display);letter-spacing:-.05em}
+.md-head p{margin:6px 0 0;color:var(--ink-2)}
+.md-btns{display:flex;flex-wrap:wrap;gap:8px}.md-btns .btn{height:46px;padding:0 18px}
+.md-nav{display:none;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:12px}
+.md-nav button{min-height:46px;border:2px solid var(--ink);background:#fff;font:700 13px/1.25 var(--body);color:var(--ink);padding:4px;cursor:pointer;overflow:hidden}
+.md-nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+.md-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;aspect-ratio:1}
+.md-b{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,minmax(0,1fr));border:2px solid var(--ink);background:var(--ink);gap:1px}
+.md-b textarea{width:100%;height:100%;border:0;border-radius:0;resize:none;background:#fff;text-align:center;font:500 13px/1.3 var(--body);color:var(--ink);padding:18% 4px 4px;display:block;word-break:keep-all}
+.md-b textarea:focus{outline:3px solid var(--pen);outline-offset:-3px;position:relative;z-index:1}
+.md-b textarea::placeholder{color:#8a8f9a}
+.md-b .s{font-weight:700;background:var(--c)}
+.md-b .g{background:var(--hl);font:800 16px/1.25 var(--display)}
+.md-save{margin:14px 0 0;font-size:14.5px;color:var(--ink-2)}
+@media (max-width:760px){
+  .md-nav{display:grid}.md-grid{display:block;aspect-ratio:auto}.md-b{display:none;aspect-ratio:1}.md-b.on{display:grid}
+  .md-b textarea{font-size:16px;padding-top:22%}.md-b .g{font-size:18px}
+}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  body{background:#fff!important;padding:0!important}
+  .top,.dock,footer,.md-btns,.md-nav,.md-save,.md-head p,.skip,.crumb{display:none!important}
+  .page{padding:0!important}.wrap{padding:0!important;max-width:none}.md{max-width:none}
+  .md-grid{display:grid!important;gap:2mm;aspect-ratio:1;width:100%}.md-b{display:grid!important;aspect-ratio:auto}
+  .md-b textarea{font-size:8pt;padding:16% 1mm 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.md-b .g{font-size:11pt}
+  .md-b textarea{border:.2mm solid #22252D}.md-b{gap:0;background:none}
+  .md-b textarea::placeholder{color:transparent}
+}
+</style>
+</head>
+<body data-root="../../" data-page="works">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top" id="site-top"></header>
+<main id="main" class="page"><div class="wrap"><div class="md">
+  <nav class="crumb"><a href="../../works/mandalart/">만다라차트 소개</a></nav>
+  <div class="md-head"><div><h1>만다라차트</h1><p>한가운데에 큰 목표를 쓰고, 둘레 여덟 칸에 방법을 적어요. 방법마다 할 일 여덟 개가 펼쳐져요.</p></div>
+    <div class="md-btns"><button class="btn btn-ink" id="print">인쇄하기</button><button class="btn btn-line" id="demo">예시 넣기</button><button class="btn btn-line" id="clear">모두 지우기</button></div></div>
+  <div class="md-nav" id="nav" role="group" aria-label="보고 싶은 칸 고르기"></div>
+  <div class="md-grid" id="grid"></div>
+  <p class="md-save" id="save" role="status">쓴 내용은 이 기기에만 저장돼요. 인터넷으로 보내지 않아요.</p>
+</div></div></main>
+<footer id="site-foot"></footer>
+<nav class="dock" id="site-dock" aria-label="바로가기"></nav>
+<script src="../../works.js"></script>
+<script src="../../assets/site.js"></script>
+<script>
+(function(){
+  // d[b][c]: b=묶음 0~8, c=칸 0~8. 가운데 묶음(4)의 둘레 칸과 바깥 묶음의 가운데 칸은 같은 값이에요.
+  var KEY = 'dad-mandalart-v1', C = ['--mint', '--sky', '--butter', '--peach', '', '--sky', '--butter', '--peach', '--mint'];
+  var blank = function(){ var a = []; for (var i = 0; i < 9; i++) a.push(['', '', '', '', '', '', '', '', '']); return a; };
+  var d = blank(); try { var s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s) && s.length === 9 && s.every(function(r){ return Array.isArray(r) && r.length === 9; })) d = s; } catch (e) {}
+  var grid = document.getElementById('grid'), nav = document.getElementById('nav'), cur = 4, undo = null;
+  var twin = function(b, c){ return b === 4 && c !== 4 ? [c, 4] : b !== 4 && c === 4 ? [4, b] : null; };
+  for (var b = 0; b < 9; b++) {
+    var box = document.createElement('div'); box.className = 'md-b'; box.style.setProperty('--c', C[b] ? 'var(' + C[b] + ')' : '#fff');
+    for (var c = 0; c < 9; c++) {
+      var t = document.createElement('textarea'); t.dataset.b = b; t.dataset.c = c; t.maxLength = 40; t.rows = 1; t.spellcheck = false;
+      var goal = b === 4 && c === 4, sub = !!twin(b, c); t.className = goal ? 'g' : sub ? 's' : '';
+      if (b === 4 && c !== 4) t.style.setProperty('--c', 'var(' + C[c] + ')');
+      t.placeholder = goal ? '큰 목표' : b === 4 ? '방법 ' + (c < 4 ? c + 1 : c) : '';
+      t.setAttribute('aria-label', goal ? '큰 목표' : b === 4 ? '방법 ' + (c < 4 ? c + 1 : c) : '방법 ' + (b < 4 ? b + 1 : b) + (c === 4 ? '' : '의 할 일 ' + (c < 4 ? c + 1 : c)));
+      box.appendChild(t);
+    }
+    grid.appendChild(box);
+    var n = document.createElement('button'); n.type = 'button'; n.dataset.b = b; nav.appendChild(n);
+  }
+  var cell = function(b, c){ return grid.children[b].children[c]; };
+  var names = function(){ [].forEach.call(nav.children, function(n, i){ n.textContent = i === 4 ? '한가운데' : d[4][i] || '방법 ' + (i < 4 ? i + 1 : i); n.setAttribute('aria-pressed', i === cur); grid.children[i].classList.toggle('on', i === cur); }); };
+  var fill = function(){ for (var b = 0; b < 9; b++) for (var c = 0; c < 9; c++) cell(b, c).value = d[b][c]; names(); };
+  var say = function(m){ document.getElementById('save').textContent = m; };
+  var save = function(){ try { localStorage.setItem(KEY, JSON.stringify(d)); say('이 기기에 저장했어요. 인터넷으로 보내지 않아요.'); } catch (e) { say('이 브라우저에서는 저장이 안 돼요. 다 쓰고 바로 인쇄해 주세요.'); } };
+  grid.addEventListener('input', function(e){ var t = e.target, b = +t.dataset.b, c = +t.dataset.c, w = twin(b, c); t.value = t.value.replace(/\n/g, ' '); d[b][c] = t.value; if (w) { d[w[0]][w[1]] = t.value; cell(w[0], w[1]).value = t.value; } undo = null; clr.textContent = '모두 지우기'; names(); save(); });
+  nav.addEventListener('click', function(e){ var n = e.target.closest('button'); if (n) { cur = +n.dataset.b; names(); } });
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+  var clr = document.getElementById('clear');
+  clr.addEventListener('click', function(){ if (undo) { d = undo; undo = null; clr.textContent = '모두 지우기'; } else { undo = d; d = blank(); clr.textContent = '지운 것 되돌리기'; } fill(); save(); });
+  document.getElementById('demo').addEventListener('click', function(){
+    undo = d; clr.textContent = '예시 넣기 전으로'; d = blank(); d[4][4] = '새해에 책 100권 읽기';
+    var m = { 0: ['시간 정하기', '자기 전 20분', '아침 10분', '주말 오전', '차 안에서'], 1: ['책 고르기', '도서관 가기', '좋아하는 작가', '친구 추천', '시리즈 읽기'], 2: ['기록하기', '제목 쓰기', '한 줄 느낌', '별점 주기'], 3: ['같이 읽기', '아빠랑 읽기', '동생 읽어 주기'], 5: ['장소 만들기', '책 바구니', '내 자리 정하기'], 6: ['상 정하기', '25권마다 상', '가족 외식'], 7: ['쉬는 날', '아픈 날 쉬기', '만화책도 인정'], 8: ['돌아보기', '한 달에 한 번', '재밌던 책 3권'] };
+    Object.keys(m).forEach(function(b){ d[4][b] = d[b][4] = m[b][0]; m[b].slice(1).forEach(function(v, i){ d[b][[0, 1, 2, 3, 5, 6, 7, 8][i]] = v; }); }); fill(); save();
+  });
+  fill();
+})();
+</script>
+</body>
+</html>
