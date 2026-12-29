@@ -63,8 +63,8 @@ window.WORKS = [
     desc: "새해 목표 하나를 할 일 64개로 펼쳐 한 장으로 인쇄", url: "play/mandalart/", color: "sky",
     icon: "grid", share: true },
   { id: "trainer-tag", title: "내 캐릭터 트레이너 태그", cat: "검사·카드", who: "온 가족",
-    desc: "앞면은 아이 캐릭터, 뒷면은 내 QR. 태그스타용 스티커", url: "", color: "peach",
-    icon: "tag", soon: "도안 준비 중" }, // 도안 PDF를 files/trainer-tag/ 에 넣으면 url 을 "works/trainer-tag/#files" 로, soon 은 지워요
+    desc: "앞면은 아이 캐릭터, 뒷면은 내 QR. 태그스타용 스티커", url: "works/trainer-tag/#files", color: "peach",
+    images: ["assets/works/icon-trainer-tag.webp"], share: true },
   { id: "baseball-king", title: "야구 타격왕", cat: "게임", who: "아이 혼자",
     desc: "공이 날아오면 화면을 눌러 치는 8비트 야구 게임", url: "https://praisepark.github.io/dabit-daon-games/games/baseball-king/index.html", color: "butter",
     images: ["assets/works/icon-baseball-king.webp"] },

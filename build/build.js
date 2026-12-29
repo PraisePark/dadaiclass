@@ -57,7 +57,7 @@ for (const w of W) {
     : `<div class="ap-shots icons c-${w.color}">${w.icons ? w.icons.map(i => `<img src="${r}assets/works/icon-${i}.webp" width="256" height="256" alt="${E(W.find(x => x.id === i).title)}">`).join('') : doodle(w.icon)}</div>`;
   const reads = w.reads.map(s => { const p = window.POSTS.find(x => x.slug === s); if (!p) throw Error('글 없음: ' + s); return `<li><a href="${r}blog/${s}/"><span>${E(p.cat)}</span><b>${E(p.title)}</b></a></li>`; }).join('');
   const files = (w.files || []).filter(f => fs.existsSync(at('files', w.id, f[0])));
-  const down = files.length ? `<section class="ap-sec" id="files"><h2>도안 내려받기</h2><p>PDF예요. 인쇄할 때 배율은 100%, "용지에 맞춤"은 꺼 주세요.</p><div class="ap-files">${files.map(f => `<a href="${r}files/${w.id}/${f[0]}" download>${E(f[1])}<span>PDF 받기</span></a>`).join('')}</div></section>` : '';
+  const down = files.length ? `<section class="ap-sec" id="files"><h2>도안 내려받기</h2><p>PDF예요. 인쇄할 때 배율은 100%, "용지에 맞춤"은 꺼 주세요.</p><div class="ap-files">${files.map(f => `<a href="${r}files/${w.id}/${f[0]}" download="${E('태그스타_' + f[1])}.pdf">${E(f[1])}<span>PDF 받기</span></a>`).join('')}</div></section>` : '';
   const near = W.filter(x => x.id !== w.id && x.cat === w.cat).slice(0, 3);
   write(`works/${w.id}/index.html`, page({
     r, title: w.title, desc: w.desc + (/[.?!요]$/.test(w.desc) ? ' ' : '. ') + w.intro[0], url: `works/${w.id}/`, ogimg: ogOf(w),
@@ -99,7 +99,7 @@ for (const w of W) {
     body: `<div class="wrap">
   <nav class="crumb"><a href="../">${E(w.title)}</a> / 따라 만들어보기</nav>
   <div class="mk-deck" id="deck">
-    <section class="mk-slide mk-cover" aria-label="표지"><div class="mk-l"><span class="mk-kind">따라 만들어보기</span><h1>${E(m.title)}</h1><p>${E(m.lead)}</p></div><div class="mk-r"><figure class="c-${w.color}${w.shots && w.shots[0][2] ? ' phone' : ''}">${cover}<figcaption>우리 집에서 만든 '${E(w.title)}'${w.shots ? '' : '의 그림'}이에요.</figcaption></figure></div></section>
+    <section class="mk-slide mk-cover" aria-label="표지"><div class="mk-l"><span class="mk-kind">따라 만들어보기</span><h1>${E(m.title)}</h1><p>${E(m.lead)}</p></div><div class="mk-r"><figure class="c-${w.color}${w.shots && w.shots[0][2] ? ' phone' : ''}">${cover}<figcaption>우리 집 작품, ${E(w.title)}</figcaption></figure></div></section>
     <section class="mk-slide" aria-label="준비물"><div class="mk-l"><h2>준비물</h2><ul class="mk-need">${m.need.map(n => `<li>${E(n)}</li>`).join('')}</ul></div><div class="mk-r"><div class="mk-flow"><b>오늘 할 순서</b><ol>${m.steps.map(s => `<li>${E(s.t)}</li>`).join('')}</ol></div></div></section>
     ${m.steps.map(step).join('\n    ')}
     <section class="mk-slide mk-end" aria-label="마무리"><div class="mk-l"><h2>다 만들었다면</h2><div class="mk-ask"><b>아이에게 물어보세요</b><ul>${m.ask.map(a => `<li>${E(a)}</li>`).join('')}</ul></div></div><div class="mk-r"><div class="mk-flow"><b>더 해 보고 싶다면</b><ul>${m.more.map(a => `<li>${E(a)}</li>`).join('')}</ul></div><div class="mk-go"><a class="btn btn-ink" href="../">${E(w.title)} 보기</a><a class="btn btn-line" href="${R}learn.html#make">다른 것 만들어보기</a></div></div></section>
