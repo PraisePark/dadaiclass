@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이야기 · 아빠의 AI 교실</title>
-<meta name="description" content="AI 시대 아이 교육에 대한 생각, 아이와 함께 만든 과정, 가족 도구 사용법을 직접 겪은 그대로 써요.">
-<meta property="og:title" content="글 · 아빠의 AI 교실">
-<meta property="og:description" content="AI 시대 아이 교육에 대한 생각, 아이와 함께 만든 과정, 가족 도구 사용법을 직접 겪은 그대로 써요.">
+<meta name="description" content="아이를 키우며 고민한 자녀 교육 이야기와, 아이와 함께 만들며 배운 AI 교육 이야기를 직접 겪은 그대로 써요.">
+<meta property="og:title" content="이야기 · 아빠의 AI 교실">
+<meta property="og:description" content="아이를 키우며 고민한 자녀 교육 이야기와, 아이와 함께 만들며 배운 AI 교육 이야기를 직접 겪은 그대로 써요.">
 <meta property="og:image" content="https://dadaiclass.com/assets/hero.webp">
 <link rel="canonical" href="https://dadaiclass.com/blog/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
     <span class="badge" aria-hidden="true" style="background:var(--butter)"></span>
     <div>
       <h1 id="pg-title">이야기<sup id="total"></sup></h1>
-      <p>아빠가 쓰는 칼럼이에요. AI 시대 아이 교육에 대한 생각, 아이와 함께 만든 과정을 직접 겪은 그대로 써요.</p>
+      <p>아빠가 쓰는 칼럼이에요. 아이를 키우며 고민한 자녀 교육 이야기와, 아이와 함께 만들며 배운 AI 교육 이야기를 직접 겪은 그대로 써요.</p>
     </div>
     <div class="side">
       <label for="q">어떤 이야기를 찾으세요?</label>
@@ -50,7 +50,7 @@
     var el = document.getElementById('list');
     el.className = list.length ? 'columns' : 'none';
     el.innerHTML = list.length ? list.map(function(x, n){
-      var href = D.esc(x.slug) + '/';
+      var href = x.url ? D.esc(D.rel(D.safeUrl(x.url))) : D.esc(x.slug) + '/';
       return '<article class="col-row"><a href="' + href + '"><time datetime="' + D.esc(x.date) + '">' + D.esc(x.date.replace(/-/g, '. ')) + '</time>' +
         '<div><span class="cat">' + D.esc(x.cat) + '</span><h2>' + D.esc(x.title) + '</h2><p>' + D.esc(x.desc) + '</p></div>' +
         '<span class="read">읽기</span></a></article>';
