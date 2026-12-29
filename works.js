@@ -91,11 +91,11 @@ window.WORKS = [
       result: "실제 육아 상황 15문항에 답하면 27가지 부모 유형 중 하나를 알려 주고, 배우자와의 양육 궁합도 볼 수 있어요."
     },
     reads: [
-      { title: "나와 똑같은 사람과 결혼했다면", desc: "378쌍을 계산해 찾은 닮은 부부의 육아 사각지대. 우리 부부 이야기도 담았어요.", url: "play/parent-types/column/same-type-couple/" },
-      { title: "바닥에 드러누운 아이 앞에서", desc: "떼쓰기 문항이 재는 건 아이가 아니라 부모예요. 아파트 복도에서 있었던 일.", url: "play/parent-types/column/tantrum-behind/" },
-      { title: "아이가 겪고 있는 걸, 부모는 얼마나 알고 있을까", desc: "지금 답해 보는 7가지 질문.", url: "play/parent-types/column/awareness-check/" },
-      { title: "헬리콥터를 넘어, 이제는 군대와 직장까지", desc: "관여의 적정선은 어디인지 세 가지 기준으로 정리했어요.", url: "play/parent-types/column/involvement-line/" },
-      { title: "나는 잘하고 있는 부모인가", desc: "확신과 유연함 사이에서 기준을 세우는 법.", url: "play/parent-types/column/parenting-confidence/" }
+      { title: "나와 똑같은 사람과 결혼했다면", desc: "378쌍을 계산해 찾은 닮은 부부의 육아 사각지대. 우리 부부 이야기도 담았어요.", url: "blog/same-type-couple/" },
+      { title: "바닥에 드러누운 아이 앞에서", desc: "떼쓰기 문항이 재는 건 아이가 아니라 부모예요. 아파트 복도에서 있었던 일.", url: "blog/tantrum-behind/" },
+      { title: "아이가 겪고 있는 걸, 부모는 얼마나 알고 있을까", desc: "지금 답해 보는 7가지 질문.", url: "blog/awareness-check/" },
+      { title: "헬리콥터를 넘어, 이제는 군대와 직장까지", desc: "관여의 적정선은 어디인지 세 가지 기준으로 정리했어요.", url: "blog/involvement-line/" },
+      { title: "나는 잘하고 있는 부모인가", desc: "확신과 유연함 사이에서 기준을 세우는 법.", url: "blog/parenting-confidence/" }
     ],
     learn: []
   },
