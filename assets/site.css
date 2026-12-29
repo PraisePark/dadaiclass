@@ -627,7 +627,7 @@ footer small{grid-column:1/-1;color:var(--ink-3);font-size:13px}
 .article .body figure.narrow{max-width:460px;margin-left:auto;margin-right:auto}
 .article .body figcaption{margin-top:10px;font-size:15px;line-height:1.7;color:var(--ink-2)}
 .article .body blockquote{margin:1.6em 0;padding:4px 0 4px 18px;border-left:5px solid var(--hl);font:700 19px/1.7 var(--display);letter-spacing:-.03em}
-.article .body ul{margin:0 0 1.5em;padding-left:1.3em;font-size:17px;line-height:1.9}
+.article .body ul,.article .body ol{margin:0 0 1.5em;padding-left:1.3em;font-size:17px;line-height:1.9}
 .article .body li{margin:.25em 0}
 .article .body .tbl{margin:1.4em 0 1.8em;overflow-x:auto}
 .article .body table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.65}
