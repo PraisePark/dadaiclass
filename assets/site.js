@@ -45,7 +45,7 @@
     '<a href="' + rel('learn.html') + '" data-nav="learn">배우기</a>' +
     (guideForm ? '<a class="btn btn-ink guide-link" href="' + rel('learn.html#guide') + '">무료 가이드</a>' : '<a class="btn btn-ink" href="' + rel('learn.html#make') + '">따라 만들어보기</a>') + '</nav></div>';
   var foot = document.getElementById('site-foot');
-  if (foot) foot.innerHTML = '<div class="wrap"><div class="foot-brand"><b>아빠의 AI 교실</b><span>이륙하는 일상이 만드는 AI 시대 아이 교육 이야기</span></div>' +
+  if (foot) foot.innerHTML = '<div class="wrap"><div class="foot-brand"><b>네 아이 아빠의 AI 교실</b><span>이륙하는 일상이 만드는 AI 시대 아이 교육 이야기</span></div>' +
     '<nav class="foot-links" aria-label="사이트 정보"><a href="' + rel('about.html') + '">소개</a><a href="' + rel('share.html') + '">함께 나눠요</a><a href="' + rel('contact.html') + '">연락하기</a><a href="' + rel('privacy.html') + '">개인정보처리방침</a><a href="https://instagram.com/dad.ai.class" target="_blank" rel="noopener">인스타그램</a></nav>' +
     '<small>© 2026 아빠의 AI 교실. 아이 실명과 얼굴은 올리지 않아요.</small></div>';
   var dock = document.getElementById('site-dock');
