@@ -18,9 +18,9 @@ const page = ({ r, title, desc, url, body, ogimg, cls, scripts, ld }) => `<!doct
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${E(title)} · 아빠의 AI 교실</title>
+<title>${E(title)} · 네 아이 아빠의 AI 교실</title>
 <meta name="description" content="${E(desc)}">
-<meta property="og:title" content="${E(title)} · 아빠의 AI 교실">
+<meta property="og:title" content="${E(title)} · 네 아이 아빠의 AI 교실">
 <meta property="og:description" content="${E(desc)}">
 <meta property="og:image" content="${SITE}${ogimg}">
 <meta property="og:url" content="${SITE}${url}">
