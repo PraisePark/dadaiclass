@@ -7,7 +7,7 @@
 */
 (function () {
   'use strict';
-  var app = document.getElementById('app'), PREFIX = 'dadai-quizshow-', MAX = 12, KEY = 'quizshow-mine-v1', BASE = 100, FAST = 50;
+  var app = document.getElementById('app'), PREFIX = 'dadai-quizshow-', MAX = 12, KEY = 'quizshow-mine-v1', BASE = 100, FIRST = [30, 20, 10];
   var KIND = { ox: 'O일까 X일까', choice: '보기에서 고르기', text: '글자로 답하기', letters: '한 글자씩 힘 합치기', buzz: '먼저 누르기' };
   var COLORS = ['mint', 'peach', 'butter', 'sky'], NUM = ['1', '2', '3', '4'];
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -62,11 +62,69 @@
       '<h1>다함께 퀴즈왕</h1><p class="lead">TV나 컴퓨터에 문제를 띄우고, 가족은 휴대폰으로 답해요. 문제를 고르면 시작해요.</p>' +
       '<form class="join" data-f="goJoin"><b>휴대폰으로 답하러 왔나요? TV에 보이는 방 번호를 넣어 주세요.</b><input type="text" id="code" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="TV에 보이는 방 번호 네 자리" autocomplete="off"><button class="btn ink">참여하기</button></form>' +
       '<h2>문제 고르기</h2><div class="packs">' + window.PACKS.map(function (p) { return '<button class="pack ' + p.color + '" data-a="setup" data-id="' + p.id + '"><b>' + esc(p.name) + '</b><span>' + esc(p.desc) + '<br>' + p.qs.length + '문제</span></button>'; }).join('') + '</div>' +
+      '<h2>AI로 문제 만들기</h2><form class="ask" data-f="goGen"><label for="req">무슨 문제를 몇 개 만들까요?</label><div><input type="text" id="req" maxlength="120" autocomplete="off" placeholder="예: 브롤스타즈로 10문제 생성해줘" value="' + esc(gen.req) + '"><button class="btn main">만들기</button></div><p>' + EX.map(function (x) { return '<button type="button" data-a="ex">' + x + '</button>'; }).join('') + '</p></form>' +
       '<h2>우리 집 문제</h2><div class="mine">' + mine.map(function (p) {
         var n = p.qs.filter(okQ).length;
         return '<div class="row"><b>' + esc(p.name || '이름 없는 묶음') + ' <small>' + n + '문제</small></b><div><button class="quiet" data-a="edit" data-id="' + p.id + '">고치기</button><button class="btn main" data-a="setup" data-id="' + p.id + '"' + (n ? '' : ' disabled') + '>시작</button></div></div>';
       }).join('') + '<button class="pack new" data-a="newPack"><b>새 문제 만들기</b><span>"아빠가 제일 좋아하는 음식은?"처럼 우리 가족만 아는 문제가 제일 재밌어요.</span></button></div>' +
       '<p class="note">만든 문제는 이 기기에만 저장돼요. 문제를 띄울 컴퓨터에서 만들어 주세요.</p></div>');
+  }
+
+  /* ---------- AI로 문제 만들기 ----------
+     이 사이트에는 서버가 없어서 AI를 직접 부르지 않아요. 부탁하는 말을 만들어 복사해 주고,
+     쓰던 AI가 준 답을 붙여 넣으면 '우리 집 문제'로 바꿔요. */
+  var gen = { req: store.get(sessionStorage, 'quizshow-req') || '' }, EX = ['브롤스타즈로 10문제 생성해줘', '포켓몬스터로 20문제 생성해줘', '공룡으로 10문제, 유치원생도 풀 수 있게'];
+  var AIS = [['ChatGPT', 'https://chatgpt.com/'], ['Claude', 'https://claude.ai/new'], ['Gemini', 'https://gemini.google.com/app']];
+  var count = function (r) { var m = /(\d+)\s*(?:문제|개|문항)/.exec(r); return m ? Math.max(1, Math.min(30, +m[1])) : 10; };
+  var topic = function (r) { return r.replace(/\d+\s*(?:문제|개|문항).*$/, '').trim().replace(/(으로|로)$/, '').trim().slice(0, 18); };
+  var askText = function (r) {
+    return ['가족 퀴즈쇼에서 쓸 문제를 만들어 줘.', '', '부탁: ' + r, '문제 수: ' + count(r) + '개', '',
+      '지킬 것', '- 확실한 사실만 문제로 내 줘. 인터넷 검색을 할 수 있으면 정답을 확인해 줘.', '- 업데이트로 자주 바뀌는 숫자나 순위는 묻지 마.', '- 정답은 하나뿐이어야 해. 문제에 정답이 드러나면 안 돼.',
+      '- 보기 고르기(choice)를 가장 많이, OX(ox)와 글자로 답하기(text)를 조금 섞어 줘.', '- 문제는 60자, 보기는 20자, 설명은 60자를 넘기지 마.', '',
+      '아래 모양 그대로 한 줄에 하나씩, 코드 블록 하나에 담아 줘. 다른 말은 쓰지 마.',
+      '{"name":"묶음 이름"}', '{"t":"choice","q":"문제","o":["보기","보기","보기","보기"],"a":"정답 보기와 똑같은 글자","w":"짧은 설명"}', '{"t":"ox","q":"맞는지 틀리는지 묻는 문장","a":"O","w":"짧은 설명"}', '{"t":"text","q":"문제","a":"정답, 다르게 쓴 정답","w":"짧은 설명"}'].join('\n');
+  };
+  function genView() {
+    draw('', '<div class="home gen"><nav><button class="quiet" data-a="home">처음으로</button></nav><h1 style="font-size:clamp(34px,5vw,56px)">AI로 문제 만들기</h1><p class="lead">“' + esc(gen.req) + '”</p>' +
+      '<h2>1. AI에게 부탁해요</h2><p>평소에 쓰는 AI를 누르면 부탁하는 말이 복사되고 새 창이 열려요. 대화 칸에 붙여 넣고 보내 주세요.</p><div class="act" style="margin-top:14px">' + AIS.map(function (x) { return '<a class="btn" target="_blank" rel="noopener" data-a="copyAsk" href="' + x[1] + '">' + x[0] + '</a>'; }).join('') + '<button class="btn" data-a="copyAsk">복사만 하기</button></div>' +
+      '<details><summary>복사되는 말 보기</summary><pre>' + esc(askText(gen.req)) + '</pre></details>' +
+      '<h2>2. AI의 답을 붙여 넣어요</h2><form data-f="take"><textarea id="got" rows="7" aria-label="AI의 답" placeholder="AI가 준 답을 모두 복사해서 여기에 붙여 넣어요"></textarea><p class="warn" id="gerr" role="alert" hidden></p><div class="act" style="margin-top:14px"><button class="btn main">문제로 바꾸기</button></div></form>' +
+      '<p class="note">AI도 틀릴 수 있어요. 다음 화면에서 정답을 한 번 훑어보고 시작해 주세요.</p></div>');
+  }
+  // 글 속에서 { } 덩어리를 찾아요. 앞뒤에 다른 말이 섞이거나 답이 중간에 끊겨도 읽을 수 있는 문제는 살려요
+  function objects(s) {
+    var out = [], i = 0;
+    while ((i = s.indexOf('{', i)) >= 0) {
+      var d = 0, str = false, j = i, c, end = -1;
+      for (; j < s.length; j++) { c = s[j]; if (str) { if (c === '\\') j++; else if (c === '"') str = false; } else if (c === '"') str = true; else if (c === '{') d++; else if (c === '}' && !--d) { end = j; break; } }
+      var o = null; if (end > 0) try { o = JSON.parse(s.slice(i, end + 1).replace(/,\s*([\]}])/g, '$1')); } catch (e) {}
+      if (o) { out.push(o); i = end + 1; } else i++;
+    }
+    return out;
+  }
+  function readAI(text) {
+    var name = '', qs = [], add = function (o) {
+      if (!o || typeof o !== 'object') return;
+      if (o.q == null) { if (typeof o.name === 'string') name = name || o.name; Object.keys(o).forEach(function (k) { if (Array.isArray(o[k])) o[k].forEach(add); }); return; }
+      var s = function (v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n); }, q = blank(['choice', 'ox', 'text'].indexOf(o.t) >= 0 ? o.t : Array.isArray(o.o) ? 'choice' : 'text');
+      q.q = s(o.q, 90); q.w = s(o.w, 90); if (!q.q) return;
+      if (q.t === 'choice') {
+        q.o = (Array.isArray(o.o) ? o.o : []).slice(0, 4).map(function (x) { return s(x, 24); }); while (q.o.length < 4) q.o.push('');
+        var right = s(o.a, 24), k = q.o.indexOf(right); if (k < 0) q.o.forEach(function (x, n) { if (norm(x) && norm(x) === norm(right)) k = n; });
+        if (k >= 0) { var ans = q.o[k]; for (var i = 3; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = q.o[i]; q.o[i] = q.o[j]; q.o[j] = t; } k = q.o.indexOf(ans); } // 정답 자리가 한쪽에 몰리지 않게
+        q.a = k;
+      } else if (q.t === 'ox') q.a = /^(o|ㅇ|true|맞)/i.test(s(o.a, 9)) ? 'O' : /^(x|false|틀)/i.test(s(o.a, 9)) ? 'X' : '';
+      else q.a = s(o.a, 80);
+      if (!qs.some(function (x) { return norm(x.q) === norm(q.q); })) qs.push(q);
+    };
+    objects(text).forEach(add);
+    return { name: name.trim().slice(0, 24), qs: qs.slice(0, 50) };
+  }
+  function copy(text) {
+    var t = document.createElement('textarea'), ok = false; t.value = text; t.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+    try { ok = document.execCommand('copy'); } catch (e) {} t.remove();
+    if (ok) return Promise.resolve(true);
+    return navigator.clipboard ? navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; }) : Promise.resolve(false);
   }
 
   /* ---------- 준비 화면 ---------- */
@@ -80,7 +138,7 @@
       (setup.mode === 'tv' ? '<h2>누가 하나요?</h2><div class="teams">' + setup.teams.map(function (t, i) { return '<input type="text" maxlength="8" data-team="' + i + '" value="' + esc(t) + '" placeholder="' + (i < 2 ? ['예: 아빠 팀', '예: 엄마 팀'][i] : '비워 둬도 돼요') + '" aria-label="' + (i + 1) + '번째 이름">'; }).join('') + '</div>' : '') +
       '<h2>규칙</h2><div class="opts"><div class="opt"><span>문제 수</span>' + pick('n', [[5, '5문제'], [10, '10문제'], [999, '전부']]) + '</div>' +
       '<div class="opt"><span>시간</span>' + pick('time', [[10, '10초'], [20, '20초'], [40, '40초'], [0, '제한 없음']]) + '</div>' +
-      (setup.mode === 'phone' && setup.time ? '<div class="opt"><span>빠르기 점수</span>' + pick('fast', [[true, '빨리 맞히면 더'], [false, '모두 똑같이']]) + '</div>' : '') +
+      (setup.mode === 'phone' ? '<div class="opt"><span>먼저 맞히면</span>' + pick('fast', [[true, '30점, 20점, 10점 더'], [false, '모두 똑같이']]) + '</div>' : '') +
       '<div class="opt"><span>순서</span>' + pick('mix', [[true, '섞기'], [false, '적힌 순서대로']]) + '</div></div>' +
       '<div class="act"><button class="btn main" data-a="start">' + (setup.mode === 'phone' ? '방 열기' : '퀴즈쇼 시작') + '</button></div></div>');
   }
@@ -125,7 +183,7 @@
       names.forEach(function (n, i) { H.players['t' + i] = { id: 't' + i, name: n, score: 0, on: true }; }); next();
     } else { vals(H.players).forEach(reset); if (!H.peer) openRoom(0); lobby(); sendAll(); }
   }
-  var reset = function (p) { p.score = 0; clearAns(p); }, clearAns = function (p) { p.ans = null; p.at = 0; p.ok = false; p.gain = 0; p.slots = null; };
+  var reset = function (p) { p.score = 0; clearAns(p); }, clearAns = function (p) { p.ans = null; p.at = 0; p.ok = false; p.gain = 0; p.nth = 0; p.slots = null; };
   var here = function () { return vals(H.players).filter(function (p) { return p.on; }); };
   var ranked = function () { var l = vals(H.players).sort(function (a, b) { return b.score - a.score; }); l.forEach(function (p) { p.rank = 1 + l.filter(function (x) { return x.score > p.score; }).length; }); return l; };
 
@@ -190,7 +248,7 @@
     if (q && (H.phase === 'q' || H.phase === 'reveal')) {
       v.type = q.t; v.q = q.q; v.done = p.ans != null; if (q.t === 'choice') v.o = q.o;
       if (q.t === 'letters') { v.slots = p.slots; v.len = chars(q.a).length; }
-      if (H.phase === 'reveal') { v.ok = p.ok; v.gain = p.gain; v.miss = !!H.miss; if (q.t !== 'buzz' && !H.miss) v.a = ansText(q); }
+      if (H.phase === 'reveal') { v.ok = p.ok; v.gain = p.gain; v.nth = p.nth; v.miss = !!H.miss; if (q.t !== 'buzz' && !H.miss) v.a = ansText(q); }
       if (q.t === 'buzz' && p.ans != null) v.place = buzzers().indexOf(p) + 1;
     }
     if (H.phase === 'end') { v.shown = H.step >= H.steps; if (v.shown) { ranked(); v.rank = p.rank; } }
@@ -225,17 +283,25 @@
       } else vals(H.players).forEach(function (p) {
         if (p.ans == null) return;
         var right = q.t === 'text' ? String(q.a).split(',').some(function (a) { return norm(a) && norm(a) === norm(p.ans); }) : p.ans === q.a;
-        if (right) give(p, BASE + (H.fast && H.limit ? Math.round(FAST * Math.max(0, 1 - (p.at - H.t0) / 1000 / H.limit)) : 0));
+        if (right) give(p, BASE);
       });
+      order();
     }
     beep(H.miss ? SND.place : SND.show); stage(true); sendAll();
   }
   var give = function (p, n) { p.ok = true; p.gain = n; p.score += n; };
+  // 맞힌 사람 가운데 답이 먼저 도착한 순서대로 30, 20, 10점을 더 줘요
+  var speedy = function () { var t = H.qs[H.i].t; return H.fast && (t === 'choice' || t === 'ox' || t === 'text'); };
+  function order() {
+    if (!speedy()) return;
+    var l = vals(H.players).filter(function (p) { return p.ok && p.ans != null; });
+    l.forEach(function (p) { p.nth = 1 + l.filter(function (x) { return x.at < p.at; }).length; var g = BASE + (FIRST[p.nth - 1] || 0); p.score += g - p.gain; p.gain = g; });
+  }
   var letters = function () { var out = []; vals(H.players).forEach(function (p) { if (p.slots && p.ans) p.slots.forEach(function (s, k) { out[s] = p.ans[k]; }); }); return out; };
   function toggle(id) { // 사회자가 직접 점수 주기 (손 들기, 먼저 누르기, 글자 답)
     var p = H.players[id]; if (!p || (H.phase !== 'reveal' && !(H.phase === 'q' && H.qs[H.i].t === 'buzz'))) return;
-    if (p.ok) { p.score -= p.gain; p.ok = false; p.gain = 0; } else { give(p, BASE); beep(SND.join); }
-    if (H.qs[H.i].t === 'buzz') stage(); else strip(); send(p);
+    if (p.ok) { p.score -= p.gain; p.ok = false; p.gain = 0; p.nth = 0; } else { give(p, BASE); beep(SND.join); }
+    order(); if (H.qs[H.i].t === 'buzz') stage(); else { strip(); first(); } if (speedy()) sendAll(); else send(p);
   }
   function finish() {
     H.phase = 'end'; H.step = 0; var l = ranked(), rs = []; l.forEach(function (p) { if (p.rank <= 3 && rs.indexOf(p.rank) < 0) rs.push(p.rank); });
@@ -267,6 +333,10 @@
     var had = document.activeElement && el.contains(document.activeElement) && document.activeElement.dataset.id; el.innerHTML = html;
     if (had) { var b = [].filter.call(el.querySelectorAll('button'), function (x) { return x.dataset.id === had; })[0]; if (b) b.focus(); }
   }
+  function first() { // 가장 먼저 맞힌 사람
+    var el = $('#first'); if (!el) return; var l = vals(H.players).filter(function (p) { return p.ok && p.nth === 1; });
+    el.hidden = !l.length; el.textContent = l.length ? '가장 먼저 맞힌 사람은 ' + l.map(function (p) { return p.name; }).join(', ') : '';
+  }
   function stage(fresh) {
     if (H.phase === 'end') return ending();
     var q = H.qs[H.i], r = H.phase === 'reveal', mid = '<p class="kind">' + KIND[q.t] + '</p><h1>' + esc(q.q) + '</h1>', main = '', more = '';
@@ -288,13 +358,14 @@
       else mid += '<div class="strip" style="justify-content:center">' + vals(H.players).map(function (p) { return '<button class="pl' + (p.ok ? ' ok' : '') + '" data-a="give" data-id="' + p.id + '" aria-pressed="' + !!p.ok + '">' + esc(p.name) + (p.ok ? ' <small>+' + p.gain + '</small>' : '') + '</button>'; }).join('') + '</div><p class="why">돌아가며 하나씩 말해요. 끝까지 남은 사람을 눌러 점수를 주세요.</p>';
     }
     if (r && q.w && !H.miss) mid += '<p class="why">' + esc(q.w) + '</p>';
+    if (r && speedy()) mid += '<p class="kind" id="first" hidden></p>';
     var lastQ = H.i + 1 >= H.qs.length;
     if (H.miss) { main = '<button class="btn main" data-a="again" data-main>한 번 더 도전</button>'; more = '<button class="btn" data-a="tell">정답 보기</button>'; }
     else if (r || q.t === 'buzz') main = '<button class="btn main" data-a="next" data-main>' + (lastQ ? '결과 보기' : '다음 문제') + '</button>';
     else main = '<button class="btn main" data-a="reveal" data-main>정답 보기</button>';
     var keep = !fresh && document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.id : null;
     draw('stage', '<div class="show">' + bar((H.i + 1) + ' / ' + H.qs.length + (H.mode === 'phone' ? '<span class="hidem"> · 방 번호 ' + H.code + '</span>' : ''), H.limit && !r ? '<span class="clock" aria-label="남은 시간">' + (H.last == null ? H.limit : H.last) + '</span>' : '') + '<div class="mid">' + mid + '</div><div class="foot"><div class="strip" id="strip"></div><div class="bs">' + more + main + '</div></div></div>');
-    strip(); var f = keep ? [].filter.call(app.querySelectorAll('[data-id]'), function (x) { return x.dataset.id === keep; })[0] : $('[data-main]'); if (f) f.focus({ preventScroll: true });
+    strip(); first(); var f = keep ? [].filter.call(app.querySelectorAll('[data-id]'), function (x) { return x.dataset.id === keep; })[0] : $('[data-main]'); if (f) f.focus({ preventScroll: true });
   }
   function ending() {
     var l = ranked(), done = H.step >= H.steps, shown = H.rs.slice(0, H.step);
@@ -348,7 +419,7 @@
   var ph = function (st, body) { draw('phone', '<div class="ph"><header><span>' + esc(st ? st.name : P.name) + '</span><span>' + (st ? st.score + '점' : '') + '</span></header><section><p class="lost" role="status" hidden>연결이 끊겨서 다시 잇고 있어요.</p>' + body + '</section></div>'); };
   function lostView(m) { try { if (P && P.peer) P.peer.destroy(); } catch (e) {} ph(P && P.st, '<h1>' + esc(m) + '</h1><button class="btn main" data-a="rejoin">다시 들어가기</button><button class="quiet" data-a="outPhone">처음으로</button>'); }
   function phone(s) {
-    var key = [s.phase, s.i, s.r, s.done, s.shown, s.ok, s.gain, s.miss, s.score].join('|'); if (P.key === key && P.st) return; P.key = key; P.st = s; var b = '';
+    var key = [s.phase, s.i, s.r, s.done, s.shown, s.ok, s.gain, s.nth, s.miss, s.score].join('|'); if (P.key === key && P.st) return; P.key = key; P.st = s; var b = '';
     if (s.phase === 'lobby') b = '<h1>들어왔어요!</h1><p class="qq">TV를 보면서 시작을 기다려 주세요.</p>';
     else if (s.phase === 'q' && s.type === 'buzz') b = s.done ? '<h1>' + s.place + '번째로 눌렀어요</h1><p class="qq">차례가 되면 크게 말해요.</p>' : '<p class="qq">' + esc(s.q) + '</p><button class="big" data-a="ans" data-v="1">누르기!</button>';
     else if (s.phase === 'q' && s.done) b = '<h1>답을 보냈어요</h1><p class="qq">TV에서 정답을 기다려요.</p>';
@@ -359,7 +430,7 @@
       if (s.type === 'text') b += '<form data-f="write" class="pick"><input type="text" id="w" maxlength="30" autocomplete="off" aria-label="내 답" placeholder="답을 써요"><button class="btn main">보내기</button></form>';
       if (s.type === 'letters') b += s.slots ? '<h1>' + s.len + '글자 중 ' + s.slots.map(function (x) { return ['첫', '두', '세', '네', '다섯', '여섯', '일곱', '여덟'][x]; }).join(', ') + ' 번째</h1><form data-f="write" class="pick"><input type="text" id="w" autocomplete="off" aria-label="내가 맡은 글자" placeholder="' + (s.slots.length > 1 ? s.slots.length + '글자를 순서대로' : '한 글자') + '"><button class="btn main">보내기</button></form>' : '<h1>이번 문제는 응원해 주세요</h1><p class="qq">다음 문제부터 같이 해요.</p>';
     } else if (s.phase === 'reveal' && s.type === 'buzz') b = '<h1>' + (s.ok ? '+' + s.gain + '점!' : '다음 문제로 가요') + '</h1>';
-    else if (s.phase === 'reveal') b = s.miss ? '<h1>아쉬워요, 정답이 아니에요</h1><p class="qq">TV를 보면서 글자를 맞춰 봐요.</p>' : '<h1>' + (s.ok ? '맞았어요! +' + s.gain + '점' : s.done ? '아쉬워요' : '답을 못 보냈어요') + '</h1><p class="qq">정답은 ' + esc(s.a) + '</p>';
+    else if (s.phase === 'reveal') b = s.miss ? '<h1>아쉬워요, 정답이 아니에요</h1><p class="qq">TV를 보면서 글자를 맞춰 봐요.</p>' : '<h1>' + (s.ok ? '맞았어요! +' + s.gain + '점' : s.done ? '아쉬워요' : '답을 못 보냈어요') + '</h1>' + (s.ok && s.nth && s.nth < 4 ? '<p class="qq">' + ['첫', '두', '세'][s.nth - 1] + ' 번째로 맞혔어요.</p>' : '') + '<p class="qq">정답은 ' + esc(s.a) + '</p>';
     else if (s.phase === 'end') b = s.shown ? '<h1>' + s.rank + '등, ' + s.score + '점</h1><p class="qq">' + (s.rank === 1 ? '오늘의 퀴즈왕이에요!' : '끝까지 함께해 줘서 고마워요.') + '</p>' : '<h1>TV를 봐 주세요</h1><p class="qq">이제 순위를 발표해요.</p>';
     ph(s, b); if (s.phase === 'reveal' && s.ok && navigator.vibrate) navigator.vibrate(120);
   }
@@ -371,6 +442,8 @@
     home: function () { if (ed) { ed.qs = ed.qs.filter(function (q) { return q.q || okQ(q); }); if (!ed.name && !ed.qs.length) mine.splice(mine.indexOf(ed), 1); saveMine(); ed = null; } home(); scrollTo(0, 0); },
     setup: function (d) { setup.pack = d.id; setup.mix = !!window.PACKS.filter(function (p) { return p.id === d.id; })[0]; setupView(); scrollTo(0, 0); },
     opt: function (d) { var v = d.v; setup[d.k] = v === 'true' ? true : v === 'false' ? false : isNaN(v) ? v : +v; var y = scrollY; setupView(); scrollTo(0, y); var b = $('[data-k="' + d.k + '"][data-v="' + d.v + '"]'); if (b) b.focus({ preventScroll: true }); },
+    ex: function (d, el) { $('#req').value = el.textContent; $('#req').focus(); },
+    copyAsk: function () { copy(askText(gen.req)).then(function (ok) { if (ok) toast('부탁하는 말을 복사했어요. AI 대화 칸에 붙여 넣어 주세요.'); else { $('details').open = true; toast('복사가 안 됐어요. 아래 글을 직접 복사해 주세요.'); } }); },
     newPack: function () { ed = { id: 'm' + Date.now().toString(36), name: '', qs: [blank('choice')] }; mine.push(ed); saveMine(); edit(); scrollTo(0, 0); },
     copyPack: function () { var p = findPack(setup.pack); ed = JSON.parse(JSON.stringify({ id: 'm' + Date.now().toString(36), name: p.name + ' (우리 집)', qs: p.qs })); mine.push(ed); saveMine(); edit(); scrollTo(0, 0); },
     edit: function (d) { ed = findPack(d.id); edit(); scrollTo(0, 0); },
@@ -394,6 +467,14 @@
     rejoin: function () { joinView(P.code); }, outPhone: function () { var o = P; P = null; if (o && o.peer) o.peer.destroy(); history.replaceState(null, '', location.pathname + location.search); home(); }
   };
   var F = {
+    goGen: function () { var r = $('#req').value.replace(/\s+/g, ' ').trim(); if (!r) { $('#req').focus(); return toast('주제와 개수를 적어 주세요.'); } gen.req = r; store.set(sessionStorage, 'quizshow-req', r); genView(); scrollTo(0, 0); },
+    take: function () {
+      var g = readAI($('#got').value), e = $('#gerr');
+      if (!g.qs.length) { e.hidden = false; e.textContent = $('#got').value.trim() ? '문제를 찾지 못했어요. AI의 답을 처음부터 끝까지 복사했는지 봐 주세요. 그래도 안 되면 AI에게 "부탁한 모양 그대로 다시 써 줘"라고 해 주세요.' : 'AI의 답을 먼저 붙여 넣어 주세요.'; $('#got').focus(); return; }
+      ed = { id: 'm' + Date.now().toString(36), name: g.name || topic(gen.req) || 'AI로 만든 문제', qs: g.qs }; mine.push(ed); saveMine(); edit(); scrollTo(0, 0);
+      var bad = g.qs.filter(function (q) { return !okQ(q); }).length, n = count(gen.req);
+      toast(g.qs.length + '문제를 만들었어요.' + (bad ? ' ' + bad + '문제는 고쳐야 나와요.' : g.qs.length < n ? ' 부탁한 ' + n + '문제보다 적어요.' : ' 정답을 한 번 훑어봐 주세요.'));
+    },
     goJoin: function () { var c = $('#code').value.replace(/\D/g, ''); if (c.length !== 4) return toast('TV에 보이는 번호 네 자리를 넣어 주세요.'); joinView(c); },
     enter: function () { var n = $('#nick').value.trim(); if (!n) { $('#nick').focus(); return toast('별명을 적거나 골라 주세요.'); } P.name = n; P.tries = 0; P.over = false; store.set(sessionStorage, 'quizshow-name', n); awake(); ph(null, '<h1>들어가는 중이에요</h1>'); connect(); },
     write: function () { var v = $('#w').value.trim(), s = P.st; if (!v) return toast('답을 써 주세요.'); if (s.type === 'letters' && chars(v).length !== s.slots.length) return toast(s.slots.length + '글자를 써 주세요.'); answer(v); }

@@ -30,6 +30,14 @@ input[type=text],select,textarea{width:100%;min-height:50px;border:2px solid var
 .join{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--sky);border:2px solid var(--ink);border-radius:14px;padding:16px 18px;margin-top:26px}
 .join b{flex:1 1 220px;font-size:18px}
 .join input{width:130px;text-align:center;font-weight:700;letter-spacing:.2em}
+.ask{background:var(--butter);border:2px solid var(--ink);border-radius:14px;padding:18px}
+.ask label{display:block;font-weight:700;font-size:18px;margin-bottom:10px}
+.ask div{display:flex;gap:10px;flex-wrap:wrap}.ask input[type=text]{flex:1 1 200px;width:auto;min-width:0}
+.ask p{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.ask p button{border:0;background:none;min-height:44px;padding:0;font-size:16px;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.gen p{max-width:40em}.gen details{margin-top:14px}.gen summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:500}
+.gen pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:14px;font:400 15px/1.6 var(--body);margin:0}
+.gen .warn{color:#B3341E;font-weight:500;margin-top:10px}
 .packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
 .pack{display:grid;align-content:space-between;gap:18px;min-height:156px;text-align:left;background:var(--c);border:2px solid var(--ink);border-radius:14px;padding:18px}
 button.pack:hover{translate:0 -3px}
