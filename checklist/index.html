@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>우리 가족 체크리스트</title>
+<meta name="claude:search" content="가족이 태블릿에서 하루 할 일을 체크하는 앱입니다. 자기 캐릭터를 누르고 할 일을 완료로 바꾸면 하루 10점 만점으로 점수가 나오고, 이번 달 점수를 함께 볼 수 있습니다. 부모 화면에서 할 일을 넣고 고칩니다. 모눈 공책과 파란 펜 모양의 습관 기록장, 할 일 목록입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FCFBF7">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="체크리스트">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--paper:#FCFBF7;--grid:#E2E9F4;--rule:#C9D6EA;--ink:#22252D;--soft:#4B505C;--pen:#2846C9;--hl:#FFE55C;--d:'Hahmlet',serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.55 'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip;overscroll-behavior-y:none;
+ background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) -1px -1px/28px 28px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:1200px;margin:auto;display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 20px max(20px,env(safe-area-inset-left))}
+#net{margin:0;padding:0 20px max(12px,env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:15px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:6px}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+h1{font:800 clamp(28px,4.4vw,44px)/1.15 var(--d);letter-spacing:-.05em}
+h2{font:700 22px/1.2 var(--d);letter-spacing:-.03em}
+img{display:block;max-width:100%}
+.soft,.top p{color:var(--soft)}.err{color:#B3261E;min-height:1.5em}
+.btn{min-height:52px;padding:8px 26px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font-weight:700;white-space:nowrap}
+.btn.line2{background:#fff;color:var(--ink)}
+.link{min-height:48px;border:0;background:none;padding:6px 4px;color:var(--pen);font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.del{color:#B3261E}
+.wait{margin:auto}
+.top{display:grid;gap:4px;justify-items:start}
+.foot{display:flex;justify-content:center;align-items:center;gap:24px;padding-top:20px}
+/* 누구 */
+.line{flex:1;overflow-x:clip;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;align-content:center;gap:8px;padding-top:16px}
+.line button{border:0;background:none;padding:0 0 8px;display:grid;justify-items:center;gap:2px}
+.line img{width:auto;max-width:none;pointer-events:none;height:min(58dvh,41vw);object-fit:contain;object-position:bottom;transition:transform .15s}
+.line button:active img{transform:scale(.96)}
+.line b{font:800 clamp(21px,2.6vw,30px)/1.2 var(--d);margin-top:8px}
+.hl{background:var(--hl);padding:0 10px;border-radius:4px;font-weight:700}
+/* 하루 */
+.day .day{flex:1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(16px,4vw,56px)}
+.side{display:flex;flex-direction:column;align-items:center}.side .link{align-self:start}
+.pic{flex:1;display:grid;place-items:center}.pic img{width:auto;max-width:none;height:min(66dvh,46vw);object-fit:contain}
+.score{color:var(--soft)}.score b{font:800 48px/1 var(--d);color:var(--pen);letter-spacing:-.04em}
+.do{display:flex;flex-direction:column;gap:16px;justify-content:center}
+h1 small{font:500 18px/1.2 'IBM Plex Sans KR',sans-serif;letter-spacing:0;color:var(--soft);margin-left:12px;white-space:nowrap}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:560px}
+.week button{border:2px solid transparent;border-radius:14px;background:none;padding:6px 0;min-height:64px;line-height:1.25;font-size:15px;color:var(--soft)}
+.week b{display:block;font-size:19px;color:var(--ink)}
+.week i{display:block;width:22px;height:5px;margin:3px auto 0;border-radius:3px}.week i.full{background:var(--pen)}
+.week button[aria-pressed=true]{border-color:var(--ink);background:#fff}
+.week button:disabled{opacity:.4;cursor:default}
+.task{width:100%;min-height:76px;display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:16px;border:0;border-bottom:2px solid var(--rule);background:none;text-align:left;padding:10px 4px;font-size:clamp(19px,2.3vw,25px);font-weight:500}
+.task svg{width:48px;height:48px;border:3px solid var(--ink);border-radius:12px;background:#fff}
+.task path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.task span{justify-self:start;padding:0 6px;background:linear-gradient(var(--hl),var(--hl)) 0 75%/0 45% no-repeat;overflow-wrap:anywhere}
+.task em{font:500 16px 'IBM Plex Sans KR',sans-serif;color:var(--soft)}
+.task[aria-pressed=true] svg{background:var(--pen);border-color:var(--pen)}
+.task[aria-pressed=true] path{stroke-dashoffset:0}
+.task[aria-pressed=true] span{background-size:100% 45%}
+.task[aria-pressed=true] em{color:var(--pen);font-weight:700}
+.yay{font:700 24px/1.3 var(--d);color:var(--pen);min-height:1.3em}
+/* 한 달 */
+.mon{display:flex;align-items:center;gap:8px}.mon button{width:52px;height:52px;border:0;background:none;font-size:36px;line-height:1}.mon button:disabled{opacity:.25}
+.m{display:grid;grid-template-columns:64px 90px 110px 1fr;align-items:center;gap:14px;padding:14px 0;border-bottom:2px solid var(--rule)}
+.m .score b{font-size:36px}
+.face{height:64px;overflow:hidden;display:flex;justify-content:center}.face img{flex:none;max-width:none;width:150px;height:225px;margin-top:var(--t)}.dad{--t:-28px}.mom{--t:-42px}.bit{--t:-65px}.on{--t:-79px}.girl{--t:-110px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px}
+.cells span{height:46px;border-radius:6px;display:grid;place-items:center;line-height:1.1;font-weight:700;background:linear-gradient(to top,var(--hl) var(--v),#fff var(--v));border:1px solid var(--rule);padding-bottom:3px}
+.cells small{font-weight:400;font-size:13px;color:var(--soft)}.cells .no{border-style:dashed;background:none}
+/* 넣는 화면 */
+.card{margin:auto;width:min(440px,100%);display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:700}
+input,select{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px 14px;font-weight:400}
+#code{text-transform:uppercase;letter-spacing:.12em;font-size:22px}#num{letter-spacing:.5em;font-size:24px}
+.set{padding:22px 0;border-bottom:2px solid var(--ink);display:grid;gap:10px;max-width:760px;width:100%;margin-inline:auto}
+.admin .top{max-width:760px;width:100%;margin-inline:auto}
+.set form{display:flex;align-items:end;gap:10px}.set form label,.set form>input{flex:1}
+.set li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}.set li form{flex:1;align-items:center}
+.set li input{border-color:var(--rule)}.set small{display:block;color:var(--soft);font-size:15px}
+.code{font-size:22px;letter-spacing:.1em}
+@media(max-width:900px){
+ .day .day{grid-template-columns:1fr;align-content:start;gap:16px}.side{display:grid;grid-template-columns:auto 1fr auto;gap:10px}.pic{grid-column:2}.pic img{height:clamp(130px,30dvh,340px)}.side .soft{display:none}
+ .do{justify-content:start}
+}
+@media(max-width:700px){
+ .line{grid-template-columns:repeat(3,1fr);row-gap:20px}.line img{height:min(25dvh,56vw)}
+ .pic img{height:150px}.task{gap:10px}.task svg{width:44px;height:44px}
+ .m{grid-template-columns:64px 1fr auto}.cells{grid-column:1/-1}
+ .set form{flex-wrap:wrap}.set li form input{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:no-preference){.task path{transition:stroke-dashoffset .25s}.task span{transition:background-size .3s}}
+</style>
+</head>
+<body>
+<main id="main"><p class="wait">불러오는 중이에요</p></main>
+<p id="net" role="status"></p>
+<script src="config.js"></script>
+<script src="server.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
