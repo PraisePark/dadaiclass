@@ -84,8 +84,8 @@ window.WORKS = [
     desc: "아빠도 같이 표시하는 우리 집 할 일 표", url: "", color: "mint",
     icon: "check", soon: "다시 만드는 중" },
   { id: "quiz-show", title: "다함께 퀴즈왕", cat: "게임", who: "온 가족",
-    desc: "TV가 사회자, 휴대폰이 답안지가 되는 거실 퀴즈쇼", url: "", color: "butter",
-    icon: "quiz", soon: "공개 준비 중" }
+    desc: "TV가 사회자, 휴대폰이 답안지가 되는 거실 퀴즈쇼", url: "play/quiz-show/", color: "butter",
+    icon: "quiz", share: true }
 ];
 
 /*
