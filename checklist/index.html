@@ -43,6 +43,8 @@ img{display:block;max-width:100%}
 .line button:active img{transform:scale(.96)}
 .line b{font:800 clamp(21px,2.6vw,30px)/1.2 var(--d);margin-top:8px}
 .hl{background:var(--hl);padding:0 10px;border-radius:4px;font-weight:700}
+.n1,.n2,.n3,.n4{max-width:1000px;width:100%;margin-inline:auto}.n1{grid-template-columns:1fr}.n2{grid-template-columns:repeat(2,1fr)}.n3{grid-template-columns:repeat(3,1fr)}.n4{grid-template-columns:repeat(4,1fr)}
+.n6{grid-template-columns:repeat(3,1fr)}.n7,.n8{grid-template-columns:repeat(4,1fr)}.n6 img,.n7 img,.n8 img{height:min(29dvh,41vw)}
 /* 하루 */
 .day .day{flex:1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(16px,4vw,56px)}
 .side{display:flex;flex-direction:column;align-items:center}.side .link{align-self:start}
@@ -70,12 +72,16 @@ h1 small{font:500 18px/1.2 'IBM Plex Sans KR',sans-serif;letter-spacing:0;color:
 .mon{display:flex;align-items:center;gap:8px}.mon button{width:52px;height:52px;border:0;background:none;font-size:36px;line-height:1}.mon button:disabled{opacity:.25}
 .m{display:grid;grid-template-columns:64px 90px 110px 1fr;align-items:center;gap:14px;padding:14px 0;border-bottom:2px solid var(--rule)}
 .m .score b{font-size:36px}
-.face{height:64px;overflow:hidden;display:flex;justify-content:center}.face img{flex:none;max-width:none;width:150px;height:225px;margin-top:var(--t)}.dad{--t:-28px}.mom{--t:-42px}.bit{--t:-65px}.on{--t:-79px}.girl{--t:-110px}
+.face{height:64px;overflow:hidden;display:flex;justify-content:center}.face img{flex:none;max-width:none;width:150px;height:225px;margin-top:var(--t)}.dad{--t:-28px}.mom{--t:-42px}.bit{--t:-65px}.on{--t:-79px}.girl{--t:-110px}.baby{--t:-108px}
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:420px}.faces label{position:relative;cursor:pointer}.faces .face{border:3px solid transparent;border-radius:14px}.faces input{position:absolute;opacity:0;inset:0;min-height:0;height:100%}.faces :checked+.face{border-color:var(--pen);background:var(--hl)}.faces :focus-visible+.face{outline:3px solid var(--pen);outline-offset:2px}
 .cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px}
 .cells span{height:46px;border-radius:6px;display:grid;place-items:center;line-height:1.1;font-weight:700;background:linear-gradient(to top,var(--hl) var(--v),#fff var(--v));border:1px solid var(--rule);padding-bottom:3px}
 .cells small{font-weight:400;font-size:13px;color:var(--soft)}.cells .no{border-style:dashed;background:none}
 /* 넣는 화면 */
 .card{margin:auto;width:min(440px,100%);display:grid;gap:14px}
+a{color:var(--pen)}.card.wide{width:min(620px,100%)}.card li{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 12px;padding:12px 0;border-bottom:2px solid var(--rule)}.card li .faces{grid-column:1/-1;grid-row:2}.or{border-top:2px solid var(--rule);padding-top:16px;margin-top:6px}
+.big{font:800 clamp(38px,11vw,64px)/1.1 var(--d);letter-spacing:.06em;color:var(--pen)}
+.agree{grid-template-columns:28px 1fr;align-items:center;gap:10px;min-height:48px;font-weight:500}.agree input{width:28px;height:28px;min-height:0;accent-color:var(--pen)}
 label{display:grid;gap:4px;font-weight:700}
 input,select{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px 14px;font-weight:400}
 #code{text-transform:uppercase;letter-spacing:.12em;font-size:22px}#num{letter-spacing:.5em;font-size:24px}
@@ -84,12 +90,13 @@ input,select{width:100%;min-height:52px;border:2px solid var(--ink);border-radiu
 .set form{display:flex;align-items:end;gap:10px}.set form label,.set form>input{flex:1}
 .set li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}.set li form{flex:1;align-items:center}
 .set li input{border-color:var(--rule)}.set small{display:block;color:var(--soft);font-size:15px}
-.code{font-size:22px;letter-spacing:.1em}
+b.code{font-size:22px;letter-spacing:.1em}
 @media(max-width:900px){
  .day .day{grid-template-columns:1fr;align-content:start;gap:16px}.side{display:grid;grid-template-columns:auto 1fr auto;gap:10px}.pic{grid-column:2}.pic img{height:clamp(130px,30dvh,340px)}.side .soft{display:none}
  .do{justify-content:start}
 }
 @media(max-width:700px){
+ .line.n1,.line.n2,.line.n4{grid-template-columns:repeat(2,1fr)}
  .line{grid-template-columns:repeat(3,1fr);row-gap:20px}.line img{height:min(25dvh,56vw)}
  .pic img{height:150px}.task{gap:10px}.task svg{width:44px;height:44px}
  .m{grid-template-columns:64px 1fr auto}.cells{grid-column:1/-1}
