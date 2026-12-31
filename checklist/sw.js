@@ -1,5 +1,5 @@
 // 인터넷이 잠깐 끊겨도 열리도록 화면 파일만 보관한다. 기록은 여기에 담지 않는다.
-const V='checklist-v3',F=['./','config.js','server.js','app.js','manifest.webmanifest','icon-192.png','icon-512.png',...['dad','mom','bit','on','girl','baby'].flatMap(n=>[`img/${n}.webp`,`img/${n}-act.webp`])];
+const V='checklist-v4',F=['./','config.js','server.js','app.js','manifest.webmanifest','icon-192.png','icon-512.png',...['dad','mom','bit','on','girl','baby'].flatMap(n=>[`img/${n}.webp`,`img/${n}-act.webp`])];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('checklist-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
