@@ -10,6 +10,7 @@ let me=read('me',DEMO?{token:'demo'}:null),data=read('data',null),queue=read('qu
 let view={name:me?.only?'day':'who',member:me?.only||0},pin='',admin=null,ver=0,offline=false,lastTap={},note='';
 const today=()=>iso(new Date());
 const FACES=[['bit','초록 옷 아이'],['on','줄무늬 옷 아이'],['girl','노란 옷 아이'],['baby','아기'],['mom','엄마'],['dad','아빠']];
+const EASY={kid:['양치하기','책 읽기','숙제하기','장난감 정리하기','일찍 자기'],big:['운동하기','책 읽기','물 마시기','휴대폰 내려놓기']};
 let draft=null;   // 새 가족을 만드는 중에 적은 내용
 
 /* ---------- 규칙: 하루 10점, 평일만, 할 일이 없는 날은 빼기 ---------- */
@@ -62,7 +63,7 @@ async function push(){
   }catch{offline=true}
   sending=false;status();
 }
-function forget(){me=null;data=null;queue={};pin='';admin=null;['me','data','queue'].forEach(k=>write(k,null));view={name:'join'};note='';draw()}
+function forget(){me=null;data=null;queue={};pin='';admin=null;['me','data','queue'].forEach(k=>write(k,null));view={name:'start'};note='';draw()}
 
 /* ---------- 체크: 한 번 누르면 한 번만 바뀐다 ---------- */
 function tap(id){
@@ -78,23 +79,25 @@ function tap(id){
 const img=(m,act)=>`<img src="img/${esc(m.face)}${act?'-act':''}.webp" alt="" width="400" height="600">`;
 const back=(to,t)=>`<button class="link" data-go="${to}">${t}</button>`;
 const faces=(id,on)=>`<div class="faces" role="radiogroup" aria-label="캐릭터">${FACES.map(([f,t])=>`<label class="${f}"><input type="radio" name="f${id}" value="${f}" aria-label="${t}" ${f===on?'checked':''}><span class="face">${img({face:f})}</span></label>`).join('')}</div>`;
+const easy=m=>{const l=tasksOn(m.id,today()).map(t=>t.title),e=EASY[/dad|mom/.test(m.face)?'big':'kid'].filter(t=>!l.includes(t));return l.length<3&&e.length?`<div class="easy"><span>눌러서 넣기</span>${e.map(t=>`<button type="button" class="btn line2" data-easy="${m.id}">${t}</button>`).join('')}</div>`:''};
 const label=d=>`${+d.slice(5,7)}월 ${+d.slice(8)}일 ${WD[day(d).getDay()]}요일`;
 const screens={
-  join:()=>`<form class="card" id="join"><h1>우리 가족 체크리스트</h1><p>이 기기를 우리 가족과 연결해요. 처음 한 번만 하면 돼요.</p>
-    <label>가족 코드<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required></label>
-    <label>이 기기 이름<input id="device" autocomplete="off" maxlength="20" placeholder="빛이 태블릿" required></label>
-    <p class="err" role="alert">${note}</p><button class="btn">연결하기</button>
-    <p class="or">처음 쓰시나요?</p><button type="button" class="btn line2" data-go="new">새 가족 만들기</button></form>`,
+  start:()=>`<div class="hello"><div class="crew">${['bit','mom','girl','dad','on'].map(f=>img({face:f},f==='bit')).join('')}</div>
+    <div class="card"><h1>우리 가족 체크리스트</h1><p>아이와 부모가 태블릿에서 할 일을 누르면 체크되고, 하루 10점 만점으로 점수가 나와요. 회원 가입은 없어요.</p>
+    <button class="btn" data-go="new">새 가족 만들기</button><button class="btn line2" data-go="join">가족 코드로 연결하기</button></div></div>`,
+  join:()=>`<form class="card" id="join"><h1>가족 코드로 연결하기</h1><p>이 기기를 우리 가족과 연결해요. 처음 한 번만 하면 돼요.</p>
+    <label>가족 코드<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" value="${esc(view.code||'')}" required></label>
+    <label>이 기기 이름 (안 적어도 돼요)<input id="device" autocomplete="off" maxlength="20" placeholder="거실 태블릿"></label>
+    <p class="err" role="alert">${note}</p><button class="btn">연결하기</button><button type="button" class="link" data-go="start">돌아가기</button></form>`,
   new:()=>`<form class="card wide" id="new"><h1>새 가족 만들기</h1><p>보호자가 만들어 주세요. 이름은 실명 말고 별명으로 적어 주세요.</p>
     <ul>${draft.members.map((m,i)=>`<li><label>별명<input id="m${i}" data-m="${i}" autocomplete="off" maxlength="12" value="${esc(m.name)}" required></label>${faces(i,m.face)}${draft.members.length>1?`<button type="button" class="link del" data-drop="${i}">빼기</button>`:''}</li>`).join('')}</ul>
     ${draft.members.length<8?'<button type="button" class="btn line2" data-more>가족 더하기</button>':''}
-    <label>이 기기 이름<input id="dev" autocomplete="off" maxlength="20" placeholder="엄마 휴대폰" value="${esc(draft.dev)}" required></label>
     <label>부모 화면 비밀번호 (숫자 4자리)<input id="newp" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label>
     <p class="soft">별명과 캐릭터, 할 일, 체크 기록, 비밀번호, 기기 이름과 접속 시각을 저장해요. 부모 화면에서 언제든 모두 지울 수 있어요. <a href="${DEMO?'https://dadaiclass.com/privacy.html':'../privacy.html'}" target="_blank" rel="noopener">개인정보처리방침</a></p>
     <label class="agree"><input type="checkbox" id="agree" required>보호자이고, 위 내용을 저장하는 데 동의해요</label>
-    <p class="err" role="alert">${note}</p><button class="btn">가족 만들기</button><button type="button" class="link" data-go="join">가족 코드가 이미 있어요</button></form>`,
-  code:()=>`<div class="card"><h1>우리 가족 코드예요</h1><p class="big">${esc(view.code)}</p><p>다른 기기를 연결할 때 이 코드를 넣어요. 꼭 적어 두세요. 부모 화면에서도 다시 볼 수 있어요.</p>
-    <button class="btn line2" data-copy="${esc(view.code)}">코드 복사하기</button><button class="btn" data-start>할 일 넣으러 가기</button></div>`,
+    <p class="err" role="alert">${note}</p><button class="btn">가족 만들기</button><button type="button" class="link" data-go="start">돌아가기</button></form>`,
+  code:()=>`<div class="card"><h1>우리 가족 코드예요</h1><p class="big">${esc(view.code)}</p><p>아이 태블릿에서는 아래 링크를 열거나 이 코드를 넣으면 연결돼요. 코드를 아는 사람은 우리 가족 기록을 볼 수 있으니 가족에게만 알려 주세요.</p>
+    <button class="btn line2" data-copy="${esc(view.code)}">연결 링크 복사하기</button><button class="btn" data-start>할 일 넣으러 가기</button></div>`,
   who(){
     return `<div class="top"><h1>오늘 누가 체크할까요?</h1><p>${label(today())}</p></div>
     <div class="line n${data.members.length}">${data.members.map(m=>{const l=tasksOn(m.id,today()),n=l.filter(t=>isDone(t,today())).length,all=l.length&&n===l.length;
@@ -125,10 +128,10 @@ const screens={
     return `<div class="top">${back('home','체크 화면으로')}<h1>부모 화면</h1><p class="err" role="alert">${note}</p></div>
     ${data.members.map(m=>`<section class="set"><form data-name="${m.id}"><label>이름<input id="n${m.id}" maxlength="12" value="${esc(m.name)}" required></label><button class="btn line2">이름 저장</button>${data.members.length>1?`<button type="button" class="link del" data-out="${m.id}">${view.sure==='m'+m.id?'기록까지 지우기':'빼기'}</button>`:''}</form>
       <ul>${tasksOn(m.id,today()).map(t=>`<li><form data-title="${t.id}"><input id="t${t.id}" aria-label="할 일" maxlength="40" value="${esc(t.title)}" required><button class="link">고치기</button><button type="button" class="link del" data-end="${t.id}">${view.sure===t.id?'정말 지우기':'지우기'}</button></form></li>`).join('')}</ul>
-      <form data-add="${m.id}"><input id="a${m.id}" aria-label="새 할 일" maxlength="40" placeholder="새 할 일" required><button class="btn">넣기</button></form></section>`).join('')}
+      <form data-add="${m.id}"><input id="a${m.id}" aria-label="새 할 일" maxlength="40" placeholder="새 할 일" required><button class="btn">넣기</button></form>${easy(m)}</section>`).join('')}
     ${data.members.length<8?`<section class="set"><h2>가족 더하기</h2><form id="plus"><label>별명<input id="pn" maxlength="12" autocomplete="off" required></label><button class="btn">더하기</button></form>${faces('p','bit')}</section>`:''}
     <section class="set"><h2>이 기기</h2><label>누가 쓰는 기기인가요?<select id="only"><option value="">온 가족이 같이 써요</option>${data.members.map(m=>`<option value="${m.id}" ${me.only===m.id?'selected':''}>${esc(m.name)} 전용이에요</option>`).join('')}</select></label></section>
-    <section class="set"><h2>연결된 기기</h2><p>가족 코드 <b class="code">${esc(admin.code)}</b></p><ul>${admin.devices.map(d=>`<li><span>${esc(d.name)}${d.me?' (이 기기)':''}<small>마지막 접속 ${label(d.seen)}</small></span>${d.me?'':`<button class="link del" data-off="${d.id}">${view.sure==='d'+d.id?'정말 끊기':'연결 끊기'}</button>`}</li>`).join('')}</ul></section>
+    <section class="set"><h2>연결된 기기</h2><p>가족 코드 <b class="code">${esc(admin.code)}</b></p>${DEMO?'':`<button class="btn line2" data-copy="${esc(admin.code)}">연결 링크 복사하기</button>`}<ul>${admin.devices.map(d=>`<li><span>${esc(d.name)}${d.me?' (이 기기)':''}<small>마지막 접속 ${label(d.seen)}</small></span>${d.me?'':`<button class="link del" data-off="${d.id}">${view.sure==='d'+d.id?'정말 끊기':'연결 끊기'}</button>`}</li>`).join('')}</ul></section>
     <section class="set"><form id="newpin"><label>새 비밀번호<input id="np" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label><button class="btn line2">바꾸기</button></form></section>
     <section class="set"><h2>그만 쓰기</h2><p>가족, 할 일, 체크 기록, 연결된 기기를 모두 지워요. 되돌릴 수 없어요.</p><button class="link del" data-gone>${view.sure==='gone'?'정말 모두 지우기':'우리 가족 기록 모두 지우기'}</button></section>`}
 };
@@ -138,7 +141,7 @@ function status(){
 }
 let shown='';
 function draw(){
-  if(!me){if(view.name!=='new')view={name:'join'}}
+  if(!me){if(!['new','join'].includes(view.name))view={name:'start'}}
   else if(view.name==='code');
   else if(!data){main.innerHTML=`<p class="wait">${offline?'인터넷에 연결되지 않았어요. 연결되면 바로 열려요.':'불러오는 중이에요'}</p>`;return}
   if(view.name==='day'&&!view.date)view.date=today();
@@ -153,13 +156,13 @@ function draw(){
 }
 function go(name){
   note='';
-  if(name==='join'||name==='new'){if(name==='new')draft??={dev:'',members:[{name:'',face:'bit'},{name:'',face:'on'}]};view={name};return draw()}
+  if(['start','join','new'].includes(name)){if(name==='new')draft??={members:[{name:'',face:'bit'},{name:'',face:'on'}]};view={name};return draw()}
   if(name==='home')name=me.only?'day':'who';
   if(name!=='admin'){pin='';admin=null}
   view={name,member:name==='day'?me.only:0,ym:today().slice(0,7)};draw();pull();
 }
 
-function keep(){draft.dev=$('#dev').value.trim();draft.members=draft.members.map((_,i)=>({name:$('#m'+i).value.trim(),face:main.querySelector(`[name=f${i}]:checked`).value}))}
+function keep(){draft.members=draft.members.map((_,i)=>({name:$('#m'+i).value.trim(),face:main.querySelector(`[name=f${i}]:checked`).value}))}
 
 /* ---------- 부모 화면에서 저장하기 ---------- */
 const WHY={pin:'비밀번호가 달라요.',locked:'5번 틀려서 10분 동안 잠겼어요.',code:'가족 코드가 달라요. 다시 확인해 주세요.',text:'글자 수를 확인해 주세요.',nopin:'비밀번호를 먼저 정해 주세요.',busy:'오늘은 새 가족이 너무 많이 만들어졌어요. 내일 다시 해 주세요.',full:'더 넣을 수 없어요.',last:'가족이 한 명은 있어야 해요.'};
@@ -183,7 +186,7 @@ main.addEventListener('submit',async e=>{
   try{
     if(f.id==='new'){
       keep();const code=v('#newp');if(!/^\d{4}$/.test(code))return;
-      let r;try{r=await rpc('cl_create',{p_name:draft.dev,p_pin:code,p_members:JSON.stringify(draft.members)})}catch{r={error:'net'}}
+      let r;try{r=await rpc('cl_create',{p_name:'처음 만든 기기',p_pin:code,p_members:JSON.stringify(draft.members)})}catch{r={error:'net'}}
       if(r.error){f.querySelector('.err').textContent=WHY[r.error]||'인터넷에 연결되지 않았어요.';return}
       me={token:r.token};write('me',me);pin=code;draft=null;view={name:'code',code:r.code};draw();pull();
     }else if(f.id==='plus')await change('member_add',{text:v(),face:main.querySelector('[name=fp]:checked').value});
@@ -211,7 +214,8 @@ main.addEventListener('click',e=>{
   else if(d.go){if(view.name==='new')keep();go(d.go)}
   else if('more'in d){keep();draft.members.push({name:'',face:FACES[draft.members.length%6][0]});draw.force=true;draw();$('#m'+(draft.members.length-1)).focus()}
   else if(d.drop){keep();draft.members.splice(+d.drop,1);draw.force=true;draw()}
-  else if(d.copy)navigator.clipboard.writeText(d.copy).then(()=>b.textContent='복사했어요',()=>b.textContent='복사가 안 돼요. 적어 두세요');
+  else if(d.copy)navigator.clipboard.writeText(location.href.split('#')[0]+'#'+d.copy).then(()=>b.textContent='복사했어요',()=>b.textContent='복사가 안 돼요. 적어 두세요');
+  else if(d.easy)change('task_add',{id:+d.easy,text:b.textContent});
   else if('start'in d)ask('open').then(r=>{if(!data)return;if(r){admin=r;view={name:'admin'};draw()}else go('pin')});
   else if(d.out){const id='m'+d.out;if(view.sure===id){if(me.only===+d.out){me.only=0;write('me',me)}change('member_off',{id:+d.out})}else{view.sure=id;b.textContent='기록까지 지우기'}}
   else if('gone'in d){if(view.sure==='gone')ask('family_off').then(r=>r&&forget());else{view.sure='gone';b.textContent='정말 모두 지우기'}}
@@ -229,6 +233,10 @@ async function sync(){
 addEventListener('online',sync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 setInterval(()=>{if(!document.hidden)sync()},20000);
+if(/^#[0-9a-z]{8}$/i.test(location.hash)){   // 연결 링크로 열면 코드를 미리 채운다
+  if(!me)view={name:'join',code:location.hash.slice(1).toUpperCase()};
+  history.replaceState(null,'',location.pathname);
+}
 draw();sync();
 if(!DEMO&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 }
