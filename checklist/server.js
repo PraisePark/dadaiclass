@@ -29,6 +29,7 @@ function demo(name,a){
     }
   }
   const save=()=>{try{localStorage.setItem(K,JSON.stringify(fake))}catch{}},ok=()=>(save(),{ok:true});
+  if(name==='cl_create'){fake={pin:a.p_pin,members:JSON.parse(a.p_members).map((m,i)=>({id:i+1,...m})),tasks:[],checks:{},next:99};save();return{token:'demo',code:'SAMPLE22'}}
   if(name==='cl_join')return{token:'demo',needPin:!fake.pin};
   if(name==='cl_state')return structuredClone({today:T,needPin:!fake.pin,members:fake.members,tasks:fake.tasks,
     checks:Object.keys(fake.checks).filter(k=>{const d=k.split('|')[1];return d>=a.p_from&&d<=a.p_to})});
@@ -47,6 +48,9 @@ function demo(name,a){
     case'task_name':t.title=txt;break;
     case'task_end':if(t.start>=T)fake.tasks=fake.tasks.filter(x=>x!==t);else t.end=T;delete fake.checks[t.id+'|'+T];break;
     case'member_name':fake.members.find(m=>m.id===p.id).name=txt;break;
+    case'member_add':fake.members.push({id:fake.next++,name:txt,face:p.face});break;
+    case'member_off':fake.members=fake.members.filter(m=>m.id!==p.id);fake.tasks=fake.tasks.filter(t=>t.member!==p.id);break;
+    case'family_off':fake=null;try{localStorage.removeItem(K)}catch{}return{ok:true};
     case'pin':fake.pin=txt;break;
   }
   return ok();
