@@ -186,7 +186,7 @@ main.addEventListener('submit',async e=>{
   try{
     if(f.id==='new'){
       keep();const code=v('#newp');if(!/^\d{4}$/.test(code))return;
-      let r;try{r=await rpc('cl_create',{p_name:'처음 만든 기기',p_pin:code,p_members:JSON.stringify(draft.members)})}catch{r={error:'net'}}
+      let r;try{r=await rpc('cl_create',{p_name:'처음 만든 기기',p_pin:code,p_members:draft.members})}catch{r={error:'net'}}
       if(r.error){f.querySelector('.err').textContent=WHY[r.error]||'인터넷에 연결되지 않았어요.';return}
       me={token:r.token};write('me',me);pin=code;draft=null;view={name:'code',code:r.code};draw();pull();
     }else if(f.id==='plus')await change('member_add',{text:v(),face:main.querySelector('[name=fp]:checked').value});

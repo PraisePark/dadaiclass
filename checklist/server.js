@@ -29,7 +29,7 @@ function demo(name,a){
     }
   }
   const save=()=>{try{localStorage.setItem(K,JSON.stringify(fake))}catch{}},ok=()=>(save(),{ok:true});
-  if(name==='cl_create'){fake={pin:a.p_pin,members:JSON.parse(a.p_members).map((m,i)=>({id:i+1,...m})),tasks:[],checks:{},next:99};save();return{token:'demo',code:'SAMPLE22'}}
+  if(name==='cl_create'){fake={pin:a.p_pin,members:a.p_members.map((m,i)=>({id:i+1,...m})),tasks:[],checks:{},next:99};save();return{token:'demo',code:'SAMPLE22'}}
   if(name==='cl_join')return{token:'demo',needPin:!fake.pin};
   if(name==='cl_state')return structuredClone({today:T,needPin:!fake.pin,members:fake.members,tasks:fake.tasks,
     checks:Object.keys(fake.checks).filter(k=>{const d=k.split('|')[1];return d>=a.p_from&&d<=a.p_to})});
