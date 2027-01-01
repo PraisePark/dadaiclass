@@ -1,4 +1,4 @@
-/* 아빠의 AI 교실 · 모든 페이지가 함께 쓰는 코드 */
+/* 네 아이 아빠의 AI 교실 · 모든 페이지가 함께 쓰는 코드 */
 (function(){
   var S = window.SITE || {}, W = window.WORKS || [];
   // 하위 폴더 페이지는 <body data-root="../"> 처럼 맨 위까지 거리를 적어 둬요
@@ -37,7 +37,7 @@
 
   // 머리 메뉴, 꼬리말, 휴대폰 아래 메뉴 (모든 페이지 공통, 여기 한 곳만 고치면 돼요)
   var top = document.getElementById('site-top');
-  if (top) top.innerHTML = '<div class="wrap"><a class="brand" href="' + HOME + '"><img src="' + rel('assets/profile.webp') + '" alt="">아빠의 AI 교실</a>' +
+  if (top) top.innerHTML = '<div class="wrap"><a class="brand" href="' + HOME + '"><img src="' + rel('assets/profile.webp') + '" alt="">네 아이 아빠의 AI 교실</a>' +
     '<nav class="menu" aria-label="주요 메뉴">' +
     '<a href="' + rel('family.html') + '" data-nav="family">우리 가족</a>' +
     '<a href="' + rel('blog/') + '" data-nav="blog">이야기</a>' +
@@ -47,7 +47,7 @@
   var foot = document.getElementById('site-foot');
   if (foot) foot.innerHTML = '<div class="wrap"><div class="foot-brand"><b>네 아이 아빠의 AI 교실</b><span>이륙하는 일상이 만드는 AI 시대 아이 교육 이야기</span></div>' +
     '<nav class="foot-links" aria-label="사이트 정보"><a href="' + rel('about.html') + '">소개</a><a href="' + rel('share.html') + '">함께 나눠요</a><a href="' + rel('contact.html') + '">연락하기</a><a href="' + rel('privacy.html') + '">개인정보처리방침</a><a href="https://instagram.com/dad.ai.class" target="_blank" rel="noopener">인스타그램</a></nav>' +
-    '<small>© 2026 아빠의 AI 교실. 아이 실명과 얼굴은 올리지 않아요.</small></div>';
+    '<small>© 2026 네 아이 아빠의 AI 교실. 아이 실명과 얼굴은 올리지 않아요.</small></div>';
   var dock = document.getElementById('site-dock');
   if (dock) dock.innerHTML = '<a href="' + HOME + '" data-nav="home">홈</a><a href="' + rel('family.html') + '" data-nav="family">가족</a><a href="' + rel('blog/') + '" data-nav="blog">이야기</a><a href="' + rel('works.html') + '" data-nav="works">작품</a><a href="' + rel('learn.html') + '" data-nav="learn">배우기</a>';
 

@@ -1,5 +1,5 @@
 /*
-  아빠의 AI 교실 · 허브 설정과 결과물 목록
+  네 아이 아빠의 AI 교실 · 허브 설정과 결과물 목록
   -------------------------------------------------
   새 작품을 올릴 때는 아래 WORKS 목록에 한 덩어리를 추가하고, build/content.js 에 소개와
   '따라 만들어보기'를 쓴 다음 `node build/build.js` 를 돌려요. (Claude에게 부탁해도 돼요.)
@@ -40,7 +40,7 @@ window.DADS_PINNED = [
     url: "https://praisepark.github.io/dabit-daon-games/",
     desc: "형제 빛이·온이가 A4에 직접 기획하고 AI로 완성한 게임 모음이에요.",
     cat: "게임",
-    by: "아빠의 AI 교실",
+    by: "네 아이 아빠의 AI 교실",
     sns: "https://instagram.com/dad.ai.class",
     img: "assets/game-star.webp"
   }

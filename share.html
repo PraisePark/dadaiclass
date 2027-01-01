@@ -43,7 +43,7 @@
   var el = document.getElementById('share');
   if (!list.length) { el.className = 'none'; el.textContent = '나눌 것을 고르고 있어요.'; return; }
   el.innerHTML = list.map(function(w, n){
-    return D.card({ title: w.title, url: w.url, desc: w.desc, cat: w.cat, by: '아빠의 AI 교실', sns: '', img: (w.images || [])[0] || '', icon: w.icon }, n);
+    return D.card({ title: w.title, url: w.url, desc: w.desc, cat: w.cat, by: '네 아이 아빠의 AI 교실', sns: '', img: (w.images || [])[0] || '', icon: w.icon }, n);
   }).join('');
 })();
 </script>
