@@ -679,3 +679,6 @@ footer small{grid-column:1/-1;color:var(--ink-3);font-size:13px}
 .article .body .talk dd{margin:0}
 .article .body .talk.todo{border-left:5px solid var(--hl);padding:2px 0 2px 16px}
 .article .body .talk.todo > div + div{margin-top:.8em}
+.article .body .talk.todo > div{grid-template-columns:4.4em 1fr}
+.article .body > h3.sch{display:flex;align-items:center;gap:14px}
+.article .body > h3.sch img{flex:none;width:68px;height:68px;border:0;border-radius:50%}
